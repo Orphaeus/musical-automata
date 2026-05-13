@@ -1,0 +1,116 @@
+extends CanvasLayer
+## Decoupled debug utilities.
+
+signal graph_update_finished(graph: Graph, budget: int, spent: float)
+signal in_series_changed(layer_name: String, cell_name: String, in_series: bool)
+signal points_spent(graph_layer: Layer, spent: float)
+signal weight_changed(layer_name: String, cell_name: String, new_weight: float, weights_max: float)
+
+enum Flags {
+	ALL = 1,
+	SERIES = 2,
+	WEIGHTS = 4,
+	POINTS = 8,
+}
+
+const _COLOR_POINTS_LABEL := Color(0.982, 0.913, 0.595, 1.0)
+const _COLOR_SERIES_LABEL := Color(1.0, 0.0, 0.0, 1.0)
+const _COLOR_WEIGHT_LABEL_MAX := Color(0.696, 0.996, 0.87, 1.0)
+const _COLOR_WEIGHT_LABEL_MIN := Color(0.051, 0.219, 0.105, 1.0)
+const _FONT_SIZE_TOTAL_POINTS_LABEL := 32
+const _OFFSET_POINTS_LABEL := Vector2(-18, -56)
+const _OFFSET_SERIES_LABEL := Vector2(-5, -56)
+const _OFFSET_TOTAL_POINTS_LABEL := Vector2(0, 50)
+const _OFFSET_WEIGHT_LABEL := Vector2(-20, 30)
+const _SUFFIX_POINTS_LABEL := "-points"
+const _SUFFIX_SERIES_LABEL := "-series"
+const _SUFFIX_TOTAL_POINTS_LABEL := "-total_points"
+const _SUFFIX_WEIGHT_LABEL := "-weight"
+const _TEXT_SERIES_LABEL := "X"
+
+@export var flags := 0b0
+
+var automaton: Node
+
+var _graphs: Array[Graph]
+
+
+func _ready() -> void:
+	layer = 3
+
+	graph_update_finished.connect(
+		func(graph: Graph, budget: int, points_remaining: float) -> void:
+			var label_name := graph.name + _SUFFIX_TOTAL_POINTS_LABEL
+			var old_label: Label = get_node_or_null(NodePath(label_name))
+			if old_label:
+				old_label.free() # Can't queue; replacement is too soon and we need the name
+			var new_label := Label.new()
+			new_label.name = label_name
+			new_label.text = "Spent {} of {}".format([budget - points_remaining, budget], "{}")
+			new_label.add_theme_font_size_override(&"font_size", _FONT_SIZE_TOTAL_POINTS_LABEL)
+			new_label.modulate = _COLOR_POINTS_LABEL
+			new_label.position = graph.global_position + _OFFSET_TOTAL_POINTS_LABEL
+			add_child(new_label)
+	)
+	in_series_changed.connect(
+		func(layer_name: String, cell_name: String, in_series: bool) -> void:
+			var label: Label = get_node(NodePath(layer_name + " " + cell_name + _SUFFIX_SERIES_LABEL))
+			label.visible = in_series
+	)
+	points_spent.connect(
+		func(graph_layer: Layer, spent: float) -> void:
+			var label_name := graph_layer.name + _SUFFIX_POINTS_LABEL
+			var old_label: Label = get_node_or_null(NodePath(label_name))
+			if old_label:
+				old_label.queue_free()
+			if spent > 0:
+				var new_label := Label.new()
+				new_label.name = label_name
+				new_label.position = graph_layer.active_cell.global_position + _OFFSET_POINTS_LABEL
+				new_label.text = str(snapped(spent, 0.01))
+				new_label.modulate = _COLOR_POINTS_LABEL
+				add_child(new_label)
+	)
+	weight_changed.connect(
+		func weight_changed(layer_name: String, cell_name: String, new_weight: float, weights_max: float) -> void:
+			var label: Label = get_node(NodePath(layer_name + " " + cell_name + _SUFFIX_WEIGHT_LABEL))
+			label.text = str(snapped(new_weight, 0.001))
+			label.modulate = _COLOR_WEIGHT_LABEL_MIN.lerp(_COLOR_WEIGHT_LABEL_MAX, new_weight / weights_max)
+	)
+
+
+func set_active(new_value: bool) -> void:
+	visible = new_value
+	if visible:
+		_setup()
+		set_block_signals(false)
+	else:
+		for child: Node in get_children():
+			child.queue_free()
+		set_block_signals(true)
+
+
+func _setup() -> void:
+	_graphs.assign(automaton.get_children() as Array[Graph])
+	for graph: Graph in _graphs:
+		if graph is LayerGraph:
+			for graph_layer: Node in graph.get_children():
+				var cells: Array[Node] = graph_layer.get_children()
+				if flags && Flags.SERIES:
+					for cell: Node in cells:
+						var new_label := Label.new()
+						new_label.name = graph_layer.name + " " + cell.name + _SUFFIX_SERIES_LABEL
+						new_label.position = (cell as Cell).global_position + _OFFSET_SERIES_LABEL
+						new_label.text = _TEXT_SERIES_LABEL
+						new_label.modulate = _COLOR_SERIES_LABEL
+						add_child(new_label)
+				if flags && Flags.WEIGHTS:
+					for cell: Node in cells:
+						var new_label := Label.new()
+						new_label.name = graph_layer.name + " " + cell.name + _SUFFIX_WEIGHT_LABEL
+						new_label.position = (cell as Cell).global_position + _OFFSET_WEIGHT_LABEL
+						new_label.text = "0.0"
+						new_label.modulate = _COLOR_WEIGHT_LABEL_MIN
+						add_child(new_label)
+		if graph is CellGraph:
+			pass # TODO

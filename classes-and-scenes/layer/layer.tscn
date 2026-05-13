@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dk2oqb6rihh30"]
+
+[ext_resource type="Script" uid="uid://w0y5bhhqtp1v" path="res://classes-and-scenes/layer/layer.gd" id="1_hrcbk"]
+
+[node name="Layer" type="Node2D" unique_id=704048227]
+script = ExtResource("1_hrcbk")

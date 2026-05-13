@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://8sce32jx8co7"]
+
+[ext_resource type="Script" uid="uid://bc82vb315ajwm" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cqtxhx255wc8s" path="res://classes-and-scenes/gui/gui.tscn" id="2_0xm2m"]
+[ext_resource type="Resource" uid="uid://dj3gql7f76ros" path="res://automatons/default.tres" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://58wu6btv318y" path="res://assets/images/node_bg.png" id="3_lquwl"]
+[ext_resource type="Script" path="res://classes-and-scenes/vfx/links.gd" id="4_lquwl"]
+
+[sub_resource type="Environment" id="Environment_lquwl"]
+background_mode = 3
+background_color = Color(0.49609375, 0.18797302, 0.18797302, 1)
+glow_enabled = true
+glow_levels/1 = 0.73
+glow_levels/2 = 0.73
+glow_levels/3 = 0.91
+glow_levels/5 = 0.91
+glow_levels/6 = 0.36
+glow_normalized = true
+glow_intensity = 0.2
+glow_strength = 2.0
+glow_mix = 1.0
+glow_bloom = 1.0
+glow_blend_mode = 4
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1bvp3"]
+viewport_path = NodePath("AutomatonViewport")
+
+[node name="Main" type="Node" unique_id=2143599859]
+script = ExtResource("1_ig7tw")
+automaton_schema = ExtResource("2_h2yge")
+
+[node name="Clock" type="Timer" parent="." unique_id=1785788046]
+wait_time = 0.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1518077702]
+environment = SubResource("Environment_lquwl")
+
+[node name="Background" type="ColorRect" parent="." unique_id=413867815]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="VFXBloomTexture" type="TextureRect" parent="." unique_id=22455913]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_1bvp3")
+metadata/_edit_lock_ = true
+
+[node name="AutomatonViewport" type="SubViewport" parent="." unique_id=747434833]
+unique_name_in_owner = true
+disable_3d = true
+transparent_bg = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 3
+
+[node name="AutomatonLayer" type="CanvasLayer" parent="AutomatonViewport" unique_id=969262697]
+unique_name_in_owner = true
+
+[node name="VFXPreviewTexture" type="TextureRect" parent="AutomatonViewport/AutomatonLayer" unique_id=1959418398]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 500.0
+offset_top = -20.0
+offset_right = 600.0
+offset_bottom = 80.0
+grow_vertical = 2
+texture = ExtResource("3_lquwl")
+
+[node name="VFX" type="Node" parent="AutomatonViewport/AutomatonLayer" unique_id=1447400939]
+
+[node name="Links" type="Node" parent="AutomatonViewport/AutomatonLayer/VFX" unique_id=801231597]
+script = ExtResource("4_lquwl")
+
+[node name="Automaton" type="Node" parent="AutomatonViewport/AutomatonLayer" unique_id=2084567588]
+unique_name_in_owner = true
+
+[node name="NoVFXLayer" type="CanvasLayer" parent="." unique_id=1728709689]
+layer = 2
+
+[node name="RenderTarget" type="TextureRect" parent="NoVFXLayer" unique_id=869781021]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_1bvp3")
+metadata/_edit_lock_ = true
+
+[node name="GUI" parent="NoVFXLayer" unique_id=774820630 instance=ExtResource("2_0xm2m")]
+unique_name_in_owner = true
+mouse_filter = 1
+metadata/_edit_lock_ = true
+
+[connection signal="timeout" from="Clock" to="." method="_on_clock_timeout_tests"]

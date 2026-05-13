@@ -1,0 +1,21 @@
+class_name CellGraph
+extends Graph
+## A Graph consisting of a collection of Cells.
+
+const CELL = preload("uid://4wnwfwt2gku6")
+
+# Parent provides a generic GraphSchema; narrow its type for type-safety and autocomplete
+@onready var _my_schema := schema as CellGraphSchema
+
+# Not @onreadys because they depend on schema (provided by parent at creation)
+# ...initialize settings vars...
+
+
+## Called from Main to get data of current Graph config.
+func export_config() -> GraphSchema:
+	return CellGraphSchema.new()
+
+
+## Called from Main on clock timeout.
+func update() -> void:
+	pass

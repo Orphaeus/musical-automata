@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://4wnwfwt2gku6"]
+
+[ext_resource type="Script" uid="uid://cgmmbhxcce6oq" path="res://classes-and-scenes/cell/cell.gd" id="1_7c3yk"]
+[ext_resource type="Texture2D" uid="uid://58wu6btv318y" path="res://assets/images/node_bg.png" id="2_24dme"]
+[ext_resource type="Texture2D" uid="uid://cflkug62uyovd" path="res://assets/images/a.png" id="3_d5rym"]
+[ext_resource type="Script" uid="uid://cxubkhe6clbaf" path="res://classes-and-scenes/cell/cell_audio_player.gd" id="4_2nn5k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qhem2"]
+radius = 32.0
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_7c3yk"]
+
+[node name="Cell" type="Node2D" unique_id=1305769857 groups=["cells"]]
+script = ExtResource("1_7c3yk")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=8473381]
+texture = ExtResource("2_24dme")
+
+[node name="NoteNameSprite" type="Sprite2D" parent="." unique_id=1220830994]
+texture = ExtResource("3_d5rym")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1069063891]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=647404199]
+shape = SubResource("CircleShape2D_qhem2")
+
+[node name="CellAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1513569311 groups=["generated_audio_stream_players"]]
+stream = SubResource("AudioStreamGenerator_7c3yk")
+volume_db = -30.0
+script = ExtResource("4_2nn5k")
+
+[node name="Marker2DTop" type="Marker2D" parent="." unique_id=1357325645]
+position = Vector2(0, -32)
+
+[node name="Marker2DBottom" type="Marker2D" parent="." unique_id=2018896216]
+position = Vector2(0, 32)
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

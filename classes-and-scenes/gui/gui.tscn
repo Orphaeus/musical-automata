@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://cqtxhx255wc8s"]
+
+[ext_resource type="Script" uid="uid://c77sg28ga381m" path="res://classes-and-scenes/gui/gui.gd" id="1_80edf"]
+[ext_resource type="Script" uid="uid://bklel8i3e3u8s" path="res://classes-and-scenes/gui/save_dialog_popup.gd" id="2_7hmwc"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_80edf"]
+device = -1
+keycode = 32
+unicode = 32
+
+[sub_resource type="Shortcut" id="Shortcut_6lon5"]
+events = [SubResource("InputEventKey_80edf")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_6lon5"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_q8o8l"]
+events = [SubResource("InputEventKey_6lon5")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_f3ncl"]
+device = -1
+command_or_control_autoremap = true
+keycode = 83
+unicode = 115
+
+[sub_resource type="Shortcut" id="Shortcut_7hmwc"]
+events = [SubResource("InputEventKey_f3ncl")]
+
+[node name="GUI" type="Control" unique_id=1750910359]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_80edf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1075920349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1352908608]
+self_modulate = Color(1, 1, 1, 0.28235295)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="StateLabel" type="Label" parent="VBoxContainer/PanelContainer" unique_id=910589469]
+unique_name_in_owner = true
+layout_mode = 2
+text = "STATE GOES HERE"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1142616218]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="StartStopButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1881895109]
+layout_mode = 2
+size_flags_horizontal = 3
+shortcut = SubResource("Shortcut_6lon5")
+text = "Start/Stop [Space]"
+
+[node name="ResetButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=2119913821]
+layout_mode = 2
+text = "Reset (NOT IMPLEMENTED)"
+
+[node name="ClearButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1319702577]
+layout_mode = 2
+size_flags_horizontal = 3
+shortcut = SubResource("Shortcut_q8o8l")
+text = "Clear [Esc]"
+
+[node name="SaveButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1618471417]
+layout_mode = 2
+shortcut = SubResource("Shortcut_7hmwc")
+text = "Save Config [Ctrl/Cmd+S]"
+
+[node name="SaveDialog" type="FileDialog" parent="." unique_id=890632408]
+oversampling_override = 1.0
+title = "Save automaton"
+initial_position = 1
+popup_window = true
+popup_wm_hint = true
+root_subfolder = "automatons"
+filters = PackedStringArray("*.tres")
+hidden_files_toggle_enabled = false
+file_filter_toggle_enabled = false
+favorites_enabled = false
+recent_list_enabled = false
+script = ExtResource("2_7hmwc")
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/StartStopButton" to="." method="_on_start_stop_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ClearButton" to="." method="_on_clear_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="confirmed" from="SaveDialog" to="SaveDialog" method="_on_confirmed"]
+[connection signal="save_confirmed" from="SaveDialog" to="." method="_on_save_dialog_popup_save_confirmed"]

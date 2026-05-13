@@ -1,0 +1,78 @@
+class_name LayerGraph
+extends Graph
+## A Graph organized into Layers of Cells.
+
+const _LAYER = preload("uid://dk2oqb6rihh30")
+const _LAYER_GRAPH_SCHEMA = preload("uid://b5v1iu4fwcd1g")
+
+var _ticks_since_series_change := 0
+
+## Live copy of schema data, can be modified at runtime.
+# Parent provides a generic GraphSchema; narrow its type for type-safety and autocomplete
+@onready var data := schema as LayerGraphSchema
+## Stores the previous series so we can choose to not charge layers for Cells that didn't change
+## but are now outside the series.
+@onready var _previous_series: Constants.Series = data.series
+
+
+func _ready() -> void:
+	# Set up self
+	name = str(get_parent().get_children().find(self)) + "-LayerGraph"
+	SignalBus.graph_setting_changed.connect(_update_setting)
+	# Set up new layers
+	for i: int in range(data.layer_schemas.size()):
+		var new_layer: Layer = _LAYER.instantiate()
+		new_layer.schema = data.layer_schemas[i]
+		new_layer.position = position - Vector2(0, data.layer_spacing * i)
+		add_child(new_layer)
+		i += 1
+
+
+## Called from Main on clock timeout.
+func update() -> void:
+	if data.series != _previous_series:
+		_ticks_since_series_change = 0
+	else:
+		_ticks_since_series_change += 1
+	var points: float = data.budget
+	var active_cells: Array[Cell] = []
+	# Account for costs of already active Cells
+	for layer: Layer in get_children():
+		if layer.active_cell.pitch not in data.series_pitches:
+			points -= calculate_cost(layer.active_cell, layer.data.register)
+	# Update Layers
+	for layer: Layer in get_children():
+		points = layer.process_input(points)
+		active_cells.append(layer.active_cell)
+	# Push state info for VFX update
+	SignalBus.chain_updated.emit(self, active_cells)
+	Debug.graph_update_finished.emit(self, data.budget, points)
+
+
+## Determines the cost of a cell based on its Layer's register and this graph's current series.
+func calculate_cost(cell: Cell, register: Constants.Register) -> float:
+	var cost := 0.0
+	if (
+		cell.pitch not in data.series_pitches
+		and cell.last_move < _ticks_since_series_change # Don't charge Cells that are out-of-series only because the series changed
+	):
+		cost += data.non_series_base_cost * data.register_cost_scalars[register]
+	return cost
+
+
+## Called from Main to get data of current Graph config.
+func export_config() -> LayerGraphSchema:
+	data.layer_schemas.clear()
+	for layer: Layer in get_children():
+		data.layer_schemas.append(layer.data)
+	print(data.layer_schemas)
+	return data
+
+
+func reset() -> void:
+	data = schema
+	# TODO: Need to actually update children
+
+
+func _update_setting(setting_name: StringName, new_value: float) -> void:
+	set(setting_name.to_lower().to_snake_case(), new_value)

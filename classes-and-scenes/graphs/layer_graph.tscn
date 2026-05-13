@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bocf1ylgfixmm"]
+
+[ext_resource type="Script" uid="uid://50xnmdt72qet" path="res://classes-and-scenes/graphs/layer_graph.gd" id="1_unh6i"]
+
+[node name="LayerGraph" type="Node2D" unique_id=1234193803]
+script = ExtResource("1_unh6i")

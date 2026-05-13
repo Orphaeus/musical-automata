@@ -1,0 +1,59 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Musical Automata"
+run/main_scene="uid://8sce32jx8co7"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/low_processor_mode=true
+
+[audio]
+
+buses/default_bus_layout="uid://bbi2tqckyreie"
+
+[autoload]
+
+Settings="*uid://dd5wkhn8paj61"
+SignalBus="*res://singletons/signal_bus.gd"
+Debug="*uid://ceorya4vl0c57"
+
+[compression]
+
+formats/quality/msaa_2d=0
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+gdscript/warnings/unsafe_property_access=1
+gdscript/warnings/unsafe_method_access=1
+gdscript/warnings/unsafe_cast=1
+gdscript/warnings/unsafe_call_argument=1
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+
+[editor]
+
+version_control/plugin_name="GitPlugin"
+version_control/autoload_on_startup=true
+
+[global_group]
+
+generated_audio_stream_players="Only AudioStreamPlayers that use AudioStreamGenerators"
+cells="All cells in the automaton"
+
+[rendering]
+
+anti_aliasing/quality/msaa_2d=3
+environment/defaults/default_clear_color=Color(0.05078125, 0.05078125, 0.05078125, 1)
