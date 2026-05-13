@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="AutomatonSchema" format=3 uid="uid://dj3gql7f76ros"]
+
+[ext_resource type="Script" uid="uid://dx2pd0cr41t35" path="res://custom-resources/graph_schema.gd" id="1_ux2h7"]
+[ext_resource type="Script" uid="uid://dhvdhxe005ilj" path="res://custom-resources/layer_schema.gd" id="2_54xit"]
+[ext_resource type="Script" uid="uid://2wnq4u07sonr" path="res://custom-resources/ambitus.gd" id="3_d6vhq"]
+[ext_resource type="Script" uid="uid://b5v1iu4fwcd1g" path="res://custom-resources/layer_graph_schema.gd" id="3_w15bm"]
+[ext_resource type="Script" uid="uid://c7mil7jpvpneh" path="res://custom-resources/automaton_schema.gd" id="4_j7huv"]
+
+[sub_resource type="Resource" id="Resource_d6vhq"]
+script = ExtResource("3_d6vhq")
+start = 20
+end = 32
+metadata/_custom_type_script = "uid://2wnq4u07sonr"
+
+[sub_resource type="Resource" id="Resource_yq54a"]
+script = ExtResource("2_54xit")
+active_cell_idx = 5
+oscillator = 3
+ambitus = SubResource("Resource_d6vhq")
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_0rj1g"]
+script = ExtResource("3_d6vhq")
+start = 32
+end = 44
+metadata/_custom_type_script = "uid://2wnq4u07sonr"
+
+[sub_resource type="Resource" id="Resource_ag71h"]
+script = ExtResource("2_54xit")
+active_cell_idx = 5
+register = 1
+ambitus = SubResource("Resource_0rj1g")
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_dwbes"]
+script = ExtResource("3_d6vhq")
+start = 39
+end = 51
+metadata/_custom_type_script = "uid://2wnq4u07sonr"
+
+[sub_resource type="Resource" id="Resource_5mp62"]
+script = ExtResource("2_54xit")
+active_cell_idx = 5
+register = 2
+ambitus = SubResource("Resource_dwbes")
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_ie2fg"]
+script = ExtResource("3_d6vhq")
+start = 44
+end = 56
+metadata/_custom_type_script = "uid://2wnq4u07sonr"
+
+[sub_resource type="Resource" id="Resource_gksy7"]
+script = ExtResource("2_54xit")
+active_cell_idx = 5
+register = 3
+ambitus = SubResource("Resource_ie2fg")
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_w0f7e"]
+script = ExtResource("3_w15bm")
+tonic = 1
+series = 0
+layer_schemas = Array[ExtResource("2_54xit")]([SubResource("Resource_yq54a"), SubResource("Resource_ag71h"), SubResource("Resource_5mp62"), SubResource("Resource_gksy7")])
+metadata/_custom_type_script = "uid://b5v1iu4fwcd1g"
+
+[resource]
+script = ExtResource("4_j7huv")
+graph_schemas = Array[ExtResource("1_ux2h7")]([SubResource("Resource_w0f7e")])
+metadata/_custom_type_script = "uid://c7mil7jpvpneh"
