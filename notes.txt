@@ -5,18 +5,21 @@ https://www.desmos.com/calculator/pkvfrapwoo
 
 === TODO - FEATURES ===
 - Bass movement
+- Dynamics...........duh
 - Customize sounds further with effects on buses
 - Final Bluefield GUI
-	- Fix GUI and/or rendering layers blocking input
 - Handle modes other than ionian
 - Triplets
 - Scale and arrange graphs dynamically but also remember manual repositioning
 - Resolution bias based on number of voices already in a detected chord
 - Convert overtones to new series format
 
+=== TODO - TWEAKS ===
+- EASY: Layer and LayerGraph don't need to be scenes - create Node2Ds at runtime and attach appropriate scripts
+- Load defaults from GraphSchemas if none provided in AutomatonSchema
+
 === TODO - BUGS ===
-- Changing series mid-run can cause a "freeze" if too many active pitches are outside the new series,
-	causing the graph to get stuck having overrun its budget
+
 
 
 === THINGS TO AUDIT ===
