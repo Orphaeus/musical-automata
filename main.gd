@@ -17,17 +17,14 @@ var running := false:
 		_gui.update_label_text("running") if running else _gui.update_label_text("stopped")
 
 @onready var _automaton: Node = %Automaton
-@onready var _automaton_viewport: SubViewport = %AutomatonViewport
 @onready var _clock: Timer = $Clock
 @onready var _gui: GUI = %GUI
-@onready var _no_vfx_layer: CanvasLayer = $NoVFXLayer
 
 
 func _ready() -> void:
 	_connect_signals()
 	_clock.wait_time = 60 / (4 * float(Settings.tempo)) # Four 16ths per beat
 	_load_automaton_schema(automaton_schema.resource_path.split("/")[-1].split(".")[0], Config.SAVE_PATH_DEV)
-	_automaton_viewport.size = get_viewport().get_visible_rect().size
 	if Settings.use_debug:
 		Debug.automaton = _automaton
 		Debug.flags = Debug.Flags.ALL

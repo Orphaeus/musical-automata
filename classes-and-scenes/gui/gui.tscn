@@ -27,28 +27,23 @@ unicode = 115
 [sub_resource type="Shortcut" id="Shortcut_7hmwc"]
 events = [SubResource("InputEventKey_f3ncl")]
 
-[node name="GUI" type="Control" unique_id=1750910359]
-layout_mode = 3
+[node name="GUI" type="VBoxContainer" unique_id=802253746]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+alignment = 2
 script = ExtResource("1_80edf")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1075920349]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 2
+layout_mode = 2
+size_flags_vertical = 8
 
 [node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1352908608]
 self_modulate = Color(1, 1, 1, 0.28235295)
 layout_mode = 2
-size_flags_vertical = 8
 
 [node name="StateLabel" type="Label" parent="VBoxContainer/PanelContainer" unique_id=910589469]
 unique_name_in_owner = true

@@ -9,21 +9,20 @@
 [sub_resource type="Environment" id="Environment_lquwl"]
 background_mode = 3
 background_color = Color(0.49609375, 0.18797302, 0.18797302, 1)
+background_canvas_max_layer = -1
 glow_enabled = true
-glow_levels/1 = 0.73
-glow_levels/2 = 0.73
-glow_levels/3 = 0.91
-glow_levels/5 = 0.91
-glow_levels/6 = 0.36
-glow_normalized = true
-glow_intensity = 0.2
-glow_strength = 2.0
+glow_levels/1 = 1.02
+glow_levels/2 = 1.19
+glow_levels/3 = 5.1
+glow_levels/4 = 3.67
+glow_levels/5 = 3.9
+glow_levels/6 = 2.55
+glow_intensity = 4.0
 glow_mix = 1.0
-glow_bloom = 1.0
-glow_blend_mode = 4
+glow_bloom = 0.5
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_1bvp3"]
-viewport_path = NodePath("AutomatonViewport")
+[sub_resource type="ViewportTexture" id="ViewportTexture_lquwl"]
+viewport_path = NodePath("ForegroundLayer/SubViewportContainer/AutomatonViewport")
 
 [node name="Main" type="Node" unique_id=2143599859]
 script = ExtResource("1_ig7tw")
@@ -35,7 +34,10 @@ wait_time = 0.5
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1518077702]
 environment = SubResource("Environment_lquwl")
 
-[node name="Background" type="ColorRect" parent="." unique_id=413867815]
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=77911480]
+layer = -2
+
+[node name="Background" type="ColorRect" parent="BackgroundLayer" unique_id=413867815]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -44,60 +46,60 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 metadata/_edit_lock_ = true
 
-[node name="VFXBloomTexture" type="TextureRect" parent="." unique_id=22455913]
+[node name="BloomLayer" type="CanvasLayer" parent="." unique_id=1956150840]
+layer = -1
+
+[node name="BloomTexture" type="TextureRect" parent="BloomLayer" unique_id=22455913]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 0.00012207031
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("ViewportTexture_1bvp3")
+texture = SubResource("ViewportTexture_lquwl")
 metadata/_edit_lock_ = true
 
-[node name="AutomatonViewport" type="SubViewport" parent="." unique_id=747434833]
-unique_name_in_owner = true
+[node name="ForegroundLayer" type="CanvasLayer" parent="." unique_id=1728709689]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="ForegroundLayer" unique_id=1992812812]
+offset_right = 1920.0
+offset_bottom = 1080.0
+stretch = true
+
+[node name="AutomatonViewport" type="SubViewport" parent="ForegroundLayer/SubViewportContainer" unique_id=747434833]
 disable_3d = true
 transparent_bg = true
+handle_input_locally = false
+msaa_2d = 3
+physics_object_picking = true
 size = Vector2i(1920, 1080)
-render_target_update_mode = 3
+render_target_update_mode = 4
 
-[node name="AutomatonLayer" type="CanvasLayer" parent="AutomatonViewport" unique_id=969262697]
-unique_name_in_owner = true
+[node name="VFX" type="Node" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport" unique_id=1447400939]
 
-[node name="VFXPreviewTexture" type="TextureRect" parent="AutomatonViewport/AutomatonLayer" unique_id=1959418398]
+[node name="Links" type="Node" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport/VFX" unique_id=801231597]
+script = ExtResource("4_lquwl")
+
+[node name="VFXPreviewTexture" type="TextureRect" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport/VFX" unique_id=1959418398]
 visible = false
-anchors_preset = 4
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 500.0
-offset_top = -20.0
-offset_right = 600.0
-offset_bottom = 80.0
+offset_left = -32.5
+offset_top = -32.5
+offset_right = 32.5
+offset_bottom = 32.5
+grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_lquwl")
 
-[node name="VFX" type="Node" parent="AutomatonViewport/AutomatonLayer" unique_id=1447400939]
-
-[node name="Links" type="Node" parent="AutomatonViewport/AutomatonLayer/VFX" unique_id=801231597]
-script = ExtResource("4_lquwl")
-
-[node name="Automaton" type="Node" parent="AutomatonViewport/AutomatonLayer" unique_id=2084567588]
+[node name="Automaton" type="Node" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport" unique_id=1651807916]
 unique_name_in_owner = true
 
-[node name="NoVFXLayer" type="CanvasLayer" parent="." unique_id=1728709689]
-layer = 2
-
-[node name="RenderTarget" type="TextureRect" parent="NoVFXLayer" unique_id=869781021]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("ViewportTexture_1bvp3")
-metadata/_edit_lock_ = true
-
-[node name="GUI" parent="NoVFXLayer" unique_id=774820630 instance=ExtResource("2_0xm2m")]
+[node name="GUI" parent="ForegroundLayer" unique_id=774820630 instance=ExtResource("2_0xm2m")]
 unique_name_in_owner = true
-mouse_filter = 1
 metadata/_edit_lock_ = true
 
 [connection signal="timeout" from="Clock" to="." method="_on_clock_timeout_tests"]
