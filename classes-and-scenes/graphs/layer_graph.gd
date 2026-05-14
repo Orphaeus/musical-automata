@@ -38,8 +38,9 @@ func update() -> void:
 	var active_cells: Array[Cell] = []
 	# Account for costs of already active Cells
 	for layer: Layer in get_children():
-		if layer.active_cell.pitch not in data.series_pitches:
-			points -= calculate_cost(layer.active_cell, layer.data.register)
+		if layer.active_cell: # Probably a more OO way to do this
+			if layer.active_cell.pitch not in data.series_pitches:
+				points -= calculate_cost(layer.active_cell, layer.data.register)
 	# Update Layers
 	for layer: Layer in get_children():
 		points = layer.process_input(points)
