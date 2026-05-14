@@ -2,9 +2,7 @@ class_name Main
 extends Node
 ## Loads, runs, and saves musical automata configurations.
 
-const AUTOMATON_SCHEMA = preload("uid://c7mil7jpvpneh")
-const CELL_GRAPH := preload("uid://cuaxh12huo2d6")
-const LAYER_GRAPH = preload("uid://bocf1ylgfixmm")
+const _LAYER_GRAPH = preload("uid://gbumm2k30cpj")
 
 ## Editor helper only.
 @export var automaton_schema: AutomatonSchema
@@ -66,7 +64,7 @@ func _load_automaton_schema(filename: String, path: String) -> void:
 	for graph_schema: GraphSchema in new_automaton_schema.graph_schemas:
 		var new_graph: Graph
 		if graph_schema is LayerGraphSchema:
-			new_graph = LAYER_GRAPH.instantiate()
+			new_graph = _LAYER_GRAPH.instantiate()
 		if graph_schema is CellGraphSchema:
 			pass #TODO: new_graph = CELL_GRAPH.instantiate()
 		new_graph.schema = graph_schema
@@ -81,7 +79,7 @@ func _load_automaton_schema(filename: String, path: String) -> void:
 
 ## Collects current config from Graphs and AudioServer and saves it to memory.
 func _save_automaton_schema(filename: String, path: String) -> void:
-	var new_automaton_schema: AutomatonSchema = AUTOMATON_SCHEMA.new()
+	var new_automaton_schema := AutomatonSchema.new()
 	new_automaton_schema.bus_layout = AudioServer.generate_bus_layout()
 	for graph: Graph in _automaton.get_children():
 		new_automaton_schema.graph_schemas.append(graph.export_config())

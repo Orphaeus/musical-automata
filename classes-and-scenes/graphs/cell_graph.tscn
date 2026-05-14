@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cuaxh12huo2d6"]
-
-[ext_resource type="Script" uid="uid://cqbxjbbetb3fn" path="res://classes-and-scenes/graphs/cell_graph.gd" id="1_ip6ij"]
-
-[node name="CellGraph" type="Node2D" unique_id=1632366235]
-script = ExtResource("1_ip6ij")

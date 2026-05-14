@@ -1,5 +1,5 @@
 @abstract class_name Graph
-extends Node2D
+extends BoxContainer
 ## Abstract base class for LayerGraph and CellGraph.
 
 ## Describes how this Graph should be set up (type, settings, etc). "Overridden" by subclasses

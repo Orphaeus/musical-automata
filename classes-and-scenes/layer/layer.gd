@@ -1,23 +1,17 @@
 class_name Layer
-extends Node2D
+extends HBoxContainer
 ## A 1-dimensional group of Cells that takes inputs and produces outputs.
 
-const _CELL = preload("uid://4wnwfwt2gku6")
-const _LAYER_SCHEMA = preload("uid://dhvdhxe005ilj")
+const _CELL = preload("uid://cq7uej5iw1y51")
+const _LAYER_CELL_GROUP = preload("uid://cylbsnhjwyq4c")
 
 ## Which of the Layer's Cells is currently active.
-var active_cell: Cell:
-	set(new_cell):
-		# Only one cell may be active at a time
-		if active_cell:
-			active_cell.set_state(false)
-		active_cell = new_cell
-		data.active_cell_idx = _my_cells.find(active_cell)
+var active_cell: Cell
 
 var _audio_bus_name := ""
 var _my_cells: Array[Cell] = []
 
-@onready var schema: LayerSchema # Provided by parent at creation (but before entering tree)
+@export var schema: LayerSchema # Provided by parent at creation (but before entering tree)
 ## Live copy of schema data, can be modified at runtime.
 @onready var data: LayerSchema = schema
 
@@ -28,7 +22,7 @@ var _my_cells: Array[Cell] = []
 func _ready() -> void:
 	# Set up self
 	name = "{}-{}".format([get_parent().get_children().find(self), Constants.Register.keys()[data.register]], "{}")
-	_audio_bus_name = _my_graph.name + " " + name
+#	_audio_bus_name = _my_graph.name + " " + name
 	SignalBus.clear_pressed.connect(func() -> void: active_cell = null)
 
 	# Set up Cells
@@ -37,18 +31,28 @@ func _ready() -> void:
 		var new_cell: Cell = _CELL.instantiate()
 		new_cell.position = new_cell_coords
 		new_cell.pitch = data.pitches[i] as Constants.SPNPitch
-		new_cell.clicked.connect(
-			func(cell: Cell) -> void:
-				active_cell = null if cell == active_cell else cell
-		)
+		#new_cell.clicked.connect(
+			#func(cell: Cell) -> void:
+				#active_cell = null if cell == active_cell else cell
+		#)
 		add_child(new_cell)
 		_my_cells.append(new_cell)
 		if i == data.active_cell_idx:
-			new_cell.set_state(true)
+			new_cell.button_pressed = true
 			active_cell = new_cell
 		new_cell.set_audio_bus(_audio_bus_name)
 		new_cell.set_oscillator(Oscillators.get_oscillator(data.oscillator))
-		new_cell_coords.x += data.cell_spacing
+		#new_cell_coords.x += data.cell_spacing
+		new_cell.button_group = _LAYER_CELL_GROUP
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if (
+			(event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT
+			and event.is_pressed()
+		):
+			pass # TODO: Right-click behavior
 
 
 ## Called by parent Graph. Receives a number of points and returns that number minus any spent.
@@ -105,7 +109,7 @@ func process_input(points_remaining: float) -> float:
 				# Pick a cell to activate
 				var i: float = _pick_random_weighted(weights)
 				active_cell = affordable_cells[i]
-				active_cell.set_state(true)
+				active_cell.button_pressed = true
 				points_remaining -= affordable_cell_costs[i]
 				spent = affordable_cell_costs[i] # DEBUG
 

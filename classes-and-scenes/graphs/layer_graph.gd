@@ -2,8 +2,7 @@ class_name LayerGraph
 extends Graph
 ## A Graph organized into Layers of Cells.
 
-const _LAYER = preload("uid://dk2oqb6rihh30")
-const _LAYER_GRAPH_SCHEMA = preload("uid://b5v1iu4fwcd1g")
+const _LAYER = preload("uid://cgqdvc3r5yjua")
 
 var _ticks_since_series_change := 0
 
