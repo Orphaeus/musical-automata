@@ -18,10 +18,10 @@ const _COLOR_SERIES_LABEL := Color(1.0, 0.0, 0.0, 1.0)
 const _COLOR_WEIGHT_LABEL_MAX := Color(0.696, 0.996, 0.87, 1.0)
 const _COLOR_WEIGHT_LABEL_MIN := Color(0.051, 0.219, 0.105, 1.0)
 const _FONT_SIZE_TOTAL_POINTS_LABEL := 32
-const _OFFSET_POINTS_LABEL := Vector2(-18, -56)
-const _OFFSET_SERIES_LABEL := Vector2(-5, -56)
-const _OFFSET_TOTAL_POINTS_LABEL := Vector2(0, 50)
-const _OFFSET_WEIGHT_LABEL := Vector2(-20, 30)
+const _OFFSET_POINTS_LABEL := Vector2(18, -24)
+const _OFFSET_SERIES_LABEL := Vector2(28, -24)
+const _OFFSET_TOTAL_POINTS_LABEL := Vector2(0, -72)
+const _OFFSET_WEIGHT_LABEL := Vector2(20, 64)
 const _SUFFIX_POINTS_LABEL := "-points"
 const _SUFFIX_SERIES_LABEL := "-series"
 const _SUFFIX_TOTAL_POINTS_LABEL := "-total_points"
@@ -30,7 +30,8 @@ const _TEXT_SERIES_LABEL := "X"
 
 @export var flags := 0b0
 
-var automaton: Node
+## Set by main at start for now
+var automaton: Automaton
 
 var _graphs: Array[Graph]
 
@@ -69,6 +70,8 @@ func _ready() -> void:
 				new_label.position = graph_layer.active_cell.global_position + _OFFSET_POINTS_LABEL
 				new_label.text = str(snapped(spent, 0.01))
 				new_label.modulate = _COLOR_POINTS_LABEL
+				new_label.add_theme_color_override(&"font_outline_color", Color())
+				new_label.add_theme_constant_override(&"outline_size", 8)
 				add_child(new_label)
 	)
 	weight_changed.connect(
@@ -79,8 +82,9 @@ func _ready() -> void:
 	)
 
 
-func set_active(new_value: bool) -> void:
+func set_active(new_value: bool, p_flags: int) -> void:
 	visible = new_value
+	flags = p_flags
 	if visible:
 		_setup()
 		set_block_signals(false)
@@ -91,24 +95,24 @@ func set_active(new_value: bool) -> void:
 
 
 func _setup() -> void:
-	_graphs.assign(automaton.get_children() as Array[Graph])
+	_graphs.assign(automaton.get_children())
 	for graph: Graph in _graphs:
 		if graph is LayerGraph:
-			for graph_layer: Node in graph.get_children():
-				var cells: Array[Node] = graph_layer.get_children()
+			for graph_layer: Layer in (graph as LayerGraph).get_layers():
+				var cells: Array[Cell] = graph_layer.get_cells()
 				if flags && Flags.SERIES:
-					for cell: Node in cells:
+					for cell: Cell in cells:
 						var new_label := Label.new()
 						new_label.name = graph_layer.name + " " + cell.name + _SUFFIX_SERIES_LABEL
-						new_label.position = (cell as Cell).global_position + _OFFSET_SERIES_LABEL
+						new_label.position = cell.global_position + _OFFSET_SERIES_LABEL
 						new_label.text = _TEXT_SERIES_LABEL
 						new_label.modulate = _COLOR_SERIES_LABEL
 						add_child(new_label)
 				if flags && Flags.WEIGHTS:
-					for cell: Node in cells:
+					for cell: Cell in cells:
 						var new_label := Label.new()
 						new_label.name = graph_layer.name + " " + cell.name + _SUFFIX_WEIGHT_LABEL
-						new_label.position = (cell as Cell).global_position + _OFFSET_WEIGHT_LABEL
+						new_label.position = cell.global_position + _OFFSET_WEIGHT_LABEL
 						new_label.text = "0.0"
 						new_label.modulate = _COLOR_WEIGHT_LABEL_MIN
 						add_child(new_label)

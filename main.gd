@@ -14,7 +14,7 @@ var running := false:
 		_clock.start() if running else _clock.stop()
 		_gui.update_label_text("running") if running else _gui.update_label_text("stopped")
 
-@onready var _automaton: Node = %Automaton
+@onready var _automaton: Automaton = %Automaton
 @onready var _clock: Timer = $Clock
 @onready var _gui: GUI = %GUI
 
@@ -23,15 +23,10 @@ func _ready() -> void:
 	_connect_signals()
 	_clock.wait_time = 60 / (4 * float(Settings.tempo)) # Four 16ths per beat
 	_load_automaton_schema(automaton_schema.resource_path.split("/")[-1].split(".")[0], Config.SAVE_PATH_DEV)
+	_automaton.arrange_graphs.call_deferred()
 	if Settings.use_debug:
 		Debug.automaton = _automaton
-		Debug.flags = Debug.Flags.ALL
-		Debug.set_active(true)
-
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_accept"):
-		running = !running
+		Debug.set_active.call_deferred(true, Debug.Flags.ALL)
 
 
 ## Organizational method that groups all signal connections and their lambdas together.
@@ -66,15 +61,10 @@ func _load_automaton_schema(filename: String, path: String) -> void:
 		if graph_schema is LayerGraphSchema:
 			new_graph = _LAYER_GRAPH.instantiate()
 		if graph_schema is CellGraphSchema:
-			pass #TODO: new_graph = CELL_GRAPH.instantiate()
+			pass # TODO
 		new_graph.schema = graph_schema
 		_automaton.add_child(new_graph)
-	# Arrange Graphs on screen
-	for graph: Graph in _automaton.get_children():
-		if graph.schema.position:
-			graph.position = graph.schema.position
-		else:
-			pass # TODO: Set positions dynamically
+
 
 
 ## Collects current config from Graphs and AudioServer and saves it to memory.

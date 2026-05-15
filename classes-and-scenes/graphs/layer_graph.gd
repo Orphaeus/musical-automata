@@ -18,12 +18,15 @@ func _ready() -> void:
 	# Set up self
 	name = str(get_parent().get_children().find(self)) + "-LayerGraph"
 	SignalBus.graph_setting_changed.connect(_update_setting)
+	add_theme_constant_override(&"separation", data.layer_spacing)
+
 	# Set up new layers
 	for i: int in range(data.layer_schemas.size()):
 		var new_layer: Layer = _LAYER.instantiate()
 		new_layer.schema = data.layer_schemas[i]
 		new_layer.position = position - Vector2(0, data.layer_spacing * i)
 		add_child(new_layer)
+		move_child(new_layer, 0)
 		i += 1
 
 
@@ -36,12 +39,12 @@ func update() -> void:
 	var points: float = data.budget
 	var active_cells: Array[Cell] = []
 	# Account for costs of already active Cells
-	for layer: Layer in get_children():
+	for layer: Layer in get_layers():
 		if layer.active_cell: # Probably a more OO way to do this
 			if layer.active_cell.pitch not in data.series_pitches:
 				points -= calculate_cost(layer.active_cell, layer.data.register)
 	# Update Layers
-	for layer: Layer in get_children():
+	for layer: Layer in get_layers():
 		points = layer.process_input(points)
 		active_cells.append(layer.active_cell)
 	# Push state info for VFX update
@@ -67,6 +70,15 @@ func export_config() -> LayerGraphSchema:
 		data.layer_schemas.append(layer.data)
 	print(data.layer_schemas)
 	return data
+
+
+## Returns this LayerGraph's Layers in the order that they are defined in the LayerGraphSchema. Due
+## to the strict ordering enforced by VBoxContainer, this is NOT tree order.
+func get_layers() -> Array[Layer]:
+	var layers: Array[Layer]
+	layers.assign(get_children())
+	layers.reverse()
+	return layers
 
 
 func reset() -> void:
