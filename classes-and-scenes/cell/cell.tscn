@@ -8,8 +8,8 @@
 [sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_xsywd"]
 
 [node name="Cell" type="TextureButton" unique_id=1529127954]
+mouse_filter = 1
 toggle_mode = true
-button_mask = 3
 texture_normal = ExtResource("1_e11m5")
 script = ExtResource("2_082x4")
 

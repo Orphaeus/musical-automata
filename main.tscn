@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://58wu6btv318y" path="res://assets/images/node_bg.png" id="3_lquwl"]
 [ext_resource type="Script" path="res://classes-and-scenes/vfx/links.gd" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://dh57urgwwlclw" path="res://automaton.gd" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://bf037o5gibmi2" path="res://classes-and-scenes/gui/context_menu.gd" id="7_272bh"]
 
 [sub_resource type="Environment" id="Environment_lquwl"]
 background_mode = 3
@@ -23,7 +24,7 @@ glow_mix = 1.0
 glow_bloom = 0.5
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_lquwl"]
-viewport_path = NodePath("ForegroundLayer/SubViewportContainer/AutomatonViewport")
+viewport_path = NodePath("SubViewportContainer/AutomatonViewport")
 
 [node name="Main" type="Node" unique_id=2143599859]
 script = ExtResource("1_ig7tw")
@@ -60,14 +61,12 @@ grow_vertical = 2
 texture = SubResource("ViewportTexture_lquwl")
 metadata/_edit_lock_ = true
 
-[node name="ForegroundLayer" type="CanvasLayer" parent="." unique_id=1728709689]
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="ForegroundLayer" unique_id=1992812812]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1992812812]
 offset_right = 1920.0
 offset_bottom = 1080.0
 stretch = true
 
-[node name="AutomatonViewport" type="SubViewport" parent="ForegroundLayer/SubViewportContainer" unique_id=747434833]
+[node name="AutomatonViewport" type="SubViewport" parent="SubViewportContainer" unique_id=747434833]
 disable_3d = true
 transparent_bg = true
 handle_input_locally = false
@@ -76,12 +75,12 @@ physics_object_picking = true
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="VFX" type="Node" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport" unique_id=1447400939]
+[node name="VFX" type="Node" parent="SubViewportContainer/AutomatonViewport" unique_id=1447400939]
 
-[node name="Links" type="Node" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport/VFX" unique_id=801231597]
+[node name="Links" type="Node" parent="SubViewportContainer/AutomatonViewport/VFX" unique_id=801231597]
 script = ExtResource("4_lquwl")
 
-[node name="VFXPreviewTexture" type="TextureRect" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport/VFX" unique_id=1959418398]
+[node name="VFXPreviewTexture" type="TextureRect" parent="SubViewportContainer/AutomatonViewport/VFX" unique_id=1959418398]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -96,12 +95,17 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_lquwl")
 
-[node name="Automaton" type="Node" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport" unique_id=796459178]
+[node name="Automaton" type="Node" parent="SubViewportContainer/AutomatonViewport" unique_id=796459178]
 unique_name_in_owner = true
 script = ExtResource("5_7mycd")
 
-[node name="GUI" parent="ForegroundLayer" unique_id=774820630 instance=ExtResource("2_0xm2m")]
+[node name="GUI" parent="." unique_id=774820630 instance=ExtResource("2_0xm2m")]
 unique_name_in_owner = true
 metadata/_edit_lock_ = true
+
+[node name="ContextMenu" type="PopupMenu" parent="." unique_id=1372029536]
+disable_3d = true
+oversampling_override = 1.0
+script = ExtResource("7_272bh")
 
 [connection signal="timeout" from="Clock" to="." method="_on_clock_timeout_tests"]

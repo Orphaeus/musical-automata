@@ -15,7 +15,6 @@ extends Resource
 ## List of pitches assigned to the Layer's Cells.
 @export var pitches: Array[Constants.SPNPitch] = []
 
-
 ## Editor helper only. Immediately sets pitches at load time if given a value (setter is called when
 ## the automaton is loaded).
 @export var ambitus: Ambitus:
