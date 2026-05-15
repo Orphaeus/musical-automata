@@ -6,13 +6,8 @@ enum Mode {
 	LAYER,
 }
 
-const _AMBITUS_OPTION = preload("uid://8vqkk4xqbcyl")
-const _DROPDOWN_OPTION = preload("uid://d18dnxxjoeb7a")
-const _LAYER_LIST_CONTAINER = preload("uid://ce61yy36fv3wn")
-const _REGISTER_OPTION = preload("uid://c17lwk3d8y60c")
-const _SECTION_TITLE_CONTAINER = preload("uid://blcs7lmfwtfry")
-const _SLIDER_OPTION = preload("uid://xlslh8oqkyy2")
-const _TOGGLE_OPTION = preload("uid://c37hp71cpx4ie")
+const _GRAPH_MODE_OPTIONS = preload("uid://bw5stdmbecdbq")
+const _LAYER_MODE_OPTIONS = preload("uid://fio53yodh7or")
 
 var _current_options: VBoxContainer
 var _edit_target: Control
@@ -27,15 +22,36 @@ func _ready() -> void:
 
 
 func _switch_mode(mode: Mode) -> void:
-	for child: Control in _current_options.get_children():
-		child.queue_free()
+	if _current_options:
+		_current_options.free()
 
 	_menu_title_label.text = "Edit " + _edit_target.name
 	match mode:
 		Mode.GRAPH:
 			pass
 		Mode.LAYER:
-			pass
+			var layer := _edit_target as Layer
+			var new_options: LayerModeOptions = _LAYER_MODE_OPTIONS.instantiate()
+			new_options.register_changed.connect(
+				func(new_register: Constants.Register) -> void:
+					layer.data.register = new_register
+			)
+			new_options.ambitus_changed.connect(
+				func(new_ambitus: Ambitus) -> void:
+					layer.data.ambitus = new_ambitus
+			)
+			new_options.starting_pitch_changed.connect(
+				func(new_pitch: Constants.SPNPitch) -> void:
+					layer.data.active_cell_idx = layer.data.pitches.find(new_pitch)
+			)
+			new_options.oscillator_changed.connect(
+				func(new_oscillator: Oscillators.Oscillator) -> void:
+					layer.data.oscillator = new_oscillator
+			)
+			_content.add_child(new_options)
+			_content.move_child(new_options, 1)
+			_current_options = new_options
+			new_options.setup(layer)
 
 
 func _on_close_button_pressed() -> void:

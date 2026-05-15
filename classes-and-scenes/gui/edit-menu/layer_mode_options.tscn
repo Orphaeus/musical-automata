@@ -1,5 +1,68 @@
 [gd_scene format=3 uid="uid://fio53yodh7or"]
 
+[ext_resource type="Script" uid="uid://fgsdre5rtrp7" path="res://classes-and-scenes/gui/edit-menu/layer_mode_options.gd" id="1_qs36j"]
+[ext_resource type="PackedScene" uid="uid://d18dnxxjoeb7a" path="res://classes-and-scenes/gui/edit-menu/components/dropdown_option.tscn" id="1_y5is4"]
+[ext_resource type="PackedScene" uid="uid://8vqkk4xqbcyl" path="res://classes-and-scenes/gui/edit-menu/components/ambitus_option.tscn" id="2_qs36j"]
+
 [node name="LayerModeOptions" type="VBoxContainer" unique_id=2108336937]
 offset_right = 40.0
 offset_bottom = 40.0
+size_flags_vertical = 3
+theme_override_constants/separation = 26
+script = ExtResource("1_qs36j")
+
+[node name="RegisterDropdown" parent="." unique_id=1368664980 instance=ExtResource("1_y5is4")]
+layout_mode = 2
+tooltip_text = "The register this layer is assigned to. Does nothing on its own, only used by settings that affect specific layers."
+
+[node name="Label" parent="RegisterDropdown" index="0" unique_id=492854587]
+text = "Register"
+
+[node name="OptionButton" parent="RegisterDropdown" index="1" unique_id=992350567]
+item_count = 4
+popup/item_0/text = "Bass"
+popup/item_0/id = 0
+popup/item_1/text = "Tenor"
+popup/item_1/id = 1
+popup/item_2/text = "Alto"
+popup/item_2/id = 2
+popup/item_3/text = "Soprano"
+popup/item_3/id = 3
+
+[node name="AmbitusOption" parent="." unique_id=1425161199 instance=ExtResource("2_qs36j")]
+layout_mode = 2
+tooltip_text = "The range of pitches contained in the layer."
+
+[node name="StartingPitchDropdown" parent="." unique_id=2059340306 instance=ExtResource("1_y5is4")]
+layout_mode = 2
+tooltip_text = "Which of this layer's pitches will be active right after it is loaded."
+
+[node name="Label" parent="StartingPitchDropdown" index="0" unique_id=492854587]
+text = "Starting pitch"
+
+[node name="OscillatorDropdown" parent="." unique_id=471534509 instance=ExtResource("1_y5is4")]
+layout_mode = 2
+tooltip_text = "Which waveform this layer's cells should use to generate audio."
+
+[node name="Label" parent="OscillatorDropdown" index="0" unique_id=492854587]
+text = "Oscillator"
+
+[node name="OptionButton" parent="OscillatorDropdown" index="1" unique_id=992350567]
+item_count = 4
+popup/item_0/text = "Saw"
+popup/item_0/id = 0
+popup/item_1/text = "Sine"
+popup/item_1/id = 1
+popup/item_2/text = "Square"
+popup/item_2/id = 2
+popup/item_3/text = "Triangle"
+popup/item_3/id = 3
+
+[connection signal="item_selected" from="RegisterDropdown" to="." method="_on_register_dropdown_item_selected"]
+[connection signal="changed" from="AmbitusOption" to="." method="_on_ambitus_option_changed"]
+[connection signal="item_selected" from="StartingPitchDropdown" to="." method="_on_starting_pitch_dropdown_item_selected"]
+[connection signal="item_selected" from="OscillatorDropdown" to="." method="_on_oscillator_dropdown_item_selected"]
+
+[editable path="RegisterDropdown"]
+[editable path="StartingPitchDropdown"]
+[editable path="OscillatorDropdown"]

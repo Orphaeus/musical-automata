@@ -7,6 +7,8 @@ script = ExtResource("1_noxs4")
 
 [node name="Label" type="Label" parent="." unique_id=492854587]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
 text = "DropdownOption"
 
 [node name="OptionButton" type="OptionButton" parent="." unique_id=992350567]

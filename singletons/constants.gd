@@ -151,6 +151,12 @@ enum Tonic {
 	NONE,
 }
 
+
+static func key_str_from_value(e: Dictionary, value: int) -> String:
+	var key_str: String = e.keys()[value]
+	return key_str.capitalize()
+
+
 ## Lookup table for series pitch patterns.
 const _SERIES_DICT: Dictionary[Series, Array] = {
 	Series.IONIAN: [2, 2, 1, 2, 2, 2, 1],

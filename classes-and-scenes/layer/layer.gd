@@ -14,15 +14,14 @@ var _my_cells_button_group := ButtonGroup.new()
 @export var schema: LayerSchema # Provided by parent at creation (but before entering tree)
 ## Live copy of schema data, can be modified at runtime.
 @onready var data: LayerSchema = schema
-
 @onready var _my_graph := get_parent() as LayerGraph
-@onready var _duration_ticks_remaining := schema.initial_duration as int
+@onready var _duration_ticks_remaining := 8 # TODO: Make this randomly determined based on parent graph register settings
 
 
 func _ready() -> void:
 	# Set up self
 	name = "{}-{}".format([get_parent().get_children().find(self), Constants.Register.keys()[data.register]], "{}")
-#	_audio_bus_name = _my_graph.name + " " + name
+	#_audio_bus_name = _my_graph.name + " " + name
 	SignalBus.clear_pressed.connect(func() -> void: active_cell = null)
 	_my_cells_button_group.allow_unpress = true
 
@@ -32,10 +31,6 @@ func _ready() -> void:
 		var new_cell: Cell = _CELL.instantiate()
 		new_cell.position = new_cell_coords
 		new_cell.pitch = data.pitches[i] as Constants.SPNPitch
-		#new_cell.clicked.connect(
-			#func(cell: Cell) -> void:
-				#active_cell = null if cell == active_cell else cell
-		#)
 		add_child(new_cell)
 		_my_cells.append(new_cell)
 		if i == data.active_cell_idx:
@@ -43,17 +38,7 @@ func _ready() -> void:
 			active_cell = new_cell
 		new_cell.set_audio_bus(_audio_bus_name)
 		new_cell.set_oscillator(Oscillators.get_oscillator(data.oscillator))
-		#new_cell_coords.x += data.cell_spacing
 		new_cell.button_group = _my_cells_button_group
-
-
-func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		if (
-			(event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT
-			and event.is_pressed()
-		):
-			pass # TODO: Right-click behavior
 
 
 ## Called by parent Graph. Receives a number of points and returns that number minus any spent.
@@ -156,6 +141,10 @@ func get_cells() -> Array[Cell]:
 func reset() -> void:
 	data = schema
 	# TODO: Need to actually update children
+
+
+func set_active_cell(idx: int) -> void:
+	active_cell = _my_cells[idx]
 
 
 func _pick_random_weighted(weights: Array[float]) -> int:
