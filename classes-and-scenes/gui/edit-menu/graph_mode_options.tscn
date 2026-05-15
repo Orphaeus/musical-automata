@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bw5stdmbecdbq"]
+
+[node name="GraphModeContent" type="VBoxContainer" unique_id=1926784823]
+offset_right = 40.0
+offset_bottom = 40.0

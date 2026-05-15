@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ce61yy36fv3wn"]
 
-[ext_resource type="Script" uid="uid://dq4b3o5k4ltwt" path="res://classes-and-scenes/gui/edit-menu/layer_list_container.gd" id="1_s68xi"]
+[ext_resource type="Script" uid="uid://dq4b3o5k4ltwt" path="res://classes-and-scenes/gui/edit-menu/components/layer_list_container.gd" id="1_s68xi"]
 
 [node name="LayerListContainer" type="VBoxContainer" unique_id=1954736223]
 script = ExtResource("1_s68xi")

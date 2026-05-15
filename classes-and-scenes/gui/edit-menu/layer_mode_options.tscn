@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://fio53yodh7or"]
+
+[node name="LayerModeOptions" type="VBoxContainer" unique_id=2108336937]
+offset_right = 40.0
+offset_bottom = 40.0

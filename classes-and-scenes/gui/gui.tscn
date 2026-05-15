@@ -57,10 +57,11 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="EditMenu/MarginContainer" unique_id=1643814310]
+[node name="Content" type="VBoxContainer" parent="EditMenu/MarginContainer" unique_id=1643814310]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="MenuTitleLabel" type="RichTextLabel" parent="EditMenu/MarginContainer/VBoxContainer" unique_id=1364840639]
+[node name="MenuTitleLabel" type="RichTextLabel" parent="EditMenu/MarginContainer/Content" unique_id=1364840639]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 22
@@ -68,13 +69,7 @@ text = "Menu Title"
 fit_content = true
 horizontal_alignment = 1
 
-[node name="Options" type="VBoxContainer" parent="EditMenu/MarginContainer/VBoxContainer" unique_id=1414314308]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 26
-
-[node name="CloseButton" type="Button" parent="EditMenu/MarginContainer/VBoxContainer" unique_id=1557810502]
+[node name="CloseButton" type="Button" parent="EditMenu/MarginContainer/Content" unique_id=1557810502]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
@@ -148,7 +143,7 @@ disable_3d = true
 oversampling_override = 1.0
 script = ExtResource("4_mrpjl")
 
-[connection signal="pressed" from="EditMenu/MarginContainer/VBoxContainer/CloseButton" to="EditMenu" method="_on_close_button_pressed"]
+[connection signal="pressed" from="EditMenu/MarginContainer/Content/CloseButton" to="EditMenu" method="_on_close_button_pressed"]
 [connection signal="pressed" from="BottomMenu/Buttons/ResetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="BottomMenu/Buttons/ClearButton" to="." method="_on_clear_button_pressed"]
 [connection signal="pressed" from="BottomMenu/Buttons/StartStopButton" to="." method="_on_start_stop_button_pressed"]

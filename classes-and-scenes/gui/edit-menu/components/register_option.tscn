@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c17lwk3d8y60c"]
 
-[ext_resource type="Script" uid="uid://dm7bsll0sktv4" path="res://classes-and-scenes/gui/edit-menu/register_option.gd" id="1_1v6bb"]
+[ext_resource type="Script" uid="uid://dm7bsll0sktv4" path="res://classes-and-scenes/gui/edit-menu/components/register_option.gd" id="1_1v6bb"]
 
 [node name="RegisterOption" type="VBoxContainer" unique_id=272801013]
 script = ExtResource("1_1v6bb")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xlslh8oqkyy2"]
 
-[ext_resource type="Script" uid="uid://0ylscuyhg0j6" path="res://classes-and-scenes/gui/edit-menu/slider_option.gd" id="1_qv052"]
+[ext_resource type="Script" uid="uid://0ylscuyhg0j6" path="res://classes-and-scenes/gui/edit-menu/components/slider_option.gd" id="1_qv052"]
 
 [node name="SliderOption" type="VBoxContainer" unique_id=1661129666]
 tooltip_text = "This tooltip explains what this option does."

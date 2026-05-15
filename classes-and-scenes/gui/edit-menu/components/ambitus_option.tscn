@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://8vqkk4xqbcyl"]
 
-[ext_resource type="Script" uid="uid://bfy63vp33yr3a" path="res://classes-and-scenes/gui/edit-menu/ambitus_option.gd" id="1_5nf4n"]
+[ext_resource type="Script" uid="uid://bfy63vp33yr3a" path="res://classes-and-scenes/gui/edit-menu/components/ambitus_option.gd" id="1_5nf4n"]
 
 [node name="AmbitusOption" type="VBoxContainer" unique_id=1425161199]
 offset_right = 230.0

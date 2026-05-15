@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d18dnxxjoeb7a"]
 
-[ext_resource type="Script" uid="uid://ck3t8f1utagmp" path="res://classes-and-scenes/gui/edit-menu/dropdown_option.gd" id="1_noxs4"]
+[ext_resource type="Script" uid="uid://ck3t8f1utagmp" path="res://classes-and-scenes/gui/edit-menu/components/dropdown_option.gd" id="1_noxs4"]
 
 [node name="DropdownOption" type="HBoxContainer" unique_id=1368664980]
 script = ExtResource("1_noxs4")
