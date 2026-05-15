@@ -3,13 +3,13 @@ extends HBoxContainer
 ## A 1-dimensional group of Cells that takes inputs and produces outputs.
 
 const _CELL = preload("uid://cq7uej5iw1y51")
-const _LAYER_CELL_GROUP = preload("uid://cylbsnhjwyq4c")
 
 ## Which of the Layer's Cells is currently active.
 var active_cell: Cell
 
 var _audio_bus_name := ""
 var _my_cells: Array[Cell] = []
+var _my_cells_button_group := ButtonGroup.new()
 
 @export var schema: LayerSchema # Provided by parent at creation (but before entering tree)
 ## Live copy of schema data, can be modified at runtime.
@@ -24,6 +24,7 @@ func _ready() -> void:
 	name = "{}-{}".format([get_parent().get_children().find(self), Constants.Register.keys()[data.register]], "{}")
 #	_audio_bus_name = _my_graph.name + " " + name
 	SignalBus.clear_pressed.connect(func() -> void: active_cell = null)
+	_my_cells_button_group.allow_unpress = true
 
 	# Set up Cells
 	var new_cell_coords := Vector2(0.0, 0.0)
@@ -43,7 +44,7 @@ func _ready() -> void:
 		new_cell.set_audio_bus(_audio_bus_name)
 		new_cell.set_oscillator(Oscillators.get_oscillator(data.oscillator))
 		#new_cell_coords.x += data.cell_spacing
-		new_cell.button_group = _LAYER_CELL_GROUP
+		new_cell.button_group = _my_cells_button_group
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -143,6 +144,13 @@ func process_input(points_remaining: float) -> float:
 		#endregion
 
 	return points_remaining
+
+
+## Returns this Layer's children as a typed array of Cells.
+func get_cells() -> Array[Cell]:
+	var cells: Array[Cell]
+	cells.assign(get_children())
+	return cells
 
 
 func reset() -> void:

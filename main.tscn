@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://dj3gql7f76ros" path="res://automatons/default.tres" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://58wu6btv318y" path="res://assets/images/node_bg.png" id="3_lquwl"]
 [ext_resource type="Script" path="res://classes-and-scenes/vfx/links.gd" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://dh57urgwwlclw" path="res://automaton.gd" id="5_7mycd"]
 
 [sub_resource type="Environment" id="Environment_lquwl"]
 background_mode = 3
@@ -95,8 +96,9 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_lquwl")
 
-[node name="Automaton" type="Node" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport" unique_id=1651807916]
+[node name="Automaton" type="Node" parent="ForegroundLayer/SubViewportContainer/AutomatonViewport" unique_id=796459178]
 unique_name_in_owner = true
+script = ExtResource("5_7mycd")
 
 [node name="GUI" parent="ForegroundLayer" unique_id=774820630 instance=ExtResource("2_0xm2m")]
 unique_name_in_owner = true

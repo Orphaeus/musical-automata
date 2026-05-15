@@ -86,7 +86,6 @@ func set_oscillator(oscillator: Callable) -> void:
 	_cell_audio_player.oscillator = oscillator
 
 
-
 func _on_toggled(toggled_on: bool) -> void:
 	match toggled_on:
 		false:
