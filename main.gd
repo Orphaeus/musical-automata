@@ -31,7 +31,7 @@ func _ready() -> void:
 
 ## Organizational method that groups all signal connections and their lambdas together.
 func _connect_signals() -> void:
-	SignalBus.automaton_saved.connect(
+	SignalBus.save_requested.connect(
 		func(filename: String, path: String) -> void: _save_automaton_schema(filename, path)
 	)
 	_gui.start_stop_toggled.connect(func() -> void: running = !running)

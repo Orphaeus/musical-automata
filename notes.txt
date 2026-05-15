@@ -15,8 +15,8 @@ https://www.desmos.com/calculator/pkvfrapwoo
 - Convert overtones to new series format
 
 === TODO - TWEAKS ===
-- EASY: Layer and LayerGraph don't need to be scenes - create Node2Ds at runtime and attach appropriate scripts
 - Load defaults from GraphSchemas if none provided in AutomatonSchema
+- AmbitusOption should respect Settings.prefer_flats
 
 === TODO - BUGS ===
 

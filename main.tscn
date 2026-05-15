@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://58wu6btv318y" path="res://assets/images/node_bg.png" id="3_lquwl"]
 [ext_resource type="Script" path="res://classes-and-scenes/vfx/links.gd" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://dh57urgwwlclw" path="res://automaton.gd" id="5_7mycd"]
-[ext_resource type="Script" uid="uid://bf037o5gibmi2" path="res://classes-and-scenes/gui/context_menu.gd" id="7_272bh"]
 
 [sub_resource type="Environment" id="Environment_lquwl"]
 background_mode = 3
@@ -102,10 +101,5 @@ script = ExtResource("5_7mycd")
 [node name="GUI" parent="." unique_id=774820630 instance=ExtResource("2_0xm2m")]
 unique_name_in_owner = true
 metadata/_edit_lock_ = true
-
-[node name="ContextMenu" type="PopupMenu" parent="." unique_id=1372029536]
-disable_3d = true
-oversampling_override = 1.0
-script = ExtResource("7_272bh")
 
 [connection signal="timeout" from="Clock" to="." method="_on_clock_timeout_tests"]

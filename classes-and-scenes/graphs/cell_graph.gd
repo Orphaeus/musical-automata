@@ -2,7 +2,7 @@ class_name CellGraph
 extends Graph
 ## A Graph consisting of a collection of Cells.
 
-const CELL = preload("uid://4wnwfwt2gku6")
+const CELL = preload("uid://cq7uej5iw1y51")
 
 # Parent provides a generic GraphSchema; narrow its type for type-safety and autocomplete
 @onready var _my_schema := schema as CellGraphSchema
