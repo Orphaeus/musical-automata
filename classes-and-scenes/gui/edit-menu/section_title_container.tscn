@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://blcs7lmfwtfry"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_phg5c"]
+bg_color = Color(0.49019608, 0.49803922, 0.5058824, 0.72156864)
+expand_margin_right = 175.0
+
+[node name="SectionTitleContainer" type="VBoxContainer" unique_id=771462258]
+theme_override_constants/separation = 8
+
+[node name="VSeparator" type="VSeparator" parent="." unique_id=561202257]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/separator = SubResource("StyleBoxFlat_phg5c")
+
+[node name="SectionTitleLabel" type="RichTextLabel" parent="." unique_id=654625170]
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 0.5254902)
+bbcode_enabled = true
+text = "[i]Section Title"
+fit_content = true

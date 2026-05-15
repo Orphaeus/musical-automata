@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://c17lwk3d8y60c"]
+
+[ext_resource type="Script" uid="uid://dm7bsll0sktv4" path="res://classes-and-scenes/gui/edit-menu/register_option.gd" id="1_1v6bb"]
+
+[node name="RegisterOption" type="VBoxContainer" unique_id=272801013]
+script = ExtResource("1_1v6bb")
+
+[node name="Label" type="Label" parent="." unique_id=299923641]
+layout_mode = 2
+text = "RegisterOption"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="." unique_id=537222077]
+layout_mode = 2
+
+[node name="LabelContainer" type="VBoxContainer" parent="HBoxContainer5" unique_id=1336214996]
+layout_mode = 2
+
+[node name="RegisterLabel" type="Label" parent="HBoxContainer5/LabelContainer" unique_id=771686670]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4509804)
+text = "Soprano"
+
+[node name="RegisterLabel2" type="Label" parent="HBoxContainer5/LabelContainer" unique_id=560253034]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4509804)
+text = "Alto"
+
+[node name="RegisterLabel3" type="Label" parent="HBoxContainer5/LabelContainer" unique_id=2060679705]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4509804)
+text = "Tenor"
+
+[node name="RegisterLabel4" type="Label" parent="HBoxContainer5/LabelContainer" unique_id=1191572214]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4509804)
+text = "Bass"
+
+[node name="SliderContainer" type="VBoxContainer" parent="HBoxContainer5" unique_id=947681433]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer5/SliderContainer" unique_id=1881091595]
+layout_mode = 2
+
+[node name="SopranoSlider" type="HSlider" parent="HBoxContainer5/SliderContainer/HBoxContainer" unique_id=1411875335]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tick_count = 11
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="SopranoValueLabel" type="Label" parent="HBoxContainer5/SliderContainer/HBoxContainer" unique_id=1463767481]
+layout_mode = 2
+text = "0.0"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer5/SliderContainer" unique_id=1850615419]
+layout_mode = 2
+
+[node name="AltoSlider" type="HSlider" parent="HBoxContainer5/SliderContainer/HBoxContainer2" unique_id=517122652]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tick_count = 11
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="AltoValueLabel" type="Label" parent="HBoxContainer5/SliderContainer/HBoxContainer2" unique_id=1916950316]
+layout_mode = 2
+text = "0.0"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer5/SliderContainer" unique_id=1102739208]
+layout_mode = 2
+
+[node name="TenorSlider" type="HSlider" parent="HBoxContainer5/SliderContainer/HBoxContainer3" unique_id=27153413]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tick_count = 11
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="TenorValueLabel" type="Label" parent="HBoxContainer5/SliderContainer/HBoxContainer3" unique_id=1925164903]
+layout_mode = 2
+text = "0.0"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainer5/SliderContainer" unique_id=1761114147]
+layout_mode = 2
+
+[node name="BassSlider" type="HSlider" parent="HBoxContainer5/SliderContainer/HBoxContainer4" unique_id=1911709640]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tick_count = 11
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="BassValueLabel" type="Label" parent="HBoxContainer5/SliderContainer/HBoxContainer4" unique_id=147323495]
+layout_mode = 2
+text = "0.0"
+
+[connection signal="value_changed" from="HBoxContainer5/SliderContainer/HBoxContainer/SopranoSlider" to="." method="_on_soprano_slider_value_changed"]
+[connection signal="value_changed" from="HBoxContainer5/SliderContainer/HBoxContainer2/AltoSlider" to="." method="_on_alto_slider_value_changed"]
+[connection signal="value_changed" from="HBoxContainer5/SliderContainer/HBoxContainer3/TenorSlider" to="." method="_on_tenor_slider_value_changed"]
+[connection signal="value_changed" from="HBoxContainer5/SliderContainer/HBoxContainer4/BassSlider" to="." method="_on_bass_slider_value_changed"]

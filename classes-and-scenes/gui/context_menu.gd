@@ -26,9 +26,9 @@ func _ready() -> void:
 func _on_id_pressed(id: int) -> void:
 	match id:
 		_ID_EDIT_GRAPH:
-			SignalBus.edit_graph_requested.emit(_targets["Graph"])
+			SignalBus.edit_menu_requested.emit(_targets["Graph"])
 		_ID_EDIT_LAYER:
-			SignalBus.edit_layer_requested.emit(_targets["Layer"])
+			SignalBus.edit_menu_requested.emit(_targets["Layer"])
 
 
 func _on_popup_hide() -> void:

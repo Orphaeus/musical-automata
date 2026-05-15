@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://8vqkk4xqbcyl"]
+
+[ext_resource type="Script" uid="uid://bfy63vp33yr3a" path="res://classes-and-scenes/gui/edit-menu/ambitus_option.gd" id="1_5nf4n"]
+
+[node name="AmbitusOption" type="VBoxContainer" unique_id=1425161199]
+offset_right = 230.0
+offset_bottom = 23.0
+script = ExtResource("1_5nf4n")
+
+[node name="TopRowContainer" type="HBoxContainer" parent="." unique_id=1116685051]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TopRowContainer" unique_id=314825848]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ambitus"
+
+[node name="ApplyButton" type="Button" parent="TopRowContainer" unique_id=855670999]
+layout_mode = 2
+text = "Apply"
+
+[node name="MenusContainer" type="HBoxContainer" parent="." unique_id=711610279]
+layout_mode = 2
+
+[node name="StartPitchClassButton" type="OptionButton" parent="MenusContainer" unique_id=2015936220]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 12
+popup/item_0/text = "A"
+popup/item_0/id = 0
+popup/item_1/text = "Bb"
+popup/item_1/id = 1
+popup/item_2/text = "B"
+popup/item_2/id = 2
+popup/item_3/text = "C"
+popup/item_3/id = 3
+popup/item_4/text = "Db"
+popup/item_4/id = 4
+popup/item_5/text = "D"
+popup/item_5/id = 5
+popup/item_6/text = "Eb"
+popup/item_6/id = 6
+popup/item_7/text = "E"
+popup/item_7/id = 7
+popup/item_8/text = "F"
+popup/item_8/id = 8
+popup/item_9/text = "Gb"
+popup/item_9/id = 9
+popup/item_10/text = "G"
+popup/item_10/id = 10
+popup/item_11/text = "Ab"
+popup/item_11/id = 11
+
+[node name="StartOctaveButton" type="OptionButton" parent="MenusContainer" unique_id=1926143839]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 9
+popup/item_0/text = "0"
+popup/item_0/id = 0
+popup/item_1/text = "1"
+popup/item_1/id = 1
+popup/item_2/text = "2"
+popup/item_2/id = 2
+popup/item_3/text = "3"
+popup/item_3/id = 3
+popup/item_4/text = "4"
+popup/item_4/id = 4
+popup/item_5/text = "5"
+popup/item_5/id = 5
+popup/item_6/text = "6"
+popup/item_6/id = 6
+popup/item_7/text = "7"
+popup/item_7/id = 7
+popup/item_8/text = "8"
+popup/item_8/id = 8
+
+[node name="Label" type="Label" parent="MenusContainer" unique_id=767236706]
+layout_mode = 2
+text = "to"
+horizontal_alignment = 1
+
+[node name="EndPitchClassButton" type="OptionButton" parent="MenusContainer" unique_id=99464876]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 12
+popup/item_0/text = "A"
+popup/item_0/id = 0
+popup/item_1/text = "Bb"
+popup/item_1/id = 1
+popup/item_2/text = "B"
+popup/item_2/id = 2
+popup/item_3/text = "C"
+popup/item_3/id = 3
+popup/item_4/text = "Db"
+popup/item_4/id = 4
+popup/item_5/text = "D"
+popup/item_5/id = 5
+popup/item_6/text = "Eb"
+popup/item_6/id = 6
+popup/item_7/text = "E"
+popup/item_7/id = 7
+popup/item_8/text = "F"
+popup/item_8/id = 8
+popup/item_9/text = "Gb"
+popup/item_9/id = 9
+popup/item_10/text = "G"
+popup/item_10/id = 10
+popup/item_11/text = "Ab"
+popup/item_11/id = 11
+
+[node name="EndOctaveButton" type="OptionButton" parent="MenusContainer" unique_id=362431253]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 9
+popup/item_0/text = "0"
+popup/item_0/id = 0
+popup/item_1/text = "1"
+popup/item_1/id = 1
+popup/item_2/text = "2"
+popup/item_2/id = 2
+popup/item_3/text = "3"
+popup/item_3/id = 3
+popup/item_4/text = "4"
+popup/item_4/id = 4
+popup/item_5/text = "5"
+popup/item_5/id = 5
+popup/item_6/text = "6"
+popup/item_6/id = 6
+popup/item_7/text = "7"
+popup/item_7/id = 7
+popup/item_8/text = "8"
+popup/item_8/id = 8
+
+[connection signal="pressed" from="TopRowContainer/ApplyButton" to="." method="_on_apply_button_pressed"]
+[connection signal="item_selected" from="MenusContainer/StartPitchClassButton" to="." method="_on_start_pitch_class_button_item_selected"]
+[connection signal="item_selected" from="MenusContainer/StartOctaveButton" to="." method="_on_start_octave_button_item_selected"]
+[connection signal="item_selected" from="MenusContainer/EndPitchClassButton" to="." method="_on_end_pitch_class_button_item_selected"]
+[connection signal="item_selected" from="MenusContainer/EndOctaveButton" to="." method="_on_end_octave_button_item_selected"]

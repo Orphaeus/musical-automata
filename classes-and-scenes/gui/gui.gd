@@ -4,10 +4,10 @@ extends Control
 
 signal start_stop_toggled()
 
-@onready var save_dialog: FileDialog = $SaveDialog
-@onready var state_label: Label = %StateLabel
+@onready var _edit_menu: PanelContainer = %EditMenu
+@onready var _save_dialog: FileDialog = $SaveDialog
+@onready var _state_label: Label = %StateLabel
 
-# TODO: Space key triggers the focused button in addtion to its own
 
 func _ready() -> void:
 	update_label_text("stopped")
@@ -17,7 +17,7 @@ func _ready() -> void:
 
 
 func update_label_text(new_text: String) -> void:
-	state_label.text = new_text
+	_state_label.text = new_text
 
 
 func _on_clear_button_pressed() -> void:
@@ -36,11 +36,11 @@ func _on_right_menu_value_changed(new_value: float, slider: HSlider) -> void:
 
 
 func _on_save_button_pressed() -> void:
-	save_dialog.popup()
+	_save_dialog.popup()
 
 
 func _on_save_dialog_popup_save_confirmed(filename: String) -> void:
-	SignalBus.automaton_saved.emit(filename, Config.SAVE_PATH_DEV)
+	SignalBus.save_requested.emit(filename, Config.SAVE_PATH_DEV)
 
 
 func _on_start_stop_button_pressed() -> void:
@@ -48,4 +48,8 @@ func _on_start_stop_button_pressed() -> void:
 
 
 func _on_reset_button_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_load_button_pressed() -> void:
 	pass # Replace with function body.

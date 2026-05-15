@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d18dnxxjoeb7a"]
+
+[ext_resource type="Script" uid="uid://ck3t8f1utagmp" path="res://classes-and-scenes/gui/edit-menu/dropdown_option.gd" id="1_noxs4"]
+
+[node name="DropdownOption" type="HBoxContainer" unique_id=1368664980]
+script = ExtResource("1_noxs4")
+
+[node name="Label" type="Label" parent="." unique_id=492854587]
+layout_mode = 2
+text = "DropdownOption"
+
+[node name="OptionButton" type="OptionButton" parent="." unique_id=992350567]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="item_selected" from="OptionButton" to="." method="_on_option_button_item_selected"]

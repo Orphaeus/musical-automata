@@ -367,3 +367,6 @@ const PITCH_FREQS: Array[float] = [
 	3951.06654211001,
 	4186.00918635025,
 ]
+
+# Probably moving to an EditMenu singleton or something
+const LAYER_NAME_PLACEHOLDER_TEXT := "new layer"

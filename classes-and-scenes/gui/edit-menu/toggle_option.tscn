@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c37hp71cpx4ie"]
+
+[node name="ToggleOption" type="HBoxContainer" unique_id=141688812]
+tooltip_text = "This tooltip explains what this option does."
+
+[node name="Label" type="Label" parent="." unique_id=1177713000]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "ToggleOption"
+
+[node name="CheckButton" type="CheckButton" parent="." unique_id=1661022681]
+layout_mode = 2
+size_flags_horizontal = 10
+expand_icon = true

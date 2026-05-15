@@ -3,12 +3,13 @@ extends Node
 
 @warning_ignore_start("unused_signal")
 # GUI
-signal automaton_saved(filename: String, path: String)
 signal clear_pressed()
 signal context_menu_requested(position: Vector2, targets: Array[Control])
-signal edit_graph_requested(graph: Graph)
-signal edit_layer_requested(layer: Layer)
+signal edit_menu_requested(target: Control)
 signal graph_setting_changed(setting_name: String, new_value: float)
+signal load_requested()
+signal reset_pressed()
+signal save_requested(filename: String, path: String)
 
 # VFX
 ## Emitted on behalf of a LayerGraph

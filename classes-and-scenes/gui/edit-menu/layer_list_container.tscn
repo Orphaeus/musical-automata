@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ce61yy36fv3wn"]
+
+[ext_resource type="Script" uid="uid://dq4b3o5k4ltwt" path="res://classes-and-scenes/gui/edit-menu/layer_list_container.gd" id="1_s68xi"]
+
+[node name="LayerListContainer" type="VBoxContainer" unique_id=1954736223]
+script = ExtResource("1_s68xi")
+
+[node name="Label" type="Label" parent="." unique_id=317611091]
+layout_mode = 2
+text = "Layers"
+
+[node name="LayerList" type="ItemList" parent="." unique_id=187201651]
+layout_mode = 2
+auto_height = true
+same_column_width = true
+
+[node name="AddLayerButton" type="Button" parent="." unique_id=1906160515]
+layout_mode = 2
+text = "+ Add layer"
+
+[connection signal="item_clicked" from="LayerList" to="." method="_on_layer_list_item_clicked"]
+[connection signal="pressed" from="AddLayerButton" to="." method="_on_add_layer_button_pressed"]

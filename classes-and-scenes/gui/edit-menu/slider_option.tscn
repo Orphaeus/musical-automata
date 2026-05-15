@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://xlslh8oqkyy2"]
+
+[ext_resource type="Script" uid="uid://0ylscuyhg0j6" path="res://classes-and-scenes/gui/edit-menu/slider_option.gd" id="1_qv052"]
+
+[node name="SliderOption" type="VBoxContainer" unique_id=1661129666]
+tooltip_text = "This tooltip explains what this option does."
+theme_override_constants/separation = 8
+script = ExtResource("1_qv052")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1227244425]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HBoxContainer" unique_id=560984943]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "SliderOption"
+
+[node name="ValueLabel" type="Label" parent="HBoxContainer" unique_id=1440370283]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+text = "0.0"
+
+[node name="HSlider" type="HSlider" parent="." unique_id=580566767]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+step = 5.0
+scrollable = false
+tick_count = 11
+ticks_on_borders = true
+ticks_position = 2
+
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
