@@ -30,6 +30,18 @@ func _ready() -> void:
 		i += 1
 
 
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		var iemb: InputEventMouseButton = event
+		if iemb.button_index == MOUSE_BUTTON_RIGHT:
+			var layer_under_mouse: Layer
+			for layer: Layer in get_layers():
+				if layer.get_rect().has_point(iemb.position):
+					layer_under_mouse = layer
+					break
+			SignalBus.context_menu_requested.emit(iemb.global_position, [self, layer_under_mouse] as Array[Control])
+
+
 ## Called from Main on clock timeout.
 func update() -> void:
 	if data.series != _previous_series:
