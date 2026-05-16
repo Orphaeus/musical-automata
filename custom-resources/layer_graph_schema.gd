@@ -55,6 +55,6 @@ extends GraphSchema
 ## List of pitches included in the selected series. Usually not set directly.
 @export var series_pitches: Array[Constants.SPNPitch]
 ## How far apart the Graph's Layers are on the screen (in pixels).
-@export var layer_spacing := 96
+@export var layer_spacing := 75
 ## Describes each Layer in the LayerGraph.
 @export var layer_schemas: Array[LayerSchema] = []

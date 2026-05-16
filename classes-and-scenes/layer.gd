@@ -11,34 +11,24 @@ var _audio_bus_name := ""
 var _my_cells: Array[Cell] = []
 var _my_cells_button_group := ButtonGroup.new()
 
-@export var schema: LayerSchema # Provided by parent at creation (but before entering tree)
+var schema: LayerSchema # Provided by parent at creation (but before entering tree)
+
 ## Live copy of schema data, can be modified at runtime.
 @onready var data: LayerSchema = schema
+
 @onready var _my_graph := get_parent() as LayerGraph
 @onready var _duration_ticks_remaining := 8 # TODO: Make this randomly determined based on parent graph register settings
 
 
 func _ready() -> void:
 	# Set up self
-	name = "{}-{}".format([get_parent().get_children().find(self), Constants.Register.keys()[data.register]], "{}")
+	_set_name()
 	#_audio_bus_name = _my_graph.name + " " + name
 	SignalBus.clear_pressed.connect(func() -> void: active_cell = null)
 	_my_cells_button_group.allow_unpress = true
+	add_theme_constant_override(&"separation", data.cell_spacing as int)
 
-	# Set up Cells
-	var new_cell_coords := Vector2(0.0, 0.0)
-	for i: int in range(data.pitches.size()):
-		var new_cell: Cell = _CELL.instantiate()
-		new_cell.position = new_cell_coords
-		new_cell.pitch = data.pitches[i] as Constants.SPNPitch
-		add_child(new_cell)
-		_my_cells.append(new_cell)
-		if i == data.active_cell_idx:
-			new_cell.button_pressed = true
-			active_cell = new_cell
-		new_cell.set_audio_bus(_audio_bus_name)
-		new_cell.set_oscillator(Oscillators.get_oscillator(data.oscillator))
-		new_cell.button_group = _my_cells_button_group
+	_update_cells()
 
 
 ## Called by parent Graph. Receives a number of points and returns that number minus any spent.
@@ -138,13 +128,57 @@ func get_cells() -> Array[Cell]:
 	return cells
 
 
+## Fills the Layer with a row of Cells determined by data.pitches.
+func _update_cells() -> void:
+	for cell: Cell in _my_cells:
+		cell.free()
+	_my_cells.clear()
+
+	for pitch: Constants.SPNPitch in data.pitches:
+		var new_cell: Cell = _CELL.instantiate()
+		new_cell.pitch = pitch
+		add_child(new_cell)
+		_my_cells.append(new_cell)
+		if pitch == data.starting_pitch:
+			new_cell.button_pressed = true # Must be after enter tree (see _on_toggled())
+			active_cell = new_cell
+		new_cell.set_audio_bus(_audio_bus_name)
+		new_cell.set_oscillator(Oscillators.get_oscillator(data.oscillator))
+		new_cell.button_group = _my_cells_button_group
+
+
 func reset() -> void:
 	data = schema
-	# TODO: Need to actually update children
+	_update_cells()
 
 
-func set_active_cell(idx: int) -> void:
-	active_cell = _my_cells[idx]
+## Called when changes are made to this Layer from the edit menu.
+func set_data(property: String, new_value: Variant) -> void:
+	match property:
+		"ambitus":
+			data.ambitus = new_value
+			_update_cells()
+		"cell_spacing":
+			data.cell_spacing = new_value
+			add_theme_constant_override(&"separation", new_value)
+		"oscillator":
+			data.oscillator = new_value
+			for cell: Cell in _my_cells:
+				cell.set_oscillator(Oscillators.get_oscillator(new_value as Oscillators.Oscillator))
+		"register":
+			data.register = new_value
+			_set_name()
+		"starting_pitch":
+			data.starting_pitch = new_value
+			for cell: Cell in _my_cells:
+				if cell.pitch == new_value:
+					cell.button_pressed = true
+					active_cell = cell
+					break
+		_:
+			printerr("Layer " + name + " set_data_property(): Property not found (" + property + ")")
+			return
+	SignalBus.automaton_data_changed.emit()
 
 
 func _pick_random_weighted(weights: Array[float]) -> int:
@@ -158,3 +192,6 @@ func _pick_random_weighted(weights: Array[float]) -> int:
 		i += 1
 		sum += weights[i]
 	return i
+
+func _set_name() -> void:
+	name = "{}-{}".format([get_parent().get_children().find(self), Constants.Register.keys()[data.register]], "{}")

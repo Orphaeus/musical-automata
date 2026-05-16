@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://fio53yodh7or"]
 
-[ext_resource type="Script" uid="uid://fgsdre5rtrp7" path="res://classes-and-scenes/gui/edit-menu/layer_mode_options.gd" id="1_qs36j"]
+[ext_resource type="Script" uid="uid://fgsdre5rtrp7" path="res://classes-and-scenes/gui/edit-menu/layer-mode-options/layer_mode_options.gd" id="1_qs36j"]
 [ext_resource type="PackedScene" uid="uid://d18dnxxjoeb7a" path="res://classes-and-scenes/gui/edit-menu/components/dropdown_option.tscn" id="1_y5is4"]
 [ext_resource type="PackedScene" uid="uid://8vqkk4xqbcyl" path="res://classes-and-scenes/gui/edit-menu/components/ambitus_option.tscn" id="2_qs36j"]
+[ext_resource type="PackedScene" uid="uid://xlslh8oqkyy2" path="res://classes-and-scenes/gui/edit-menu/components/slider_option.tscn" id="4_y0isy"]
 
 [node name="LayerModeOptions" type="VBoxContainer" unique_id=2108336937]
 offset_right = 40.0
@@ -58,11 +59,22 @@ popup/item_2/id = 2
 popup/item_3/text = "Triangle"
 popup/item_3/id = 3
 
+[node name="SpacingOption" parent="." unique_id=1661129666 instance=ExtResource("4_y0isy")]
+layout_mode = 2
+
+[node name="TitleLabel" parent="SpacingOption/HBoxContainer" parent_id_path=PackedInt32Array(1661129666, 1227244425) index="0" unique_id=560984943]
+text = "Spacing"
+
+[node name="HSlider" parent="SpacingOption" index="1" unique_id=580566767]
+max_value = 150.0
+
 [connection signal="item_selected" from="RegisterDropdown" to="." method="_on_register_dropdown_item_selected"]
 [connection signal="changed" from="AmbitusOption" to="." method="_on_ambitus_option_changed"]
 [connection signal="item_selected" from="StartingPitchDropdown" to="." method="_on_starting_pitch_dropdown_item_selected"]
 [connection signal="item_selected" from="OscillatorDropdown" to="." method="_on_oscillator_dropdown_item_selected"]
+[connection signal="value_changed" from="SpacingOption" to="." method="_on_spacing_option_value_changed"]
 
 [editable path="RegisterDropdown"]
 [editable path="StartingPitchDropdown"]
 [editable path="OscillatorDropdown"]
+[editable path="SpacingOption"]

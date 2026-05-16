@@ -39,6 +39,8 @@ var _graphs: Array[Graph]
 func _ready() -> void:
 	layer = 3
 
+	SignalBus.automaton_data_changed.connect(_setup)
+
 	graph_update_finished.connect(
 		func(graph: Graph, budget: int, points_remaining: float) -> void:
 			var label_name := graph.name + _SUFFIX_TOTAL_POINTS_LABEL
@@ -95,7 +97,11 @@ func set_active(new_value: bool, p_flags: int) -> void:
 
 
 func _setup() -> void:
+	for child: Node in get_children():
+		child.queue_free()
+
 	_graphs.assign(automaton.get_children())
+
 	for graph: Graph in _graphs:
 		if graph is LayerGraph:
 			for graph_layer: Layer in (graph as LayerGraph).get_layers():

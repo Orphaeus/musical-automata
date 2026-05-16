@@ -2,8 +2,6 @@ class_name Main
 extends Node
 ## Loads, runs, and saves musical automata configurations.
 
-const _LAYER_GRAPH = preload("uid://gbumm2k30cpj")
-
 ## Editor helper only.
 @export var automaton_schema: AutomatonSchema
 
@@ -59,7 +57,7 @@ func _load_automaton_schema(filename: String, path: String) -> void:
 	for graph_schema: GraphSchema in new_automaton_schema.graph_schemas:
 		var new_graph: Graph
 		if graph_schema is LayerGraphSchema:
-			new_graph = _LAYER_GRAPH.instantiate()
+			new_graph = LayerGraph.new()
 		if graph_schema is CellGraphSchema:
 			pass # TODO
 		new_graph.schema = graph_schema

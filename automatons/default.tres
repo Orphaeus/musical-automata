@@ -14,8 +14,8 @@ metadata/_custom_type_script = "uid://2wnq4u07sonr"
 
 [sub_resource type="Resource" id="Resource_yq54a"]
 script = ExtResource("2_54xit")
-active_cell_idx = 5
 oscillator = 3
+starting_pitch = 25
 ambitus = SubResource("Resource_d6vhq")
 metadata/_custom_type_script = "uid://dhvdhxe005ilj"
 
@@ -27,8 +27,8 @@ metadata/_custom_type_script = "uid://2wnq4u07sonr"
 
 [sub_resource type="Resource" id="Resource_ag71h"]
 script = ExtResource("2_54xit")
-active_cell_idx = 5
 register = 1
+starting_pitch = 37
 ambitus = SubResource("Resource_0rj1g")
 metadata/_custom_type_script = "uid://dhvdhxe005ilj"
 
@@ -40,8 +40,8 @@ metadata/_custom_type_script = "uid://2wnq4u07sonr"
 
 [sub_resource type="Resource" id="Resource_5mp62"]
 script = ExtResource("2_54xit")
-active_cell_idx = 5
 register = 2
+starting_pitch = 44
 ambitus = SubResource("Resource_dwbes")
 metadata/_custom_type_script = "uid://dhvdhxe005ilj"
 
@@ -53,15 +53,13 @@ metadata/_custom_type_script = "uid://2wnq4u07sonr"
 
 [sub_resource type="Resource" id="Resource_gksy7"]
 script = ExtResource("2_54xit")
-active_cell_idx = 5
 register = 3
+starting_pitch = 49
 ambitus = SubResource("Resource_ie2fg")
 metadata/_custom_type_script = "uid://dhvdhxe005ilj"
 
 [sub_resource type="Resource" id="Resource_w0f7e"]
 script = ExtResource("3_w15bm")
-series_bonus = 30
-non_series_resolution_bonus_scalar = 3.0
 tonic = 1
 series = 0
 layer_schemas = Array[ExtResource("2_54xit")]([SubResource("Resource_yq54a"), SubResource("Resource_ag71h"), SubResource("Resource_5mp62"), SubResource("Resource_gksy7")])

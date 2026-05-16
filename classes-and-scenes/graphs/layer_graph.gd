@@ -2,8 +2,6 @@ class_name LayerGraph
 extends Graph
 ## A Graph organized into Layers of Cells.
 
-const _LAYER = preload("uid://cgqdvc3r5yjua")
-
 var _ticks_since_series_change := 0
 
 ## Live copy of schema data, can be modified at runtime.
@@ -16,13 +14,13 @@ var _ticks_since_series_change := 0
 
 func _ready() -> void:
 	# Set up self
+	vertical = true
 	name = str(get_parent().get_children().find(self)) + "-LayerGraph"
-	SignalBus.graph_setting_changed.connect(_update_setting)
 	add_theme_constant_override(&"separation", data.layer_spacing)
 
 	# Set up new layers
 	for i: int in range(data.layer_schemas.size()):
-		var new_layer: Layer = _LAYER.instantiate()
+		var new_layer := Layer.new()
 		new_layer.schema = data.layer_schemas[i]
 		new_layer.position = position - Vector2(0, data.layer_spacing * i)
 		add_child(new_layer)
@@ -96,7 +94,3 @@ func get_layers() -> Array[Layer]:
 func reset() -> void:
 	data = schema
 	# TODO: Need to actually update children
-
-
-func _update_setting(setting_name: StringName, new_value: float) -> void:
-	set(setting_name.to_lower().to_snake_case(), new_value)

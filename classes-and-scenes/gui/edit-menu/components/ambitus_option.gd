@@ -30,11 +30,15 @@ func setup(layer: Layer) -> void:
 	var start: String = Constants.SPNPitch.keys()[layer.data.pitches[0] as int]
 	var start_split: PackedStringArray = start.rsplit("", true, 1)
 	_start_pitch_class_button.select(_pitch_class_list.find(start_split[0]))
+	_start_pitch_class = _start_pitch_class_button.get_item_text(_start_pitch_class_button.selected)
 	_start_octave_button.select(int(start_split[1]))
+	_start_octave = _start_octave_button.get_item_text(_start_octave_button.selected)
 	var end: String = Constants.SPNPitch.keys()[layer.data.pitches[-1] as int]
 	var end_split: PackedStringArray = end.rsplit("", true, 1)
 	_end_pitch_class_button.select(_pitch_class_list.find(end_split[0]))
+	_end_pitch_class = _end_pitch_class_button.get_item_text(_end_pitch_class_button.selected)
 	_end_octave_button.select(int(end_split[1]))
+	_end_octave = _end_octave_button.get_item_text(_end_octave_button.selected)
 
 
 func _on_apply_button_pressed() -> void:

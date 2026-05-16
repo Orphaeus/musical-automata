@@ -6,8 +6,8 @@ enum Mode {
 	LAYER,
 }
 
-const _GRAPH_MODE_OPTIONS = preload("uid://bw5stdmbecdbq")
-const _LAYER_MODE_OPTIONS = preload("uid://fio53yodh7or")
+const _GRAPH_MODE_OPTIONS: PackedScene = preload("uid://bw5stdmbecdbq")
+const _LAYER_MODE_OPTIONS: PackedScene = preload("uid://fio53yodh7or")
 
 var _current_options: VBoxContainer
 var _edit_target: Control
@@ -32,21 +32,9 @@ func _switch_mode(mode: Mode) -> void:
 		Mode.LAYER:
 			var layer := _edit_target as Layer
 			var new_options: LayerModeOptions = _LAYER_MODE_OPTIONS.instantiate()
-			new_options.register_changed.connect(
-				func(new_register: Constants.Register) -> void:
-					layer.data.register = new_register
-			)
-			new_options.ambitus_changed.connect(
-				func(new_ambitus: Ambitus) -> void:
-					layer.data.ambitus = new_ambitus
-			)
-			new_options.starting_pitch_changed.connect(
-				func(new_pitch: Constants.SPNPitch) -> void:
-					layer.data.active_cell_idx = layer.data.pitches.find(new_pitch)
-			)
-			new_options.oscillator_changed.connect(
-				func(new_oscillator: Oscillators.Oscillator) -> void:
-					layer.data.oscillator = new_oscillator
+			new_options.setting_changed.connect(
+				func(property: String, new_value: Variant) -> void:
+					layer.set_data(property, new_value)
 			)
 			_content.add_child(new_options)
 			_content.move_child(new_options, 1)

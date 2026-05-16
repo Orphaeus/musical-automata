@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://gbumm2k30cpj"]
-
-[ext_resource type="Script" uid="uid://50xnmdt72qet" path="res://classes-and-scenes/graphs/layer_graph.gd" id="1_oaeih"]
-
-[node name="LayerGraph" type="VBoxContainer" unique_id=440851275]
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("1_oaeih")

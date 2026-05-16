@@ -154,7 +154,7 @@ enum Tonic {
 
 static func key_str_from_value(e: Dictionary, value: int) -> String:
 	var key_str: String = e.keys()[value]
-	return key_str.capitalize()
+	return key_str
 
 
 ## Lookup table for series pitch patterns.

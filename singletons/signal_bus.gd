@@ -6,10 +6,12 @@ extends Node
 signal clear_pressed()
 signal context_menu_requested(position: Vector2, targets: Array[Control])
 signal edit_menu_requested(target: Control)
-signal graph_setting_changed(setting_name: String, new_value: float)
 signal load_requested()
 signal reset_pressed()
 signal save_requested(filename: String, path: String)
+
+# Misc
+signal automaton_data_changed()
 
 # VFX
 ## Emitted on behalf of a LayerGraph
