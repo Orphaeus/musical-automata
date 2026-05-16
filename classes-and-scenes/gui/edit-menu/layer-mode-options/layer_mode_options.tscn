@@ -61,6 +61,7 @@ popup/item_3/id = 3
 
 [node name="SpacingOption" parent="." unique_id=1661129666 instance=ExtResource("4_y0isy")]
 layout_mode = 2
+tooltip_text = "How far apart this layer's cells are on the screen."
 
 [node name="TitleLabel" parent="SpacingOption/HBoxContainer" parent_id_path=PackedInt32Array(1661129666, 1227244425) index="0" unique_id=560984943]
 text = "Spacing"

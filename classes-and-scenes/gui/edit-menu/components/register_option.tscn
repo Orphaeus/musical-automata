@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dm7bsll0sktv4" path="res://classes-and-scenes/gui/edit-menu/components/register_option.gd" id="1_1v6bb"]
 
 [node name="RegisterOption" type="VBoxContainer" unique_id=272801013]
+theme_override_constants/separation = 8
 script = ExtResource("1_1v6bb")
 
 [node name="Label" type="Label" parent="." unique_id=299923641]
@@ -14,30 +15,32 @@ layout_mode = 2
 
 [node name="LabelContainer" type="VBoxContainer" parent="HBoxContainer5" unique_id=1336214996]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="RegisterLabel" type="Label" parent="HBoxContainer5/LabelContainer" unique_id=771686670]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.4509804)
+theme_override_colors/font_color = Color(1, 1, 1, 0.6431373)
 text = "Soprano"
 
 [node name="RegisterLabel2" type="Label" parent="HBoxContainer5/LabelContainer" unique_id=560253034]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.4509804)
+theme_override_colors/font_color = Color(1, 1, 1, 0.6431373)
 text = "Alto"
 
 [node name="RegisterLabel3" type="Label" parent="HBoxContainer5/LabelContainer" unique_id=2060679705]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.4509804)
+theme_override_colors/font_color = Color(1, 1, 1, 0.6431373)
 text = "Tenor"
 
 [node name="RegisterLabel4" type="Label" parent="HBoxContainer5/LabelContainer" unique_id=1191572214]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.4509804)
+theme_override_colors/font_color = Color(1, 1, 1, 0.6431373)
 text = "Bass"
 
 [node name="SliderContainer" type="VBoxContainer" parent="HBoxContainer5" unique_id=947681433]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 8
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer5/SliderContainer" unique_id=1881091595]
 layout_mode = 2

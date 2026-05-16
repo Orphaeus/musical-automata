@@ -13,7 +13,7 @@ var _current_options: VBoxContainer
 var _edit_target: Control
 
 @onready var _menu_title_label: RichTextLabel = %MenuTitleLabel
-@onready var _content: VBoxContainer = %Content
+@onready var _options: ScrollContainer = %Options
 
 
 func _ready() -> void:
@@ -26,9 +26,15 @@ func _switch_mode(mode: Mode) -> void:
 		_current_options.free()
 
 	_menu_title_label.text = "Edit " + _edit_target.name
+
 	match mode:
 		Mode.GRAPH:
-			pass
+			if _edit_target is LayerGraph:
+				var layer_graph := _edit_target as LayerGraph
+				# ...
+			else:
+				var cell_graph := _edit_target as CellGraph
+				# ...
 		Mode.LAYER:
 			var layer := _edit_target as Layer
 			var new_options: LayerModeOptions = _LAYER_MODE_OPTIONS.instantiate()
@@ -36,8 +42,8 @@ func _switch_mode(mode: Mode) -> void:
 				func(property: String, new_value: Variant) -> void:
 					layer.set_data(property, new_value)
 			)
-			_content.add_child(new_options)
-			_content.move_child(new_options, 1)
+			_options.add_child(new_options)
+			_options.move_child(new_options, 1)
 			_current_options = new_options
 			new_options.setup(layer)
 

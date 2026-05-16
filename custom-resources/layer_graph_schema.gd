@@ -42,7 +42,7 @@ extends GraphSchema
 	Constants.Register.SOPRANO: 0.5,
 }
 ## How strong the duration bias is at its greatest point.
-@export_range(0, 100, 2, "prefer_slider") var duration_bias_strength := 30
+@export_range(0, 100, 5, "prefer_slider") var duration_bias_strength := 30
 
 @export_group("")
 ## Pitch to base series calculations on.
