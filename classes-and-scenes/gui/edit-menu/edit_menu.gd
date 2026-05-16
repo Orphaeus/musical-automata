@@ -13,7 +13,7 @@ var _current_options: VBoxContainer
 var _edit_target: Control
 
 @onready var _menu_title_label: RichTextLabel = %MenuTitleLabel
-@onready var _options: ScrollContainer = %Options
+@onready var _options: MarginContainer = %Options
 
 
 func _ready() -> void:
@@ -31,7 +31,9 @@ func _switch_mode(mode: Mode) -> void:
 		Mode.GRAPH:
 			if _edit_target is LayerGraph:
 				var layer_graph := _edit_target as LayerGraph
+				var new_options: GraphModeOptions = _GRAPH_MODE_OPTIONS.instantiate()
 				# ...
+				_options.add_child(new_options)
 			else:
 				var cell_graph := _edit_target as CellGraph
 				# ...

@@ -2,7 +2,7 @@ extends VBoxContainer
 
 signal value_changed(register: Constants.Register, new_value: float)
 
-@onready var _soprano_value_label: Label = $HBoxContainer5/SliderContainer/HBoxContainer/ValueLabel
+@onready var _soprano_value_label: Label = $HBoxContainer5/SliderContainer/HBoxContainer/SopranoValueLabel
 @onready var _alto_value_label: Label = $HBoxContainer5/SliderContainer/HBoxContainer2/AltoValueLabel
 @onready var _tenor_value_label: Label = $HBoxContainer5/SliderContainer/HBoxContainer3/TenorValueLabel
 @onready var _bass_value_label: Label = $HBoxContainer5/SliderContainer/HBoxContainer4/BassValueLabel
