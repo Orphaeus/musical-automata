@@ -12,7 +12,7 @@ const CELL = preload("uid://cq7uej5iw1y51")
 
 
 ## Called from Main to get data of current Graph config.
-func export_config() -> GraphSchema:
+func export_data() -> GraphSchema:
 	return CellGraphSchema.new()
 
 

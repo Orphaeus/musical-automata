@@ -10,7 +10,7 @@ var schema: GraphSchema
 # var data: LayerGraphSchema OR CellGraphSchema
 
 ## Called from Main to get data of current Graph config.
-@abstract func export_config() -> GraphSchema
+@abstract func export_data() -> GraphSchema
 
 
 ## Called from Main on clock timeout.

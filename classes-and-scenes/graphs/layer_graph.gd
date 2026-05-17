@@ -17,15 +17,12 @@ func _ready() -> void:
 	vertical = true
 	name = str(get_parent().get_children().find(self)) + "-LayerGraph"
 	add_theme_constant_override(&"separation", data.layer_spacing)
-
-	# Set up new layers
-	for i: int in range(data.layer_schemas.size()):
-		var new_layer := Layer.new()
-		new_layer.schema = data.layer_schemas[i]
-		new_layer.position = position - Vector2(0, data.layer_spacing * i)
-		add_child(new_layer)
-		move_child(new_layer, 0)
-		i += 1
+	SignalBus.reset_pressed.connect(
+		func() -> void:
+			data = schema
+			_update_layers()
+	)
+	_update_layers()
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -62,6 +59,17 @@ func update() -> void:
 	Debug.graph_update_finished.emit(self, data.budget, points)
 
 
+func add_layer(layer: Layer) -> void:
+	add_child(layer)
+	move_child(layer, 0)
+
+
+func remove_layer(layer: Layer) -> void:
+	var schema_idx: int = data.layer_schemas.find(layer.schema)
+	data.layer_schemas.remove_at(schema_idx)
+	layer.queue_free()
+
+
 ## Determines the cost of a cell based on its Layer's register and this graph's current series.
 func calculate_cost(cell: Cell, register: Constants.Register) -> float:
 	var cost := 0.0
@@ -74,11 +82,10 @@ func calculate_cost(cell: Cell, register: Constants.Register) -> float:
 
 
 ## Called from Main to get data of current Graph config.
-func export_config() -> LayerGraphSchema:
+func export_data() -> LayerGraphSchema:
 	data.layer_schemas.clear()
 	for layer: Layer in get_children():
-		data.layer_schemas.append(layer.data)
-	print(data.layer_schemas)
+		data.layer_schemas.append(layer.export_data())
 	return data
 
 
@@ -91,6 +98,41 @@ func get_layers() -> Array[Layer]:
 	return layers
 
 
-func reset() -> void:
-	data = schema
-	# TODO: Need to actually update children
+func set_data(property: String, new_value: Variant) -> void:
+	if property in [
+		"budget",
+		"duration_bias_strength",
+		"layer_spacing",
+		"non_series_base_cost",
+		"non_series_resolution_bonus_scalar",
+		"series",
+		"series_bonus",
+		"stepwise_motion_bias",
+		"stepwise_resolution_bonus",
+		"tonic",
+	]:
+		data.set(property, new_value)
+	else:
+		match property:
+			"register_cost_scalars":
+				data.register_cost_scalars[new_value[0]] = new_value[1]
+			"register_duration_biases":
+				data.register_duration_biases[new_value[0]] = new_value[1]
+			_:
+				printerr("Layer " + name + " set_data_property(): Property not found (" + property + ")")
+				return
+	SignalBus.automaton_data_changed.emit()
+
+
+func _update_layers() -> void:
+	for child: Node in get_children():
+		child.free()
+
+	# Set up layers
+	for i: int in range(data.layer_schemas.size()):
+		var new_layer := Layer.new()
+		new_layer.schema = data.layer_schemas[i]
+		new_layer.position = position - Vector2(0, data.layer_spacing * i)
+		add_child(new_layer)
+		move_child(new_layer, 0)
+		i += 1

@@ -20,17 +20,20 @@ var running := false:
 func _ready() -> void:
 	_connect_signals()
 	_clock.wait_time = 60 / (4 * float(Settings.tempo)) # Four 16ths per beat
-	_load_automaton_schema(automaton_schema.resource_path.split("/")[-1].split(".")[0], Config.SAVE_PATH_DEV)
+	_load_automaton_schema(automaton_schema.resource_path.split("/")[-1].split(".")[0], Config.AUTOMATA_PATH_DEV)
 	_automaton.arrange_graphs.call_deferred()
+	Debug.automaton = _automaton
 	if Settings.use_debug:
-		Debug.automaton = _automaton
 		Debug.set_active.call_deferred(true, Debug.Flags.ALL)
 
 
 ## Organizational method that groups all signal connections and their lambdas together.
 func _connect_signals() -> void:
+	SignalBus.load_requested.connect(
+		func(filename: String) -> void: _load_automaton_schema(filename, Config.AUTOMATA_PATH)
+	)
 	SignalBus.save_requested.connect(
-		func(filename: String, path: String) -> void: _save_automaton_schema(filename, path)
+		func(filename: String) -> void: _save_automaton_schema(filename, Config.AUTOMATA_PATH)
 	)
 	_gui.start_stop_toggled.connect(func() -> void: running = !running)
 
@@ -43,9 +46,12 @@ func _connect_signals() -> void:
 
 ## Loads an AutomatonSchema from memory.
 func _load_automaton_schema(filename: String, path: String) -> void:
+	for child: Node in _automaton.get_children():
+		child.free()
+
 	var new_automaton_schema: AutomatonSchema = load(path + filename + ".tres")
 	print("Loaded AutomatonSchema from " + path + filename + ".tres")
-	if path == Config.SAVE_PATH_DEV:
+	if path == Config.AUTOMATA_PATH_DEV:
 		var bus_layout_path := path + filename + Config.BUS_SAVE_SUFFIX + ".tres"
 		if FileAccess.file_exists(bus_layout_path):
 			new_automaton_schema.bus_layout = load(bus_layout_path)
@@ -63,6 +69,9 @@ func _load_automaton_schema(filename: String, path: String) -> void:
 		new_graph.schema = graph_schema
 		_automaton.add_child(new_graph)
 
+	_automaton.arrange_graphs()
+
+
 
 
 ## Collects current config from Graphs and AudioServer and saves it to memory.
@@ -70,12 +79,12 @@ func _save_automaton_schema(filename: String, path: String) -> void:
 	var new_automaton_schema := AutomatonSchema.new()
 	new_automaton_schema.bus_layout = AudioServer.generate_bus_layout()
 	for graph: Graph in _automaton.get_children():
-		new_automaton_schema.graph_schemas.append(graph.export_config())
+		new_automaton_schema.graph_schemas.append(graph.export_data())
 	var full_path := path + filename + ".tres"
 	var result: Error = ResourceSaver.save(new_automaton_schema, full_path)
 	print("Saving AutomatonSchema ", full_path, " (", str(result), ")")
-	if path == Config.SAVE_PATH_DEV:
-		var bus_layout_full_path := Config.SAVE_PATH_DEV + filename + Config.BUS_SAVE_SUFFIX + ".tres"
+	if path == Config.AUTOMATA_PATH_DEV:
+		var bus_layout_full_path := Config.AUTOMATA_PATH_DEV + filename + Config.BUS_SAVE_SUFFIX + ".tres"
 		result = ResourceSaver.save(new_automaton_schema.bus_layout, bus_layout_full_path)
 		print("Saving AudioBusLayout ", bus_layout_full_path, " (", str(result), ")")
 

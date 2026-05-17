@@ -5,10 +5,12 @@ extends Node
 # GUI
 signal clear_pressed()
 signal context_menu_requested(position: Vector2, targets: Array[Control])
+signal create_graph_requested()
+signal create_layer_requested(parent: LayerGraph)
 signal edit_menu_requested(target: Control)
-signal load_requested()
+signal load_requested(filename: String)
 signal reset_pressed()
-signal save_requested(filename: String, path: String)
+signal save_requested(filename: String)
 
 # Misc
 signal automaton_data_changed()

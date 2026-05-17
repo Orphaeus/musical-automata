@@ -21,6 +21,14 @@ extends GraphSchema
 # Weights are based on the bass and series but mostly constrain horizontally. They primarily influence entropy within a layer.
 ## Weight bonus for Cells in the graph's selected series.
 @export_range(0, 100, 5, "prefer_slider") var series_bonus := 25
+## Meta-setting for obfuscating stepwise bonus details in GUI.
+@export_range(0.0, 1.0, 0.05) var stepwise_motion_bias := 0.25:
+	set(new_value):
+		stepwise_motion_bias = new_value
+		# TODO: Definitely check these
+		max_stepwise_bonus = int(new_value) * 100
+		min_stepwise_bonus_fract = 1.0 - new_value
+		stepwise_bonus_decay_rate = new_value
 ## Weight bonus for immediate neighbors of the active Cell.
 @export_range(0, 100, 5, "prefer_slider") var max_stepwise_bonus := 25
 ## Any Cells with a stepwise bonus that has decayed to lower than this fraction of max_stepwise_bonus will receive no bonus.

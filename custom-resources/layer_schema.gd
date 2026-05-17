@@ -17,6 +17,8 @@ extends Resource
 ## the automaton is loaded).
 @export var ambitus: Ambitus:
 	set(new_value):
+		if not new_value:
+			return # Empty at load if loading user-created automaton
 		pitches.clear()
 		for pitch: int in range(new_value.start, new_value.end + 1):
 			pitches.append(pitch as Constants.SPNPitch)

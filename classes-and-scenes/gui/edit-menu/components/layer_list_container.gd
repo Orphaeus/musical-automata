@@ -1,3 +1,4 @@
+class_name LayerListContainer
 extends VBoxContainer
 
 signal layer_added()

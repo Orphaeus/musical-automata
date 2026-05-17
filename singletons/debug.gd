@@ -57,8 +57,9 @@ func _ready() -> void:
 	)
 	in_series_changed.connect(
 		func(layer_name: String, cell_name: String, in_series: bool) -> void:
-			var label: Label = get_node(NodePath(layer_name + " " + cell_name + _SUFFIX_SERIES_LABEL))
-			label.visible = in_series
+			var label: Label = get_node_or_null(NodePath(layer_name + " " + cell_name + _SUFFIX_SERIES_LABEL))
+			if label:
+				label.visible = in_series
 	)
 	points_spent.connect(
 		func(graph_layer: Layer, spent: float) -> void:
@@ -78,9 +79,10 @@ func _ready() -> void:
 	)
 	weight_changed.connect(
 		func weight_changed(layer_name: String, cell_name: String, new_weight: float, weights_max: float) -> void:
-			var label: Label = get_node(NodePath(layer_name + " " + cell_name + _SUFFIX_WEIGHT_LABEL))
-			label.text = str(snapped(new_weight, 0.001))
-			label.modulate = _COLOR_WEIGHT_LABEL_MIN.lerp(_COLOR_WEIGHT_LABEL_MAX, new_weight / weights_max)
+			var label: Label = get_node_or_null(NodePath(layer_name + " " + cell_name + _SUFFIX_WEIGHT_LABEL))
+			if label:
+				label.text = str(snapped(new_weight, 0.001))
+				label.modulate = _COLOR_WEIGHT_LABEL_MIN.lerp(_COLOR_WEIGHT_LABEL_MAX, new_weight / weights_max)
 	)
 
 

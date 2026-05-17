@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://bw5stdmbecdbq"]
+
+[ext_resource type="Script" uid="uid://bd36ajd12577i" path="res://classes-and-scenes/gui/edit-menu/graph-mode-options/layer_graph_mode_options.gd" id="1_bb8hc"]
+[ext_resource type="PackedScene" uid="uid://blcs7lmfwtfry" path="res://classes-and-scenes/gui/edit-menu/components/section_title_container.tscn" id="2_12im2"]
+[ext_resource type="PackedScene" uid="uid://d18dnxxjoeb7a" path="res://classes-and-scenes/gui/edit-menu/components/dropdown_option.tscn" id="3_0ivqr"]
+[ext_resource type="PackedScene" uid="uid://xlslh8oqkyy2" path="res://classes-and-scenes/gui/edit-menu/components/slider_option.tscn" id="4_b13vc"]
+[ext_resource type="PackedScene" uid="uid://ce61yy36fv3wn" path="res://classes-and-scenes/gui/edit-menu/components/layer_list_container.tscn" id="5_wwbi4"]
+[ext_resource type="PackedScene" uid="uid://dxpu06e1ytm4x" path="res://classes-and-scenes/gui/edit-menu/components/subsection_title_container.tscn" id="6_3nfnj"]
+[ext_resource type="PackedScene" uid="uid://c17lwk3d8y60c" path="res://classes-and-scenes/gui/edit-menu/components/register_option.tscn" id="7_3wams"]
+
+[node name="GraphModeContent" type="VBoxContainer" unique_id=1926784823]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 26
+script = ExtResource("1_bb8hc")
+
+[node name="GeneralTitleContainer" parent="." unique_id=771462258 instance=ExtResource("2_12im2")]
+layout_mode = 2
+
+[node name="SectionTitleLabel" parent="GeneralTitleContainer" index="1" unique_id=654625170]
+text = "[i]General"
+
+[node name="TonicDropdownOption" parent="." unique_id=1368664980 instance=ExtResource("3_0ivqr")]
+layout_mode = 2
+tooltip_text = "The pitch to base series calculations on."
+mouse_default_cursor_shape = 16
+
+[node name="Label" parent="TonicDropdownOption" index="0" unique_id=492854587]
+text = "Tonic"
+
+[node name="SeriesDropdownOption" parent="." unique_id=1031739517 instance=ExtResource("3_0ivqr")]
+layout_mode = 2
+tooltip_text = "Which series to use when selecting pitches to activate. Options include scales and modes as well as a simple overtone series."
+mouse_default_cursor_shape = 16
+
+[node name="Label" parent="SeriesDropdownOption" index="0" unique_id=492854587]
+text = "Series"
+
+[node name="SpacingSliderOption" parent="." unique_id=1661129666 instance=ExtResource("4_b13vc")]
+layout_mode = 2
+tooltip_text = "How far apart this graph's layers are on the screen."
+mouse_default_cursor_shape = 16
+
+[node name="TitleLabel" parent="SpacingSliderOption/HBoxContainer" parent_id_path=PackedInt32Array(1661129666, 1227244425) index="0" unique_id=560984943]
+text = "Spacing"
+
+[node name="LayerListContainer" parent="." unique_id=1954736223 instance=ExtResource("5_wwbi4")]
+layout_mode = 2
+tooltip_text = "The list of all layers in this graph. Click to edit a specific layer."
+mouse_default_cursor_shape = 16
+
+[node name="TitlesContainer" type="VBoxContainer" parent="." unique_id=1963342419]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PitchSelectionSectionTitleContainer" parent="TitlesContainer" unique_id=634036075 instance=ExtResource("2_12im2")]
+layout_mode = 2
+tooltip_text = "Options which influence how pitches are selected as the graph is traversed."
+mouse_default_cursor_shape = 16
+
+[node name="SectionTitleLabel" parent="TitlesContainer/PitchSelectionSectionTitleContainer" index="1" unique_id=654625170]
+text = "[i]Pitch Selection"
+
+[node name="CostSubsectionTitleContainer" parent="TitlesContainer" unique_id=1573978419 instance=ExtResource("6_3nfnj")]
+layout_mode = 2
+tooltip_text = "Options which influence how points are spent traversing the graph. Solely a vertical constraint (operates *between* layers)."
+mouse_default_cursor_shape = 16
+
+[node name="SubsectionTitleLabel" parent="TitlesContainer/CostSubsectionTitleContainer" index="1" unique_id=654625170]
+text = "Cost"
+
+[node name="BudgetOption" parent="." unique_id=45836017 instance=ExtResource("4_b13vc")]
+layout_mode = 2
+tooltip_text = "The number of points available to be spent traversing the graph."
+mouse_default_cursor_shape = 16
+
+[node name="TitleLabel" parent="BudgetOption/HBoxContainer" parent_id_path=PackedInt32Array(45836017, 1227244425) index="0" unique_id=560984943]
+text = "Budget"
+
+[node name="NonSeriesCostOption" parent="." unique_id=1601836474 instance=ExtResource("4_b13vc")]
+layout_mode = 2
+tooltip_text = "The number of points that must be spent to activate a pitch outside of this graph's series."
+mouse_default_cursor_shape = 16
+
+[node name="TitleLabel" parent="NonSeriesCostOption/HBoxContainer" parent_id_path=PackedInt32Array(1601836474, 1227244425) index="0" unique_id=560984943]
+text = "Base non-series cost"
+
+[node name="RegisterCostScalarsOption" parent="." unique_id=272801013 instance=ExtResource("7_3wams")]
+layout_mode = 2
+tooltip_text = "How much the base non-series cost is multiplied by for each register."
+
+[node name="Label" parent="RegisterCostScalarsOption" index="0" unique_id=299923641]
+text = "Register cost scalars"
+
+[node name="SopranoSlider" parent="RegisterCostScalarsOption/HBoxContainer5/SliderContainer/HBoxContainer" parent_id_path=PackedInt32Array(272801013, 1881091595) index="0" unique_id=1411875335]
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 0.5
+
+[node name="AltoSlider" parent="RegisterCostScalarsOption/HBoxContainer5/SliderContainer/HBoxContainer2" parent_id_path=PackedInt32Array(272801013, 1850615419) index="0" unique_id=517122652]
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 0.5
+
+[node name="TenorSlider" parent="RegisterCostScalarsOption/HBoxContainer5/SliderContainer/HBoxContainer3" parent_id_path=PackedInt32Array(272801013, 1102739208) index="0" unique_id=27153413]
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 0.5
+
+[node name="BassSlider" parent="RegisterCostScalarsOption/HBoxContainer5/SliderContainer/HBoxContainer4" parent_id_path=PackedInt32Array(272801013, 1761114147) index="0" unique_id=1911709640]
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 0.5
+
+[node name="WeightSubsectionTitleContainer" parent="." unique_id=2055885537 instance=ExtResource("6_3nfnj")]
+layout_mode = 2
+tooltip_text = "Options which influence how each pitch's weight is determined. Weight is affected by several factors but is primarily a horizontal constraint (operates *within* layers)."
+mouse_default_cursor_shape = 16
+
+[node name="SubsectionTitleLabel" parent="WeightSubsectionTitleContainer" index="1" unique_id=654625170]
+text = "Weight"
+
+[node name="SeriesBonusOption" parent="." unique_id=2010679009 instance=ExtResource("4_b13vc")]
+layout_mode = 2
+tooltip_text = "Extra weight given to pitches included in this graph's selected series."
+mouse_default_cursor_shape = 16
+
+[node name="TitleLabel" parent="SeriesBonusOption/HBoxContainer" parent_id_path=PackedInt32Array(2010679009, 1227244425) index="0" unique_id=560984943]
+text = "Series bonus"
+
+[node name="StepwiseBiasOption" parent="." unique_id=20323947 instance=ExtResource("4_b13vc")]
+layout_mode = 2
+tooltip_text = "Controls several values which influence how far the active pitch in a given layer is likely to move with each update."
+mouse_default_cursor_shape = 16
+
+[node name="TitleLabel" parent="StepwiseBiasOption/HBoxContainer" parent_id_path=PackedInt32Array(20323947, 1227244425) index="0" unique_id=560984943]
+text = "Stepwise motion bias"
+
+[node name="NearbyBonusOption" parent="." unique_id=1171063808 instance=ExtResource("4_b13vc")]
+layout_mode = 2
+tooltip_text = "Extra weight given to pitches within two half steps of the active pitch (intended to encourage resolution of tension)."
+mouse_default_cursor_shape = 16
+
+[node name="TitleLabel" parent="NearbyBonusOption/HBoxContainer" parent_id_path=PackedInt32Array(1171063808, 1227244425) index="0" unique_id=560984943]
+text = "Resolution bonus"
+
+[node name="NonseriesNearbyBonus" parent="." unique_id=167794030 instance=ExtResource("4_b13vc")]
+layout_mode = 2
+tooltip_text = "The resolution bonus is multiplied by this number if the current pitch is not in the graph's selected series. Strongly encourages resolution to in-series pitches."
+mouse_default_cursor_shape = 16
+
+[node name="TitleLabel" parent="NonseriesNearbyBonus/HBoxContainer" parent_id_path=PackedInt32Array(167794030, 1227244425) index="0" unique_id=560984943]
+text = "Non-series resolution scalar"
+
+[node name="HSlider" parent="NonseriesNearbyBonus" index="1" unique_id=580566767]
+min_value = 1.0
+max_value = 3.0
+step = 0.1
+value = 1.0
+
+[node name="RhythmSectionTitleContainer" parent="." unique_id=978020563 instance=ExtResource("2_12im2")]
+layout_mode = 2
+tooltip_text = "Options which influence which rhythm each layer will play next."
+mouse_default_cursor_shape = 16
+
+[node name="SectionTitleLabel" parent="RhythmSectionTitleContainer" index="1" unique_id=654625170]
+text = "[i]Rhythm Selection"
+
+[node name="RegisterDurationBiasesOption" parent="." unique_id=1591307400 instance=ExtResource("7_3wams")]
+layout_mode = 2
+tooltip_text = "Which duration each register is most biased toward. 0.0 = shortest (sixteenth note), 1.0 = longest (whole note)."
+mouse_default_cursor_shape = 16
+
+[node name="Label" parent="RegisterDurationBiasesOption" index="0" unique_id=299923641]
+text = "Register duration biases"
+
+[node name="SopranoSlider" parent="RegisterDurationBiasesOption/HBoxContainer5/SliderContainer/HBoxContainer" parent_id_path=PackedInt32Array(1591307400, 1881091595) index="0" unique_id=1411875335]
+max_value = 1.0
+step = 0.05
+
+[node name="AltoSlider" parent="RegisterDurationBiasesOption/HBoxContainer5/SliderContainer/HBoxContainer2" parent_id_path=PackedInt32Array(1591307400, 1850615419) index="0" unique_id=517122652]
+max_value = 1.0
+step = 0.05
+
+[node name="TenorSlider" parent="RegisterDurationBiasesOption/HBoxContainer5/SliderContainer/HBoxContainer3" parent_id_path=PackedInt32Array(1591307400, 1102739208) index="0" unique_id=27153413]
+max_value = 1.0
+step = 0.05
+
+[node name="BassSlider" parent="RegisterDurationBiasesOption/HBoxContainer5/SliderContainer/HBoxContainer4" parent_id_path=PackedInt32Array(1591307400, 1761114147) index="0" unique_id=1911709640]
+max_value = 1.0
+step = 0.05
+
+[node name="DurationBiasStrengthOption" parent="." unique_id=1356115689 instance=ExtResource("4_b13vc")]
+layout_mode = 2
+tooltip_text = "How strong each register's duration bias is at its specified point. The bonus decays quickly to either side of this point."
+mouse_default_cursor_shape = 16
+
+[node name="TitleLabel" parent="DurationBiasStrengthOption/HBoxContainer" parent_id_path=PackedInt32Array(1356115689, 1227244425) index="0" unique_id=560984943]
+text = "Duration bias strength"
+
+[connection signal="item_selected" from="TonicDropdownOption" to="." method="_on_tonic_dropdown_option_item_selected"]
+[connection signal="item_selected" from="SeriesDropdownOption" to="." method="_on_series_dropdown_option_item_selected"]
+[connection signal="value_changed" from="SpacingSliderOption" to="." method="_on_spacing_slider_option_value_changed"]
+[connection signal="value_changed" from="BudgetOption" to="." method="_on_budget_option_value_changed"]
+[connection signal="value_changed" from="NonSeriesCostOption" to="." method="_on_non_series_cost_option_value_changed"]
+[connection signal="value_changed" from="RegisterCostScalarsOption" to="." method="_on_register_cost_scalars_option_value_changed"]
+[connection signal="value_changed" from="StepwiseBiasOption" to="." method="_on_stepwise_bias_option_value_changed"]
+[connection signal="value_changed" from="NearbyBonusOption" to="." method="_on_nearby_bonus_option_value_changed"]
+[connection signal="value_changed" from="NonseriesNearbyBonus" to="." method="_on_nonseries_nearby_bonus_value_changed"]
+[connection signal="value_changed" from="RegisterDurationBiasesOption" to="." method="_on_register_duration_biases_option_value_changed"]
+[connection signal="value_changed" from="DurationBiasStrengthOption" to="." method="_on_duration_bias_strength_option_value_changed"]
+
+[editable path="GeneralTitleContainer"]
+[editable path="TonicDropdownOption"]
+[editable path="SeriesDropdownOption"]
+[editable path="SpacingSliderOption"]
+[editable path="TitlesContainer/PitchSelectionSectionTitleContainer"]
+[editable path="TitlesContainer/CostSubsectionTitleContainer"]
+[editable path="BudgetOption"]
+[editable path="NonSeriesCostOption"]
+[editable path="RegisterCostScalarsOption"]
+[editable path="WeightSubsectionTitleContainer"]
+[editable path="SeriesBonusOption"]
+[editable path="StepwiseBiasOption"]
+[editable path="NearbyBonusOption"]
+[editable path="NonseriesNearbyBonus"]
+[editable path="RhythmSectionTitleContainer"]
+[editable path="RegisterDurationBiasesOption"]
+[editable path="DurationBiasStrengthOption"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bc82vb315ajwm" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cqtxhx255wc8s" path="res://classes-and-scenes/gui/gui.tscn" id="2_0xm2m"]
-[ext_resource type="Resource" uid="uid://dj3gql7f76ros" path="res://automatons/default.tres" id="2_h2yge"]
+[ext_resource type="Resource" uid="uid://dj3gql7f76ros" path="res://automata/default.tres" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://58wu6btv318y" path="res://assets/images/node_bg.png" id="3_lquwl"]
 [ext_resource type="Script" path="res://classes-and-scenes/vfx/links.gd" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://dh57urgwwlclw" path="res://automaton.gd" id="5_7mycd"]
@@ -100,6 +100,5 @@ script = ExtResource("5_7mycd")
 
 [node name="GUI" parent="." unique_id=774820630 instance=ExtResource("2_0xm2m")]
 unique_name_in_owner = true
-metadata/_edit_lock_ = true
 
 [connection signal="timeout" from="Clock" to="." method="_on_clock_timeout_tests"]

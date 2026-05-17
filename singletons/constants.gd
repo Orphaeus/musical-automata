@@ -1,6 +1,17 @@
 class_name Constants
 ## Singleton for application-wide constants (not configuration), Constants, and related utlities.
 
+## Number of ticks (16th notes) per rhythmic value.
+enum Duration {
+	SIXTEENTH = 1,
+	EIGHTH = 2,
+	DOTTED_EIGHTH = 3,
+	QUARTER = 4,
+	DOTTED_QUARTER = 6,
+	HALF = 8,
+	DOTTED_HALF = 12,
+	WHOLE = 16,
+}
 ## Limits the number of potential chord tones that may be considered when selecting pitches in each layer.
 enum MaxChordSize {
 	TRIAD,
@@ -14,17 +25,6 @@ enum Register {
 	TENOR,
 	ALTO,
 	SOPRANO,
-}
-## Number of ticks (16th notes) per rhythmic value.
-enum Duration {
-	SIXTEENTH = 1,
-	EIGHTH = 2,
-	DOTTED_EIGHTH = 3,
-	QUARTER = 4,
-	DOTTED_QUARTER = 6,
-	HALF = 8,
-	DOTTED_HALF = 12,
-	WHOLE = 16,
 }
 enum Series {
 	IONIAN,
@@ -150,12 +150,6 @@ enum Tonic {
 	Ab,
 	NONE,
 }
-
-
-static func key_str_from_value(e: Dictionary, value: int) -> String:
-	var key_str: String = e.keys()[value]
-	return key_str
-
 
 ## Lookup table for series pitch patterns.
 const _SERIES_DICT: Dictionary[Series, Array] = {

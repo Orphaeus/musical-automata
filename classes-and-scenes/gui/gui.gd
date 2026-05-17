@@ -4,7 +4,7 @@ extends Control
 
 signal start_stop_toggled()
 
-@onready var _save_dialog: FileDialog = $SaveDialog
+@onready var _save_load_dialog: SaveLoadDialog = $SaveLoadDialog
 @onready var _state_label: Label = %StateLabel
 
 
@@ -21,11 +21,8 @@ func _on_clear_button_pressed() -> void:
 
 
 func _on_save_button_pressed() -> void:
-	_save_dialog.popup()
-
-
-func _on_save_dialog_popup_save_confirmed(filename: String) -> void:
-	SignalBus.save_requested.emit(filename, Config.SAVE_PATH_DEV)
+	_save_load_dialog.file_mode = FileDialog.FileMode.FILE_MODE_SAVE_FILE
+	_save_load_dialog.popup()
 
 
 func _on_start_stop_button_pressed() -> void:
@@ -33,8 +30,21 @@ func _on_start_stop_button_pressed() -> void:
 
 
 func _on_reset_button_pressed() -> void:
-	pass # Replace with function body.
+	SignalBus.reset_pressed.emit()
 
 
 func _on_load_button_pressed() -> void:
-	pass # Replace with function body.
+	_save_load_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	_save_load_dialog.popup()
+
+
+func _on_toggle_debug_button_pressed() -> void:
+	Settings.use_debug = !Settings.use_debug
+
+
+func _on_save_load_dialog_save_confirmed(filename: String) -> void:
+	SignalBus.save_requested.emit(filename)
+
+
+func _on_save_load_dialog_load_confirmed(filename: String) -> void:
+	SignalBus.load_requested.emit(filename)

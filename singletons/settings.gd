@@ -3,7 +3,7 @@ extends Node
 
 signal prefer_flats_changed()
 
-@export var use_debug := true:
+@export var use_debug := false:
 	set(new_value):
 		use_debug = new_value
 		Debug.set_active(new_value, Debug.Flags.ALL)

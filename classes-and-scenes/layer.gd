@@ -147,9 +147,12 @@ func _update_cells() -> void:
 		new_cell.button_group = _my_cells_button_group
 
 
-func reset() -> void:
-	data = schema
-	_update_cells()
+func export_data() -> LayerSchema:
+	if active_cell:
+		data.starting_pitch = active_cell.pitch
+	else:
+		data.starting_pitch = data.pitches[0]
+	return data
 
 
 ## Called when changes are made to this Layer from the edit menu.
@@ -164,7 +167,7 @@ func set_data(property: String, new_value: Variant) -> void:
 		"oscillator":
 			data.oscillator = new_value
 			for cell: Cell in _my_cells:
-				cell.set_oscillator(Oscillators.get_oscillator(new_value as Oscillators.Oscillator))
+				cell.set_oscillator(Oscillators.get_oscillator(new_value))
 		"register":
 			data.register = new_value
 			_set_name()

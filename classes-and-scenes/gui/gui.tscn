@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c77sg28ga381m" path="res://classes-and-scenes/gui/gui.gd" id="1_80edf"]
 [ext_resource type="Theme" uid="uid://basmg48iynjym" path="res://classes-and-scenes/gui/gui_main_theme.tres" id="1_phg5c"]
-[ext_resource type="Script" uid="uid://bklel8i3e3u8s" path="res://classes-and-scenes/gui/save_dialog_popup.gd" id="2_7hmwc"]
+[ext_resource type="Script" uid="uid://bklel8i3e3u8s" path="res://classes-and-scenes/gui/save_load_dialog_popup.gd" id="2_7hmwc"]
 [ext_resource type="Script" uid="uid://bnwxog50p60ux" path="res://classes-and-scenes/gui/edit-menu/edit_menu.gd" id="3_pxbgc"]
 [ext_resource type="Script" uid="uid://bf037o5gibmi2" path="res://classes-and-scenes/gui/context_menu.gd" id="4_mrpjl"]
 
@@ -95,6 +95,12 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 text = "Close"
 
+[node name="ToggleDebugButton" type="Button" parent="." unique_id=1377776982]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Toggle debug"
+flat = true
+
 [node name="BottomMenu" type="VBoxContainer" parent="." unique_id=1075920349]
 layout_mode = 2
 size_flags_vertical = 8
@@ -117,7 +123,7 @@ size_flags_vertical = 8
 [node name="ResetButton" type="Button" parent="BottomMenu/Buttons" unique_id=2119913821]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Reset (NOT IMPLEMENTED)"
+text = "Reset"
 
 [node name="ClearButton" type="Button" parent="BottomMenu/Buttons" unique_id=1319702577]
 layout_mode = 2
@@ -144,13 +150,14 @@ size_flags_horizontal = 3
 shortcut = SubResource("Shortcut_7hmwc")
 text = "Load Automaton..."
 
-[node name="SaveDialog" type="FileDialog" parent="." unique_id=890632408]
+[node name="SaveLoadDialog" type="FileDialog" parent="." unique_id=890632408]
+disable_3d = true
 oversampling_override = 1.0
-title = "Save automaton"
 initial_position = 1
 popup_window = true
 popup_wm_hint = true
-root_subfolder = "automatons"
+access = 1
+root_subfolder = "automata"
 filters = PackedStringArray("*.tres")
 hidden_files_toggle_enabled = false
 file_filter_toggle_enabled = false
@@ -165,12 +172,15 @@ theme_override_font_sizes/font_size = 20
 script = ExtResource("4_mrpjl")
 
 [connection signal="pressed" from="EditMenu/MarginContainer/Content/CloseButton" to="EditMenu" method="_on_close_button_pressed"]
+[connection signal="pressed" from="ToggleDebugButton" to="." method="_on_toggle_debug_button_pressed"]
 [connection signal="pressed" from="BottomMenu/Buttons/ResetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="BottomMenu/Buttons/ClearButton" to="." method="_on_clear_button_pressed"]
 [connection signal="pressed" from="BottomMenu/Buttons/StartStopButton" to="." method="_on_start_stop_button_pressed"]
 [connection signal="pressed" from="BottomMenu/Buttons/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="BottomMenu/Buttons/LoadButton" to="." method="_on_load_button_pressed"]
-[connection signal="confirmed" from="SaveDialog" to="SaveDialog" method="_on_confirmed"]
-[connection signal="save_confirmed" from="SaveDialog" to="." method="_on_save_dialog_popup_save_confirmed"]
+[connection signal="about_to_popup" from="SaveLoadDialog" to="SaveLoadDialog" method="_on_about_to_popup"]
+[connection signal="confirmed" from="SaveLoadDialog" to="SaveLoadDialog" method="_on_confirmed"]
+[connection signal="load_confirmed" from="SaveLoadDialog" to="." method="_on_save_load_dialog_load_confirmed"]
+[connection signal="save_confirmed" from="SaveLoadDialog" to="." method="_on_save_load_dialog_save_confirmed"]
 [connection signal="id_pressed" from="ContextMenu" to="ContextMenu" method="_on_id_pressed"]
 [connection signal="popup_hide" from="ContextMenu" to="ContextMenu" method="_on_popup_hide"]
