@@ -2,14 +2,14 @@ class_name LayerGraph
 extends Graph
 ## A Graph organized into Layers of Cells.
 
-var _ticks_since_series_change := 0
+var _ticks_since_series_pitches_change := 0
 
 ## Live copy of schema data, can be modified at runtime.
 # Parent provides a generic GraphSchema; narrow its type for type-safety and autocomplete
-@onready var data := schema as LayerGraphSchema
+@onready var data := schema.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as LayerGraphSchema
 ## Stores the previous series so we can choose to not charge layers for Cells that didn't change
 ## but are now outside the series.
-@onready var _previous_series: Constants.Series = data.series
+@onready var _previous_series_pitches: Array[Constants.SPNPitch] = data.series_pitches
 
 
 func _ready() -> void:
@@ -21,6 +21,7 @@ func _ready() -> void:
 		func() -> void:
 			data = schema
 			_update_layers()
+			#SignalBus.reset_complete.emit()
 	)
 	_update_layers()
 
@@ -39,10 +40,11 @@ func _gui_input(event: InputEvent) -> void:
 
 ## Called from Main on clock timeout.
 func update() -> void:
-	if data.series != _previous_series:
-		_ticks_since_series_change = 0
+	if data.series_pitches != _previous_series_pitches:
+		_ticks_since_series_pitches_change = 0
+		_previous_series_pitches = data.series_pitches
 	else:
-		_ticks_since_series_change += 1
+		_ticks_since_series_pitches_change += 1
 	var points: float = data.budget
 	var active_cells: Array[Cell] = []
 	# Account for costs of already active Cells
@@ -75,7 +77,7 @@ func calculate_cost(cell: Cell, register: Constants.Register) -> float:
 	var cost := 0.0
 	if (
 		cell.pitch not in data.series_pitches
-		and cell.last_move < _ticks_since_series_change # Don't charge Cells that are out-of-series only because the series changed
+		and cell.last_move < _ticks_since_series_pitches_change # Don't charge Cells that are out-of-series only because the series/tonic changed
 	):
 		cost += data.non_series_base_cost * data.register_cost_scalars[register]
 	return cost
@@ -98,11 +100,11 @@ func get_layers() -> Array[Layer]:
 	return layers
 
 
+
 func set_data(property: String, new_value: Variant) -> void:
 	if property in [
 		"budget",
 		"duration_bias_strength",
-		"layer_spacing",
 		"non_series_base_cost",
 		"non_series_resolution_bonus_scalar",
 		"series",
@@ -114,6 +116,9 @@ func set_data(property: String, new_value: Variant) -> void:
 		data.set(property, new_value)
 	else:
 		match property:
+			"layer_spacing":
+				data.layer_spacing = new_value
+				add_theme_constant_override(&"separation", new_value)
 			"register_cost_scalars":
 				data.register_cost_scalars[new_value[0]] = new_value[1]
 			"register_duration_biases":
@@ -129,10 +134,9 @@ func _update_layers() -> void:
 		child.free()
 
 	# Set up layers
-	for i: int in range(data.layer_schemas.size()):
+	for layer_schema: LayerSchema in data.layer_schemas:
 		var new_layer := Layer.new()
-		new_layer.schema = data.layer_schemas[i]
-		new_layer.position = position - Vector2(0, data.layer_spacing * i)
+		new_layer.schema = layer_schema
 		add_child(new_layer)
 		move_child(new_layer, 0)
-		i += 1
+	add_theme_constant_override(&"separation", data.layer_spacing)

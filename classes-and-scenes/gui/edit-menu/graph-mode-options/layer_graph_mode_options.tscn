@@ -44,6 +44,9 @@ mouse_default_cursor_shape = 16
 [node name="TitleLabel" parent="SpacingSliderOption/HBoxContainer" parent_id_path=PackedInt32Array(1661129666, 1227244425) index="0" unique_id=560984943]
 text = "Spacing"
 
+[node name="HSlider" parent="SpacingSliderOption" index="1" unique_id=580566767]
+max_value = 150.0
+
 [node name="LayerListContainer" parent="." unique_id=1954736223 instance=ExtResource("5_wwbi4")]
 layout_mode = 2
 tooltip_text = "The list of all layers in this graph. Click to edit a specific layer."
@@ -139,6 +142,10 @@ mouse_default_cursor_shape = 16
 
 [node name="TitleLabel" parent="StepwiseBiasOption/HBoxContainer" parent_id_path=PackedInt32Array(20323947, 1227244425) index="0" unique_id=560984943]
 text = "Stepwise motion bias"
+
+[node name="HSlider" parent="StepwiseBiasOption" index="1" unique_id=580566767]
+max_value = 1.0
+step = 0.05
 
 [node name="NearbyBonusOption" parent="." unique_id=1171063808 instance=ExtResource("4_b13vc")]
 layout_mode = 2

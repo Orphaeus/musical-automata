@@ -33,6 +33,7 @@ const _TEXT_SERIES_LABEL := "X"
 ## Set by main at start for now
 var automaton: Automaton
 
+var _active := false
 var _graphs: Array[Graph]
 
 
@@ -43,6 +44,8 @@ func _ready() -> void:
 
 	graph_update_finished.connect(
 		func(graph: Graph, budget: int, points_remaining: float) -> void:
+			if not _active:
+				return
 			var label_name := graph.name + _SUFFIX_TOTAL_POINTS_LABEL
 			var old_label: Label = get_node_or_null(NodePath(label_name))
 			if old_label:
@@ -57,12 +60,16 @@ func _ready() -> void:
 	)
 	in_series_changed.connect(
 		func(layer_name: String, cell_name: String, in_series: bool) -> void:
+			if not _active:
+				return
 			var label: Label = get_node_or_null(NodePath(layer_name + " " + cell_name + _SUFFIX_SERIES_LABEL))
 			if label:
 				label.visible = in_series
 	)
 	points_spent.connect(
 		func(graph_layer: Layer, spent: float) -> void:
+			if not _active:
+				return
 			var label_name := graph_layer.name + _SUFFIX_POINTS_LABEL
 			var old_label: Label = get_node_or_null(NodePath(label_name))
 			if old_label:
@@ -79,6 +86,8 @@ func _ready() -> void:
 	)
 	weight_changed.connect(
 		func weight_changed(layer_name: String, cell_name: String, new_weight: float, weights_max: float) -> void:
+			if not _active:
+				return
 			var label: Label = get_node_or_null(NodePath(layer_name + " " + cell_name + _SUFFIX_WEIGHT_LABEL))
 			if label:
 				label.text = str(snapped(new_weight, 0.001))
@@ -87,22 +96,21 @@ func _ready() -> void:
 
 
 func set_active(new_value: bool, p_flags: int) -> void:
-	visible = new_value
+	_active = new_value
 	flags = p_flags
-	if visible:
+	if _active:
 		_setup()
-		set_block_signals(false)
 	else:
 		for child: Node in get_children():
 			child.queue_free()
-		set_block_signals(true)
+
 
 
 func _setup() -> void:
 	for child: Node in get_children():
 		child.queue_free()
 
-	_graphs.assign(automaton.get_children())
+	_graphs.assign(automaton.graphs)
 
 	for graph: Graph in _graphs:
 		if graph is LayerGraph:

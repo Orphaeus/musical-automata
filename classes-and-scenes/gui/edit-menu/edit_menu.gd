@@ -6,6 +6,7 @@ const _LAYER_GRAPH_MODE_OPTIONS: PackedScene = preload("uid://bw5stdmbecdbq")
 const _LAYER_MODE_OPTIONS: PackedScene = preload("uid://fio53yodh7or")
 
 var _current_options: VBoxContainer
+var _target: Control
 
 @onready var _menu_title_label: RichTextLabel = %MenuTitleLabel
 @onready var _options: MarginContainer = %Options
@@ -16,6 +17,42 @@ func _ready() -> void:
 	SignalBus.create_graph_requested.connect(_on_create_graph_requested)
 	SignalBus.create_layer_requested.connect(_on_create_layer_requested)
 	SignalBus.edit_menu_requested.connect(_on_edit_menu_requested)
+	SignalBus.reset_complete.connect(
+		func() -> void:
+			visible = false
+			_current_options.free()
+	)
+
+
+func _setup() -> void:
+	if _current_options:
+		_current_options.free()
+		pass
+
+	_menu_title_label.text = "Edit " + _target.name
+
+	if _target is LayerGraph:
+		var layer_graph := _target as LayerGraph
+		var new_options: LayerGraphModeOptions = _LAYER_GRAPH_MODE_OPTIONS.instantiate()
+		new_options.setting_changed.connect(
+			func(property: String, new_value: Variant) -> void:
+				layer_graph.set_data(property, new_value)
+		)
+		_options.add_child(new_options)
+		_current_options = new_options
+		new_options.setup(layer_graph)
+	elif _target is Layer:
+		var layer := _target as Layer
+		var new_options: LayerModeOptions = _LAYER_MODE_OPTIONS.instantiate()
+		new_options.setting_changed.connect(
+			func(property: String, new_value: Variant) -> void:
+				layer.set_data(property, new_value)
+		)
+		_options.add_child(new_options)
+		_current_options = new_options
+		new_options.setup(layer)
+
+	visible = true
 
 
 func _on_create_graph_requested() -> void:
@@ -36,33 +73,8 @@ func _on_create_layer_requested(parent: LayerGraph) -> void:
 
 
 func _on_edit_menu_requested(target: Control) -> void:
-	if _current_options:
-		_current_options.free()
-
-	_menu_title_label.text = "Edit " + target.name
-
-	if target is LayerGraph:
-		var layer_graph := target as LayerGraph
-		var new_options: LayerGraphModeOptions = _LAYER_GRAPH_MODE_OPTIONS.instantiate()
-		new_options.setting_changed.connect(
-			func(property: String, new_value: Variant) -> void:
-				layer_graph.set_data(property, new_value)
-		)
-		_options.add_child(new_options)
-		_current_options = new_options
-		new_options.setup(layer_graph)
-	elif target is Layer:
-		var layer := target as Layer
-		var new_options: LayerModeOptions = _LAYER_MODE_OPTIONS.instantiate()
-		new_options.setting_changed.connect(
-			func(property: String, new_value: Variant) -> void:
-				layer.set_data(property, new_value)
-		)
-		_options.add_child(new_options)
-		_current_options = new_options
-		new_options.setup(layer)
-
-	visible = true
+	_target = target
+	_setup()
 
 
 func _on_close_button_pressed() -> void:

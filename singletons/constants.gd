@@ -174,7 +174,7 @@ const _SERIES_DICT: Dictionary[Series, Array] = {
 ## Returns a set of all SPNPitches belonging to the given series based on the given tonic.
 static func get_series_pitches(series: Series, tonic: Tonic) -> Array[SPNPitch]:
 	var series_pitches: Array[SPNPitch] = []
-	if tonic != Tonic.NONE:
+	if tonic != Tonic.NONE and series != Series.NONE:
 		series_pitches = [tonic as SPNPitch]
 		var pitch := tonic as int
 		while pitch < 88:

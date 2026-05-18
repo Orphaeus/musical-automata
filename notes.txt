@@ -19,7 +19,7 @@ https://www.desmos.com/calculator/pkvfrapwoo
 - AmbitusOption should respect Settings.prefer_flats
 
 === TODO - BUGS ===
-
+- Debug series markers don't always update when series/tonic changes
 
 
 === THINGS TO AUDIT ===

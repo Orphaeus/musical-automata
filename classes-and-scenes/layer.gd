@@ -34,7 +34,7 @@ func _ready() -> void:
 ## Called by parent Graph. Receives a number of points and returns that number minus any spent.
 func process_input(points_remaining: float) -> float:
 	_duration_ticks_remaining -= 1
-	if _duration_ticks_remaining:
+	if _duration_ticks_remaining and active_cell:
 		active_cell.last_move += 1
 	else:
 		if data.register == Constants.Register.BASS:

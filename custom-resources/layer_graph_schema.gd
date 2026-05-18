@@ -54,7 +54,10 @@ extends GraphSchema
 
 @export_group("")
 ## Pitch to base series calculations on.
-@export var tonic := Constants.Tonic.A
+@export var tonic := Constants.Tonic.NONE:
+	set(new_value):
+		tonic = new_value
+		series_pitches = Constants.get_series_pitches(series, tonic)
 ## Series to use for selecting pitches in each Layer. Sets series_pitches at load time.
 @export var series := Constants.Series.NONE:
 	set(new_value):

@@ -4,54 +4,58 @@ extends VBoxContainer
 
 signal setting_changed(setting: String, new_value: Variant)
 
-var _layer: Layer
+var target: Layer
 
 @onready var _ambitus_option: AmbitusOption = $AmbitusOption
 @onready var _oscillator_dropdown: DropdownOption = $OscillatorDropdown
 @onready var _register_dropdown: DropdownOption = $RegisterDropdown
 @onready var _spacing_option: SliderOption = $SpacingOption
-@onready var _starting_pitch_option_button: OptionButton = $StartingPitchDropdown/OptionButton
+@onready var _starting_pitch_option: DropdownOption = $StartingPitchDropdown
 
 
 func setup(layer: Layer) -> void:
-	_layer = layer
+	target = layer
 
 	_ambitus_option.setup(layer)
+	_ambitus_option.changed.connect(
+		func(new_ambitus: Ambitus) -> void:
+			setting_changed.emit("ambitus", new_ambitus)
+	)
 
 	_oscillator_dropdown.option_button.select(layer.data.oscillator as int)
+	_oscillator_dropdown.item_selected.connect(
+		func(item_text: String) -> void:
+			setting_changed.emit("oscillator", Oscillators.Oscillator[item_text.to_upper()])
+	)
 
 	_register_dropdown.option_button.select(layer.data.register as int)
+	_register_dropdown.item_selected.connect(
+		func(item_text: String) -> void:
+			setting_changed.emit("register", Constants.Register[item_text.to_upper()])
+	)
 
 	_spacing_option.setup(layer.data.cell_spacing)
+	_spacing_option.value_changed.connect(
+		func(new_value: float) -> void:
+			setting_changed.emit("cell_spacing", new_value)
+	)
 
 	var starting_pitch_list: Array[String]
 	for pitch: Constants.SPNPitch in layer.data.pitches:
 		var pitch_str: String = Constants.SPNPitch.find_key(pitch)
-		_starting_pitch_option_button.add_item(pitch_str)
+		_starting_pitch_option.option_button.add_item(pitch_str)
 		starting_pitch_list.append(pitch_str)
 	var selected: Constants.SPNPitch = layer.active_cell.pitch if layer.active_cell else layer.data.pitches[0]
-	_starting_pitch_option_button.select(starting_pitch_list.find(Constants.SPNPitch.find_key(selected)))
+	_starting_pitch_option.option_button.select(starting_pitch_list.find(Constants.SPNPitch.find_key(selected)))
+	_starting_pitch_option.item_selected.connect(
+		func(item_text: String) -> void:
+			setting_changed.emit("starting_pitch", Constants.SPNPitch[item_text])
+	)
 
 
-func _on_ambitus_option_changed(new_ambitus: Ambitus) -> void:
-	setting_changed.emit("ambitus", new_ambitus)
+func refresh() -> void:
+	setup(target)
 
 
 func _on_delete_layer_button_pressed() -> void:
-	(_layer.get_parent() as LayerGraph).remove_layer(_layer)
-
-
-func _on_oscillator_dropdown_item_selected(item_text: String) -> void:
-	setting_changed.emit("oscillator", Oscillators.Oscillator[item_text.to_upper()])
-
-
-func _on_register_dropdown_item_selected(item_text: String) -> void:
-	setting_changed.emit("register", Constants.Register[item_text.to_upper()])
-
-
-func _on_spacing_option_value_changed(new_value: float) -> void:
-	setting_changed.emit("cell_spacing", new_value)
-
-
-func _on_starting_pitch_dropdown_item_selected(item_text: String) -> void:
-	setting_changed.emit("starting_pitch", Constants.SPNPitch[item_text])
+	(target.get_parent() as LayerGraph).remove_layer(target)

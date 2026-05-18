@@ -2,8 +2,6 @@ class_name GUI
 extends Control
 ## Does the clicky and tappy stuff
 
-signal start_stop_toggled()
-
 @onready var _save_load_dialog: SaveLoadDialog = $SaveLoadDialog
 @onready var _state_label: Label = %StateLabel
 
@@ -26,7 +24,7 @@ func _on_save_button_pressed() -> void:
 
 
 func _on_start_stop_button_pressed() -> void:
-	start_stop_toggled.emit()
+	SignalBus.start_stop_pressed.emit()
 
 
 func _on_reset_button_pressed() -> void:

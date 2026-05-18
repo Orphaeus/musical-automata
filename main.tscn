@@ -27,10 +27,6 @@ viewport_path = NodePath("SubViewportContainer/AutomatonViewport")
 
 [node name="Main" type="Node" unique_id=2143599859]
 script = ExtResource("1_ig7tw")
-automaton_schema = ExtResource("2_h2yge")
-
-[node name="Clock" type="Timer" parent="." unique_id=1785788046]
-wait_time = 0.5
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1518077702]
 environment = SubResource("Environment_lquwl")
@@ -97,8 +93,12 @@ texture = ExtResource("3_lquwl")
 [node name="Automaton" type="Node" parent="SubViewportContainer/AutomatonViewport" unique_id=796459178]
 unique_name_in_owner = true
 script = ExtResource("5_7mycd")
+test_schema = ExtResource("2_h2yge")
+
+[node name="Clock" type="Timer" parent="SubViewportContainer/AutomatonViewport/Automaton" unique_id=1785788046]
+wait_time = 0.5
 
 [node name="GUI" parent="." unique_id=774820630 instance=ExtResource("2_0xm2m")]
 unique_name_in_owner = true
 
-[connection signal="timeout" from="Clock" to="." method="_on_clock_timeout_tests"]
+[connection signal="timeout" from="SubViewportContainer/AutomatonViewport/Automaton/Clock" to="SubViewportContainer/AutomatonViewport/Automaton" method="_on_clock_timeout"]
