@@ -8,6 +8,11 @@ extends Control
 
 func _ready() -> void:
 	update_label_text("stopped")
+	SignalBus.running_toggled.connect(
+		func(new_state: bool) -> void:
+			var new_text: String = "Running" if new_state else "stopped"
+			update_label_text(new_text)
+	)
 
 
 func update_label_text(new_text: String) -> void:

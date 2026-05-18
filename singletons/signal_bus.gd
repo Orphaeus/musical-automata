@@ -15,7 +15,7 @@ signal automaton_data_changed()
 signal create_graph_requested()
 signal create_layer_requested(parent: LayerGraph)
 signal load_requested(filename: String)
-signal running_toggled()
+signal running_toggled(new_state: bool)
 signal save_requested(filename: String)
 
 # VFX

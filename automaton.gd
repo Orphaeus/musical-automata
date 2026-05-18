@@ -10,7 +10,7 @@ var running := false:
 		running = new_value
 		@warning_ignore_start("standalone_ternary")
 		_clock.start() if running else _clock.stop()
-		SignalBus.running_toggled.emit()
+		SignalBus.running_toggled.emit(running)
 
 var graphs: Array[Graph]
 var _schema: AutomatonSchema
