@@ -37,7 +37,7 @@ var _state := false
 @onready var marker_bottom: Marker2D = $Marker2DBottom
 
 @onready var _cell_audio_player: CellAudioPlayer = $CellAudioPlayer
-@onready var _pitch_clas_texture: TextureRect = $PitchClassTexture
+@onready var _pitch_class_texture: TextureRect = $PitchClassTexture
 
 
 func _ready() -> void:
@@ -53,9 +53,9 @@ func _ready() -> void:
 	if Settings.use_dark_labels:
 		note_texture_path += NOTE_FILENAME_DARK_SUFFIX
 		texture_normal = load(Config.CELL_TEXTURES_DIR + "node_bg_dark.png")
-	_pitch_clas_texture.texture = load(note_texture_path + ".png")
+	_pitch_class_texture.texture = load(note_texture_path + ".png")
 	if Settings.hide_note_names:
-		_pitch_clas_texture.hide()
+		_pitch_class_texture.hide()
 
 	_cell_audio_player.pitch_freq = Constants.PITCH_FREQS[pitch]
 
