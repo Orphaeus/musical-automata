@@ -11,8 +11,9 @@ config_version=5
 [application]
 
 config/name="Musical Automata"
+config/tags=PackedStringArray("2d", "application")
 run/main_scene="uid://8sce32jx8co7"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 run/low_processor_mode=true
 
 [audio]
@@ -31,6 +32,7 @@ formats/quality/msaa_2d=0
 
 [debug]
 
+settings/stdout/print_fps=true
 gdscript/warnings/untyped_declaration=1
 gdscript/warnings/unsafe_property_access=1
 gdscript/warnings/unsafe_method_access=1
@@ -62,6 +64,17 @@ ui_accept={
 ]
 }
 
+[input_devices]
+
+pointing/android/enable_long_press_as_right_click=true
+
 [rendering]
 
+textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_2d=3
+anti_aliasing/hdr_2d=false
+anti_aliasing/stretch/mode="canvas_items"
+anti_aliasing/stdout/verbose_stdout=false
+anti_aliasing/stdout/print_fps=false
+anti_aliasing/low_processor_mode=true
+anti_aliasing/size/mode=0
