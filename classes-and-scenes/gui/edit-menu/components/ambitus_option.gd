@@ -1,5 +1,6 @@
 class_name AmbitusOption
 extends VBoxContainer
+##
 
 signal changed(new_ambitus: Ambitus)
 

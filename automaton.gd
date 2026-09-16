@@ -1,6 +1,6 @@
 class_name Automaton
 extends Node
-## Handles the big picture processes of the loaded Automaton.
+## Handles the big-picture processes of the loaded Automaton.
 
 ## Editor helper only.
 @export var test_schema: AutomatonSchema

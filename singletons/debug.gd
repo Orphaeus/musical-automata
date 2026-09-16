@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Decoupled debug utilities.
+## Autoload containing decoupled debug utilities.
 
 signal graph_update_finished(graph: Graph, budget: int, spent: float)
 signal in_series_changed(layer_name: String, cell_name: String, in_series: bool)

@@ -1,5 +1,5 @@
 class_name Constants
-## Singleton for application-wide constants (not configuration), Constants, and related utlities.
+## Autoload containing non-config global constants and related utlities.
 
 ## Number of ticks (16th notes) per rhythmic value.
 enum Duration {

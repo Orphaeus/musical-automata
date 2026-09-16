@@ -1,6 +1,6 @@
 class_name Cell
 extends TextureButton
-## A single Cell on the graph. Has a state and an audio player.
+## A single Cell on the graph. Has a state, GUI elements, and an audio player.
 
 const NOTE_FILENAMES: Dictionary[String, String] = {
 	"A": "a",

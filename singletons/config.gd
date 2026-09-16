@@ -1,5 +1,5 @@
 class_name Config
-##
+## Singleton containing global configuration data.
 
 const CELL_TEXTURES_DIR := "res://assets/images/"
 

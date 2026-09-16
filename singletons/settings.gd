@@ -1,5 +1,5 @@
 extends Node
-## Autoload that stores general application settings that may be modified at runtime.
+## Autoload containing user-modifiable application settings.
 
 signal prefer_flats_changed()
 

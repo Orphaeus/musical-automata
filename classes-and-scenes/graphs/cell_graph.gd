@@ -1,5 +1,6 @@
 class_name CellGraph
 extends Graph
+## NOT IMPLEMENTED.
 ## A Graph consisting of a collection of Cells.
 
 const CELL = preload("uid://cq7uej5iw1y51")
