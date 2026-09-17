@@ -57,14 +57,14 @@ extends GraphSchema
 @export var tonic := Constants.Tonic.NONE:
 	set(new_value):
 		tonic = new_value
-		series_pitches = Constants.get_series_pitches(series, tonic)
+		series = Constants.get_series(series_type, tonic)
 ## Series to use for selecting pitches in each Layer. Sets series_pitches at load time.
-@export var series := Constants.Series.NONE:
+@export var series_type := Constants.SeriesType.NONE:
 	set(new_value):
-		series = new_value
-		series_pitches = Constants.get_series_pitches(series, tonic)
+		series_type = new_value
+		series = Constants.get_series(series_type, tonic)
 ## List of pitches included in the selected series. Usually not set directly.
-@export var series_pitches: Array[Constants.SPNPitch]
+@export var series: Array[Constants.SPNPitch] = []
 ## How far apart the Graph's Layers are on the screen (in pixels).
 @export var layer_spacing := 75
 ## Describes each Layer in the LayerGraph.

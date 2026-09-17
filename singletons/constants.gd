@@ -25,7 +25,7 @@ enum Register {
 	ALTO,
 	SOPRANO,
 }
-enum Series { # TODO: rename
+enum SeriesType {
 	IONIAN,
 	DORIAN,
 	PHRYGIAN,
@@ -150,11 +150,12 @@ enum Tonic {
 	NONE,
 }
 
-## Lookup table for chord pitch patterns, condensed to a single octave. Numbers refer to indices of
-## pitches in a series relative to the preceding pitch in the chord.
-## !: Can't count SPNPitch half steps like _SERIES_DICT because these chords should consider the
+## Lookup table for harmonic pitch patterns, condensed to a single octave. Numbers refer to indices of
+## pitches in a series relative to the preceding harmonic pitch.
+## NOTE: Can't count SPNPitch half steps like _SERIES_DICT because these chords should consider the
 ## series/key context (i.e. a seventh chord based on G in the key of C should be G7, not Gmaj7)
-const _CHORD_DICT: Dictionary[ChordSize, Array] = {
+## NOTE: "Harmonic pitch" == "harmonic tone"; name adjusted to match "pitch" naming convention here.
+const _HARMONIC_PITCH_PATTERNS: Dictionary[ChordSize, Array] = {
 	ChordSize.TRIAD: [2, 2, 3], # Two steps above root, two more steps, three more steps (root again)
 	ChordSize.SEVENTH: [2, 2, 2, 1],
 	ChordSize.NINTH: [1, 1, 2, 2, 1],
@@ -164,50 +165,50 @@ const _CHORD_DICT: Dictionary[ChordSize, Array] = {
 
 ## Returns a set of all SPNPitches belonging to the specified chord based on the given root,
 ## built from the given series pitches.
-static func get_chord_pitches(chord_size: ChordSize, root: SPNPitch, series_pitches: Array[SPNPitch]) -> Array[SPNPitch]:
-	var chord_pitches: Array[SPNPitch]
-	var pitch_idx: int = series_pitches.find(root)
+static func get_harmonic_pitches(chord_size: ChordSize, root: SPNPitch, series: Array[SPNPitch]) -> Array[SPNPitch]:
+	var harmonic_pitches: Array[SPNPitch]
+	var pitch_idx: int = series.find(root)
 	var i := 0
-	while pitch_idx < series_pitches.size():
-		chord_pitches.append(series_pitches[pitch_idx])
-		var chord_pattern: Array = _CHORD_DICT[chord_size]
+	while pitch_idx < series.size():
+		harmonic_pitches.append(series[pitch_idx] as SPNPitch)
+		var chord_pattern: Array = _HARMONIC_PITCH_PATTERNS[chord_size]
 		pitch_idx += chord_pattern[i]
 		i = wrapi(i + 1, 0, chord_pattern.size())
-	return chord_pitches
+	return harmonic_pitches
 
 
 ## Lookup table for series pitch patterns (one octave's worth). Numbers refer to SPNPitch values
 ## relative to the preceding pitch in the series.
-const _SERIES_DICT: Dictionary[Series, Array] = {
-	Series.IONIAN: [2, 2, 1, 2, 2, 2, 1],
-	Series.DORIAN: [2, 1, 2, 2, 2, 1, 2],
-	Series.PHRYGIAN: [1, 2, 2, 2, 1, 2, 2],
-	Series.LYDIAN: [2, 2, 2, 1, 2, 2, 1],
-	Series.MIXOLYDIAN: [2, 2, 1, 2, 2, 1, 2],
-	Series.AEOLIAN: [2, 1, 2, 2, 1, 2, 2],
-	Series.LOCRIAN: [1, 2, 2, 1, 2, 2, 2],
-	Series.HARMONIC_MINOR: [2, 1, 2, 2, 1, 3, 1],
-	Series.PENTATONIC: [2, 2, 3, 2, 3],
-	Series.BLUES: [3, 2, 1, 1, 3, 2],
-	Series.BLUES_M3_M7: [3, 1, 1, 1, 1, 3, 1, 1],
-	Series.WHOLE_TONE: [2, 2, 2, 2, 2, 2],
-	Series.OCTATONIC_WH: [2, 1, 2, 1, 2, 1, 2, 1],
-	Series.OCTATONIC_HW: [1, 2, 1, 2, 1, 2, 1, 2],
-	Series.NONE: [],
+const _SERIES_PATTERNS: Dictionary[SeriesType, Array] = {
+	SeriesType.IONIAN: [2, 2, 1, 2, 2, 2, 1],
+	SeriesType.DORIAN: [2, 1, 2, 2, 2, 1, 2],
+	SeriesType.PHRYGIAN: [1, 2, 2, 2, 1, 2, 2],
+	SeriesType.LYDIAN: [2, 2, 2, 1, 2, 2, 1],
+	SeriesType.MIXOLYDIAN: [2, 2, 1, 2, 2, 1, 2],
+	SeriesType.AEOLIAN: [2, 1, 2, 2, 1, 2, 2],
+	SeriesType.LOCRIAN: [1, 2, 2, 1, 2, 2, 2],
+	SeriesType.HARMONIC_MINOR: [2, 1, 2, 2, 1, 3, 1],
+	SeriesType.PENTATONIC: [2, 2, 3, 2, 3],
+	SeriesType.BLUES: [3, 2, 1, 1, 3, 2],
+	SeriesType.BLUES_M3_M7: [3, 1, 1, 1, 1, 3, 1, 1],
+	SeriesType.WHOLE_TONE: [2, 2, 2, 2, 2, 2],
+	SeriesType.OCTATONIC_WH: [2, 1, 2, 1, 2, 1, 2, 1],
+	SeriesType.OCTATONIC_HW: [1, 2, 1, 2, 1, 2, 1, 2],
+	SeriesType.NONE: [],
 }
 
-## Returns a set of all SPNPitches belonging to the specified series based on the given tonic.
-static func get_series_pitches(series: Series, tonic: Tonic) -> Array[SPNPitch]:
-	var series_pitches: Array[SPNPitch] = []
-	if tonic != Tonic.NONE and series != Series.NONE:
+## Returns a set of all SPNPitches belonging to a series of the given type based on the given tonic.
+static func get_series(series_type: SeriesType, tonic: Tonic) -> Array[SPNPitch]:
+	var series: Array[SPNPitch] = []
+	if tonic != Tonic.NONE and series_type != SeriesType.NONE: # Startup guard
 		var pitch := tonic as int
 		var i := 0
 		while pitch < 88:
-			series_pitches.append(pitch as SPNPitch)
-			var series_pattern: Array = _SERIES_DICT[series]
+			series.append(pitch as SPNPitch)
+			var series_pattern: Array = _SERIES_PATTERNS[series_type]
 			pitch += series_pattern[i]
 			i = wrapi(i + 1, 0, series_pattern.size())
-	return series_pitches
+	return series
 
 
 const NOTES_FLATS: Array[String] = [

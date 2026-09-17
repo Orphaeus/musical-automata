@@ -88,15 +88,15 @@ func setup(layer_graph: LayerGraph) -> void:
 			setting_changed.emit("series_bonus", new_value)
 	)
 
-	for series: String in Constants.Series:
-		_series_dropdown_option.option_button.add_item(series)
-	var series_str: String = Constants.Series.find_key(layer_graph.data.series)
+	for series_type_name: String in Constants.SeriesType:
+		_series_dropdown_option.option_button.add_item(series_type_name)
+	var series_str: String = Constants.SeriesType.find_key(layer_graph.data.series_type)
 	for i: int in range(_series_dropdown_option.option_button.item_count):
 		if _series_dropdown_option.option_button.get_item_text(i) == series_str:
 			_series_dropdown_option.option_button.select(i)
 	_series_dropdown_option.item_selected.connect(
 		func series_changed(item_text: String) -> void:
-			setting_changed.emit("series", Constants.Series[item_text])
+			setting_changed.emit("series", Constants.SeriesType[item_text])
 	)
 
 	_spacing_slider_option.setup(layer_graph.data.layer_spacing)

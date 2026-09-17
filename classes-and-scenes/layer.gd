@@ -40,8 +40,8 @@ func process_input(points_remaining: float) -> float:
 		if data.register == Constants.Register.BASS:
 			for cell: Cell in _my_cells:
 				# Change final arg to "false" if don't want to see bass notes as in/out of series
-				Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series_pitches)
-			print(Constants.get_chord_pitches(Constants.ChordSize.TRIAD, active_cell.pitch, _my_graph.data.series_pitches))
+				Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series)
+			print(Constants.get_harmonic_pitches(Constants.ChordSize.TRIAD, active_cell.pitch, _my_graph.data.series))
 		else:
 			# Calculate each cell's cost
 			var affordable_cells: Array[Cell] = []
@@ -68,16 +68,16 @@ func process_input(points_remaining: float) -> float:
 						var bonus: float = _my_graph.data.max_stepwise_bonus * (1 - _my_graph.data.stepwise_bonus_decay_rate) ** delta
 						if bonus > _my_graph.data.min_stepwise_bonus_fract * _my_graph.data.max_stepwise_bonus:
 							weight += bonus
-						if delta == 1 and cell.pitch in _my_graph.data.series_pitches:
+						if delta == 1 and cell.pitch in _my_graph.data.series:
 							# Extra bonus to encourage resolution to nearby series notes
-							if active_cell.pitch not in _my_graph.data.series_pitches:
+							if active_cell.pitch not in _my_graph.data.series:
 								# Extra bonus if current pitch isn't in series
 								weight += _my_graph.data.stepwise_resolution_bonus * _my_graph.data.non_series_resolution_bonus_scalar
 							else:
 								weight += _my_graph.data.stepwise_resolution_bonus
 
 					# Adjust weight based on presence in _my_graph's selected series.
-					if cell.pitch in _my_graph.data.series_pitches:
+					if cell.pitch in _my_graph.data.series:
 						weight += _my_graph.data.series_bonus
 
 					weights.append(weight)
@@ -90,7 +90,7 @@ func process_input(points_remaining: float) -> float:
 				spent = affordable_cell_costs[i] # DEBUG
 
 				for cell: Cell in _my_cells:
-					Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series_pitches)
+					Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series)
 					if cell in affordable_cells:
 						Debug.weight_changed.emit(name, cell.name, weights[affordable_cells.find(cell)], weights.max())
 			Debug.points_spent.emit(self, spent)

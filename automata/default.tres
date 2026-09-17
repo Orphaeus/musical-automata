@@ -61,7 +61,7 @@ metadata/_custom_type_script = "uid://dhvdhxe005ilj"
 [sub_resource type="Resource" id="Resource_w0f7e"]
 script = ExtResource("3_w15bm")
 tonic = 1
-series = 0
+series_type = 0
 layer_schemas = Array[ExtResource("2_54xit")]([SubResource("Resource_yq54a"), SubResource("Resource_ag71h"), SubResource("Resource_5mp62"), SubResource("Resource_gksy7")])
 metadata/_custom_type_script = "uid://b5v1iu4fwcd1g"
 

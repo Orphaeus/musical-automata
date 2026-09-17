@@ -2,14 +2,14 @@ class_name LayerGraph
 extends Graph
 ## A Graph organized into Layers of Cells.
 
-var _ticks_since_series_pitches_change := 0
+var _ticks_since_series_change := 0
 
 ## Live copy of schema data, can be modified at runtime.
 # Parent provides a generic GraphSchema; narrow its type for type-safety and autocomplete
 @onready var data := schema.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as LayerGraphSchema
 ## Stores the previous series so we can choose to not charge layers for Cells that didn't change
 ## but are now outside the series.
-@onready var _previous_series_pitches: Array[Constants.SPNPitch] = data.series_pitches
+@onready var _previous_series: Array[Constants.SPNPitch] = data.series
 
 
 func _ready() -> void:
@@ -40,17 +40,17 @@ func _gui_input(event: InputEvent) -> void:
 
 ## Called from Main on clock timeout.
 func update() -> void:
-	if data.series_pitches != _previous_series_pitches:
-		_ticks_since_series_pitches_change = 0
-		_previous_series_pitches = data.series_pitches
+	if data.series != _previous_series:
+		_ticks_since_series_change = 0
+		_previous_series = data.series
 	else:
-		_ticks_since_series_pitches_change += 1
+		_ticks_since_series_change += 1
 	var points: float = data.budget
 	var active_cells: Array[Cell] = []
 	# Account for costs of already active Cells
 	for layer: Layer in get_layers():
 		if layer.active_cell: # Probably a more OO way to do this
-			if layer.active_cell.pitch not in data.series_pitches:
+			if layer.active_cell.pitch not in data.series:
 				points -= calculate_cost(layer.active_cell, layer.data.register)
 	# Update Layers
 	for layer: Layer in get_layers():
@@ -76,8 +76,8 @@ func remove_layer(layer: Layer) -> void:
 func calculate_cost(cell: Cell, register: Constants.Register) -> float:
 	var cost := 0.0
 	if (
-		cell.pitch not in data.series_pitches
-		and cell.last_move < _ticks_since_series_pitches_change # Don't charge Cells that are out-of-series only because the series/tonic changed
+		cell.pitch not in data.series
+		and cell.last_move < _ticks_since_series_change # Don't charge Cells that are out-of-series only because the series/tonic changed
 	):
 		cost += data.non_series_base_cost * data.register_cost_scalars[register]
 	return cost
