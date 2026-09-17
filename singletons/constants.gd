@@ -12,8 +12,7 @@ enum Duration {
 	DOTTED_HALF = 12,
 	WHOLE = 16,
 }
-## Limits the number of potential chord tones that may be considered when selecting pitches in each layer.
-enum MaxChordSize {
+enum ChordSize {
 	TRIAD,
 	SEVENTH,
 	NINTH,
@@ -151,6 +150,28 @@ enum Tonic {
 	NONE,
 }
 
+## Lookup table for chord pitch patterns, condensed to a single octave.
+const _CHORD_DICT: Dictionary[ChordSize, Array] = {
+	ChordSize.TRIAD: [0, 2, 4],
+	ChordSize.SEVENTH: [0, 2, 4, 6],
+	ChordSize.NINTH: [0, 1, 2, 4, 6],
+	ChordSize.ELEVENTH: [0, 1, 2, 3, 4, 6],
+	ChordSize.THIRTEENTH: [0, 1, 2, 3, 4, 5, 6] # Maybe unnecessary since this is just "all"
+}
+
+## Returns a set of all SPNPitches belonging to the specified chord based on the given root,
+## built from the given series pitches.
+static func get_chord_pitches(chord_size: ChordSize, root: SPNPitch, series_pitches: Array[SPNPitch]) -> Array[SPNPitch]:
+	var chord_pitches: Array[SPNPitch]
+	var pitch_idx: int = series_pitches.find(root)
+	while pitch_idx <= series_pitches.size():
+		for i: int in _CHORD_DICT[chord_size]:
+
+			chord_pitches.append(series_pitches[pitch_idx + i])
+		pitch_idx += 7 # Skip to next octave
+	return chord_pitches
+
+
 ## Lookup table for series pitch patterns.
 const _SERIES_DICT: Dictionary[Series, Array] = {
 	Series.IONIAN: [2, 2, 1, 2, 2, 2, 1],
@@ -170,8 +191,7 @@ const _SERIES_DICT: Dictionary[Series, Array] = {
 	Series.NONE: [],
 }
 
-
-## Returns a set of all SPNPitches belonging to the given series based on the given tonic.
+## Returns a set of all SPNPitches belonging to the specified series based on the given tonic.
 static func get_series_pitches(series: Series, tonic: Tonic) -> Array[SPNPitch]:
 	var series_pitches: Array[SPNPitch] = []
 	if tonic != Tonic.NONE and series != Series.NONE:
