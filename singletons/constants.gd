@@ -25,7 +25,7 @@ enum Register {
 	ALTO,
 	SOPRANO,
 }
-enum Series {
+enum Series { # TODO: rename
 	IONIAN,
 	DORIAN,
 	PHRYGIAN,
@@ -150,13 +150,16 @@ enum Tonic {
 	NONE,
 }
 
-## Lookup table for chord pitch patterns, condensed to a single octave.
+## Lookup table for chord pitch patterns, condensed to a single octave. Numbers refer to indices of
+## pitches in a series relative to the preceding pitch in the chord.
+## !: Can't count SPNPitch half steps like _SERIES_DICT because these chords should consider the
+## series/key context (i.e. a seventh chord based on G in the key of C should be G7, not Gmaj7)
 const _CHORD_DICT: Dictionary[ChordSize, Array] = {
-	ChordSize.TRIAD: [0, 2, 4],
-	ChordSize.SEVENTH: [0, 2, 4, 6],
-	ChordSize.NINTH: [0, 1, 2, 4, 6],
-	ChordSize.ELEVENTH: [0, 1, 2, 3, 4, 6],
-	ChordSize.THIRTEENTH: [0, 1, 2, 3, 4, 5, 6] # Maybe unnecessary since this is just "all"
+	ChordSize.TRIAD: [2, 2, 3], # Two steps above root, two more steps, three more steps (root again)
+	ChordSize.SEVENTH: [2, 2, 2, 1],
+	ChordSize.NINTH: [1, 1, 2, 2, 1],
+	ChordSize.ELEVENTH: [1, 1, 1, 1, 2, 1],
+	ChordSize.THIRTEENTH: [1, 1, 1, 1, 1, 1, 1] # Maybe unnecessary? Since this is just "all"
 }
 
 ## Returns a set of all SPNPitches belonging to the specified chord based on the given root,
@@ -164,15 +167,17 @@ const _CHORD_DICT: Dictionary[ChordSize, Array] = {
 static func get_chord_pitches(chord_size: ChordSize, root: SPNPitch, series_pitches: Array[SPNPitch]) -> Array[SPNPitch]:
 	var chord_pitches: Array[SPNPitch]
 	var pitch_idx: int = series_pitches.find(root)
-	while pitch_idx <= series_pitches.size():
-		for i: int in _CHORD_DICT[chord_size]:
-
-			chord_pitches.append(series_pitches[pitch_idx + i])
-		pitch_idx += 7 # Skip to next octave
+	var i := 0
+	while pitch_idx < series_pitches.size():
+		chord_pitches.append(series_pitches[pitch_idx])
+		var chord_pattern: Array = _CHORD_DICT[chord_size]
+		pitch_idx += chord_pattern[i]
+		i = wrapi(i + 1, 0, chord_pattern.size())
 	return chord_pitches
 
 
-## Lookup table for series pitch patterns.
+## Lookup table for series pitch patterns (one octave's worth). Numbers refer to SPNPitch values
+## relative to the preceding pitch in the series.
 const _SERIES_DICT: Dictionary[Series, Array] = {
 	Series.IONIAN: [2, 2, 1, 2, 2, 2, 1],
 	Series.DORIAN: [2, 1, 2, 2, 2, 1, 2],
@@ -195,12 +200,13 @@ const _SERIES_DICT: Dictionary[Series, Array] = {
 static func get_series_pitches(series: Series, tonic: Tonic) -> Array[SPNPitch]:
 	var series_pitches: Array[SPNPitch] = []
 	if tonic != Tonic.NONE and series != Series.NONE:
-		series_pitches = [tonic as SPNPitch]
 		var pitch := tonic as int
+		var i := 0
 		while pitch < 88:
-			for i: int in _SERIES_DICT[series]:
-				pitch += i
-				series_pitches.append(pitch as SPNPitch)
+			series_pitches.append(pitch as SPNPitch)
+			var series_pattern: Array = _SERIES_DICT[series]
+			pitch += series_pattern[i]
+			i = wrapi(i + 1, 0, series_pattern.size())
 	return series_pitches
 
 
