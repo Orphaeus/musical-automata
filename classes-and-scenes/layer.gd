@@ -39,8 +39,9 @@ func process_input(points_remaining: float) -> float:
 	else:
 		if data.register == Constants.Register.BASS:
 			for cell: Cell in _my_cells:
-				Debug.in_series_changed.emit(name, cell.name, false)
-			pass # TODO: Pick random, more likely if diatonic?
+				# Change final arg to "false" if don't want to see bass notes as in/out of series
+				Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series_pitches)
+			print(Constants.get_chord_pitches(Constants.ChordSize.TRIAD, active_cell.pitch, _my_graph.data.series_pitches))
 		else:
 			# Calculate each cell's cost
 			var affordable_cells: Array[Cell] = []
@@ -56,7 +57,6 @@ func process_input(points_remaining: float) -> float:
 				# Assign each cell's probability of being considered
 				# TODO: Currently, the active cell has the greatest weight (all else being equal).
 				# Reduce to make this equal to that of its neighbors?
-				# TODO: If on a non-series cell, boost stepwise bonus (to encourage stepwise resolution)
 
 				var weights: Array[float] = []
 				for cell: Cell in affordable_cells:

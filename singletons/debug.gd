@@ -105,7 +105,6 @@ func set_active(new_value: bool, p_flags: int) -> void:
 			child.queue_free()
 
 
-
 func _setup() -> void:
 	for child: Node in get_children():
 		child.queue_free()
