@@ -19,6 +19,39 @@ enum ChordSize {
 	ELEVENTH,
 	THIRTEENTH,
 }
+
+
+
+
+
+
+# Compare chord masks?
+# Decouple Layers (and Graphs?) further from pitch selection logic?
+
+
+
+
+
+
+
+enum ChordType {
+	MAJ,
+	MIN,
+	AUG,
+	DIM,
+	MAJ_7,
+	MIN_7,
+	MAJ_MIN_7,
+	MIN_MAJ_7,
+	DIM_7,
+	MAJ_9,
+	MIN_9,
+	MAJ_MIN_MAJ_9,
+	MAJ_MIN_MIN_9,
+	MIN_MAJ_MAJ_9,
+	MIN_MIN_MAJ_9,
+	MIN_MIN_MIN_9,
+}
 enum Register {
 	BASS,
 	TENOR,
@@ -194,7 +227,7 @@ const _SERIES_PATTERNS: Dictionary[SeriesType, Array] = {
 	SeriesType.WHOLE_TONE: [2, 2, 2, 2, 2, 2],
 	SeriesType.OCTATONIC_WH: [2, 1, 2, 1, 2, 1, 2, 1],
 	SeriesType.OCTATONIC_HW: [1, 2, 1, 2, 1, 2, 1, 2],
-	SeriesType.NONE: [],
+	SeriesType.NONE: [], # TODO: Replace with "chromatic"?
 }
 
 ## Returns a set of all SPNPitches belonging to a series of the given type based on the given tonic.
