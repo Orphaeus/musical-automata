@@ -46,13 +46,13 @@ func update() -> void:
 	else:
 		_ticks_since_series_change += 1
 	var points: float = data.budget
-	var active_cells: Array[Cell] = []
 	# Account for costs of already active Cells
 	for layer: Layer in get_layers():
 		if layer.active_cell: # Probably a more OO way to do this
 			if layer.active_cell.pitch not in data.series:
 				points -= calculate_cost(layer.active_cell, layer.data.register)
 	# Update Layers
+	var active_cells: Array[Cell] = []
 	for layer: Layer in get_layers():
 		points = layer.process_input(points)
 		active_cells.append(layer.active_cell)
@@ -107,7 +107,7 @@ func set_data(property: String, new_value: Variant) -> void:
 		"duration_bias_strength",
 		"non_series_base_cost",
 		"non_series_resolution_bonus_scalar",
-		"series",
+		"series_type",
 		"series_bonus",
 		"stepwise_motion_bias",
 		"stepwise_resolution_bonus",
@@ -124,7 +124,8 @@ func set_data(property: String, new_value: Variant) -> void:
 			"register_duration_biases":
 				data.register_duration_biases[new_value[0]] = new_value[1]
 			_:
-				printerr("Layer " + name + " set_data_property(): Property not found (" + property + ")")
+				printerr("Layer " + name + " set_data(): Property not found (" + property + ")")
+				print_debug()
 				return
 	SignalBus.automaton_data_changed.emit()
 

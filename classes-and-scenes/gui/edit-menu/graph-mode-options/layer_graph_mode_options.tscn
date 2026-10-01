@@ -34,7 +34,10 @@ tooltip_text = "Which series to use when selecting pitches to activate. Options 
 mouse_default_cursor_shape = 16
 
 [node name="Label" parent="SeriesDropdownOption" index="0" unique_id=492854587]
-text = "Series"
+text = "Series type"
+
+[node name="OptionButton" parent="SeriesDropdownOption" index="1" unique_id=992350567]
+fit_to_longest_item = false
 
 [node name="SpacingSliderOption" parent="." unique_id=1661129666 instance=ExtResource("4_b13vc")]
 layout_mode = 2

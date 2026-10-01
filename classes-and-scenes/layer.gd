@@ -28,7 +28,7 @@ func _ready() -> void:
 	_my_cells_button_group.allow_unpress = true
 	add_theme_constant_override(&"separation", data.cell_spacing as int)
 
-	_update_cells()
+	_create_cells()
 
 
 ## Called by parent Graph. Receives a number of points and returns that number minus any spent.
@@ -41,7 +41,6 @@ func process_input(points_remaining: float) -> float:
 			for cell: Cell in _my_cells:
 				# Change final arg to "false" if don't want to see bass notes as in/out of series
 				Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series)
-			print(Constants.get_harmonic_pitches(Constants.ChordSize.TRIAD, active_cell.pitch, _my_graph.data.series))
 		else:
 			# Calculate each cell's cost
 			var affordable_cells: Array[Cell] = []
@@ -84,7 +83,7 @@ func process_input(points_remaining: float) -> float:
 
 				# Pick a cell to activate
 				var i: float = _pick_random_weighted(weights)
-				active_cell = affordable_cells[i]
+				active_cell = affordable_cells[i] # ButtonGroup handles deactivating previous cell
 				active_cell.button_pressed = true
 				points_remaining -= affordable_cell_costs[i]
 				spent = affordable_cell_costs[i] # DEBUG
@@ -129,7 +128,7 @@ func get_cells() -> Array[Cell]:
 
 
 ## Fills the Layer with a row of Cells determined by data.pitches.
-func _update_cells() -> void:
+func _create_cells() -> void:
 	for cell: Cell in _my_cells:
 		cell.free()
 	_my_cells.clear()
@@ -160,7 +159,7 @@ func set_data(property: String, new_value: Variant) -> void:
 	match property:
 		"ambitus":
 			data.ambitus = new_value
-			_update_cells()
+			_create_cells()
 		"cell_spacing":
 			data.cell_spacing = new_value
 			add_theme_constant_override(&"separation", new_value)
@@ -179,7 +178,7 @@ func set_data(property: String, new_value: Variant) -> void:
 					active_cell = cell
 					break
 		_:
-			printerr("Layer " + name + " set_data_property(): Property not found (" + property + ")")
+			printerr("Layer " + name + " set_data(): Property not found (" + property + ")")
 			return
 	SignalBus.automaton_data_changed.emit()
 

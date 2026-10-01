@@ -96,7 +96,7 @@ func setup(layer_graph: LayerGraph) -> void:
 			_series_dropdown_option.option_button.select(i)
 	_series_dropdown_option.item_selected.connect(
 		func series_changed(item_text: String) -> void:
-			setting_changed.emit("series", Constants.SeriesType[item_text])
+			setting_changed.emit("series_type", Constants.SeriesType[item_text])
 	)
 
 	_spacing_slider_option.setup(layer_graph.data.layer_spacing)
