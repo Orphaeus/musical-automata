@@ -86,6 +86,10 @@ func set_oscillator(oscillator: Callable) -> void:
 	_cell_audio_player.oscillator = oscillator
 
 
+func set_volume(new_value: float) -> void:
+	_cell_audio_player.volume_linear = new_value
+
+
 func _on_toggled(toggled_on: bool) -> void:
 	match toggled_on:
 		false:

@@ -168,7 +168,6 @@ const _HARMONIC_PITCH_PATTERNS: Dictionary[ChordType, Array] = {
 	ChordType.MIN_MAJ_7: [3, 4, 4, 1],
 	ChordType.DIM_7: [3, 3, 3, 3],
 }
-
 ## Returns a set of all SPNPitches belonging to a chord of the given type based on the given root.
 static func get_harmonic_pitches(chord_type: ChordType, root: SPNPitch) -> Array[SPNPitch]:
 	var harmonic_pitches: Array[SPNPitch]
@@ -181,41 +180,8 @@ static func get_harmonic_pitches(chord_type: ChordType, root: SPNPitch) -> Array
 		i = wrapi(i + 1, 0, harmonic_pitch_pattern.size())
 	return harmonic_pitches
 
-
-## Lookup table for series pitch patterns (one octave's worth). Numbers refer to SPNPitch values
-## relative to the preceding pitch in the series.
-const _SERIES_PATTERNS: Dictionary[SeriesType, Array] = {
-	SeriesType.IONIAN: [2, 2, 1, 2, 2, 2, 1],
-	SeriesType.DORIAN: [2, 1, 2, 2, 2, 1, 2],
-	SeriesType.PHRYGIAN: [1, 2, 2, 2, 1, 2, 2],
-	SeriesType.LYDIAN: [2, 2, 2, 1, 2, 2, 1],
-	SeriesType.MIXOLYDIAN: [2, 2, 1, 2, 2, 1, 2],
-	SeriesType.AEOLIAN: [2, 1, 2, 2, 1, 2, 2],
-	SeriesType.LOCRIAN: [1, 2, 2, 1, 2, 2, 2],
-	SeriesType.HARMONIC_MINOR: [2, 1, 2, 2, 1, 3, 1],
-	SeriesType.PENTATONIC: [2, 2, 3, 2, 3],
-	SeriesType.BLUES: [3, 2, 1, 1, 3, 2],
-	SeriesType.BLUES_M3_M7: [3, 1, 1, 1, 1, 3, 1, 1],
-	SeriesType.WHOLE_TONE: [2, 2, 2, 2, 2, 2],
-	SeriesType.OCTATONIC_WH: [2, 1, 2, 1, 2, 1, 2, 1],
-	SeriesType.OCTATONIC_HW: [1, 2, 1, 2, 1, 2, 1, 2],
-	SeriesType.NONE: [], # TODO: Replace with "chromatic"?
-}
-
-## Returns a set of all SPNPitches belonging to a series of the given type based on the given tonic.
-static func get_series(series_type: SeriesType, tonic: Tonic) -> Array[SPNPitch]:
-	var series: Array[SPNPitch] = []
-	if tonic != Tonic.NONE and series_type != SeriesType.NONE: # Startup guard
-		var pitch := tonic as int
-		var i := 0
-		while pitch < 88:
-			series.append(pitch as SPNPitch)
-			var series_pattern: Array = _SERIES_PATTERNS[series_type]
-			pitch += series_pattern[i]
-			i = wrapi(i + 1, 0, series_pattern.size())
-	return series
-
-
+## Maximum LINEAR volume any audio player may be set to.
+const MAX_VOLUME := 0.25
 const NOTES_FLATS: Array[String] = [
 	"A",
 	"Bb",
@@ -399,6 +365,37 @@ const PITCH_FREQS: Array[float] = [
 	3951.06654211001,
 	4186.00918635025,
 ]
+## Lookup table for series pitch patterns (one octave's worth). Numbers refer to SPNPitch values
+## relative to the preceding pitch in the series.
+const _SERIES_PATTERNS: Dictionary[SeriesType, Array] = {
+	SeriesType.IONIAN: [2, 2, 1, 2, 2, 2, 1],
+	SeriesType.DORIAN: [2, 1, 2, 2, 2, 1, 2],
+	SeriesType.PHRYGIAN: [1, 2, 2, 2, 1, 2, 2],
+	SeriesType.LYDIAN: [2, 2, 2, 1, 2, 2, 1],
+	SeriesType.MIXOLYDIAN: [2, 2, 1, 2, 2, 1, 2],
+	SeriesType.AEOLIAN: [2, 1, 2, 2, 1, 2, 2],
+	SeriesType.LOCRIAN: [1, 2, 2, 1, 2, 2, 2],
+	SeriesType.HARMONIC_MINOR: [2, 1, 2, 2, 1, 3, 1],
+	SeriesType.PENTATONIC: [2, 2, 3, 2, 3],
+	SeriesType.BLUES: [3, 2, 1, 1, 3, 2],
+	SeriesType.BLUES_M3_M7: [3, 1, 1, 1, 1, 3, 1, 1],
+	SeriesType.WHOLE_TONE: [2, 2, 2, 2, 2, 2],
+	SeriesType.OCTATONIC_WH: [2, 1, 2, 1, 2, 1, 2, 1],
+	SeriesType.OCTATONIC_HW: [1, 2, 1, 2, 1, 2, 1, 2],
+	SeriesType.NONE: [], # TODO: Replace with "chromatic"?
+}
+## Returns a set of all SPNPitches belonging to a series of the given type based on the given tonic.
+static func get_series(series_type: SeriesType, tonic: Tonic) -> Array[SPNPitch]:
+	var series: Array[SPNPitch] = []
+	if tonic != Tonic.NONE and series_type != SeriesType.NONE: # Startup guard
+		var pitch := tonic as int
+		var i := 0
+		while pitch < 88:
+			series.append(pitch as SPNPitch)
+			var series_pattern: Array = _SERIES_PATTERNS[series_type]
+			pitch += series_pattern[i]
+			i = wrapi(i + 1, 0, series_pattern.size())
+	return series
 
 # Probably moving to an EditMenu singleton or something
 const LAYER_NAME_PLACEHOLDER_TEXT := "new layer"

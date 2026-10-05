@@ -6,18 +6,20 @@ const _CELL = preload("uid://cq7uej5iw1y51")
 
 ## Which of the Layer's Cells is currently active.
 var active_cell: Cell
+var schema: LayerSchema # Provided by parent at creation (but before entering tree)
 
 var _audio_bus_name := ""
 var _my_cells: Array[Cell] = []
 var _my_cells_button_group := ButtonGroup.new()
-
-var schema: LayerSchema # Provided by parent at creation (but before entering tree)
 
 ## Live copy of schema data, can be modified at runtime.
 @onready var data: LayerSchema = schema
 
 @onready var _my_graph := get_parent() as LayerGraph
 @onready var _duration_ticks_remaining := 8 # TODO: Make this randomly determined based on parent graph register settings
+@onready var _volume: float = _my_graph.data.master_volume:
+	set(new_value):
+		_volume = clampf(new_value, 0.0, Constants.MAX_VOLUME)
 
 
 func _ready() -> void:
@@ -111,6 +113,11 @@ func process_input(points_remaining: float) -> float:
 		var new_duration_idx: int = _pick_random_weighted(duration_weights)
 		_duration_ticks_remaining = Constants.Duration.values()[new_duration_idx]
 		#endregion
+
+	# Adjust volume
+	var increment: float = randfn(0.0, _my_graph.data.layer_max_increment / 3.0) # Normal distribution
+	_volume = lerp(_volume + increment, _my_graph.data.master_volume, _my_graph.data.master_influence)
+	active_cell.set_volume(_volume)
 
 	return points_remaining
 

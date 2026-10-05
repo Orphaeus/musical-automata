@@ -22,7 +22,7 @@ texture = ExtResource("3_8a431")
 
 [node name="CellAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1113377474 groups=["generated_audio_stream_players"]]
 stream = SubResource("AudioStreamGenerator_xsywd")
-volume_db = -30.0
+volume_db = -24.0
 script = ExtResource("4_onh16")
 
 [node name="Marker2DTop" type="Marker2D" parent="." unique_id=619774623]
