@@ -20,10 +20,10 @@ func _ready() -> void:
 	SignalBus.reset_pressed.connect(
 		func() -> void:
 			data = schema
-			_update_layers()
+			_create_layers()
 			#SignalBus.reset_complete.emit()
 	)
-	_update_layers()
+	_create_layers()
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -80,6 +80,34 @@ func calculate_cost(cell: Cell, register: Constants.Register) -> float:
 		and cell.last_move < _ticks_since_series_change # Don't charge Cells that are out-of-series only because the series/tonic changed
 	):
 		cost += data.non_series_base_cost * data.register_cost_scalars[register]
+	if register == Constants.Register.BASS:
+		return cost # Don't need to consider chord if this is the bass
+	# Get chord based on bass (treat bass as root, look up within key)
+
+	# Find nearest chord with new bass pitch as root (if no series)
+	# Get all active pitches as their base pitch classes
+	var active_pcs: Array[int]
+	var root_pc: int
+	for layer: Layer in get_layers():
+		if layer.data.register == Constants.Register.BASS:
+			root_pc = layer.active_cell.pitch % 12
+		else:
+			active_pcs.append(layer.active_cell.pitch % 12)
+
+	for chord_type: Constants.ChordType in Constants._HARMONIC_PITCH_PATTERNS:
+		var harmonic_pcs: Array[int] = Constants._HARMONIC_PITCH_PATTERNS[chord_type]
+		var total_distance := 0 # Total distance all voices would move to reach this chord
+		for pc: int in active_pcs:
+			var nearest_hpc_dist := 7 # Initial value must be 7+
+			for hpc: int in harmonic_pcs:
+				var dist_to_hpc: int = min((hpc - pc) % 12, (pc - hpc) % 12)
+				if dist_to_hpc < nearest_hpc_dist:
+					nearest_hpc_dist = dist_to_hpc
+			total_distance += nearest_hpc_dist
+
+
+	# Add non-chord cost
+
 	return cost
 
 
@@ -130,7 +158,7 @@ func set_data(property: String, new_value: Variant) -> void:
 	SignalBus.automaton_data_changed.emit()
 
 
-func _update_layers() -> void:
+func _create_layers() -> void:
 	for child: Node in get_children():
 		child.free()
 

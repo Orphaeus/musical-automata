@@ -12,28 +12,6 @@ enum Duration {
 	DOTTED_HALF = 12,
 	WHOLE = 16,
 }
-enum ChordSize {
-	TRIAD,
-	SEVENTH,
-	NINTH,
-	ELEVENTH,
-	THIRTEENTH,
-}
-
-
-
-
-
-
-# Compare chord masks?
-# Decouple Layers (and Graphs?) further from pitch selection logic?
-
-
-
-
-
-
-
 enum ChordType {
 	MAJ,
 	MIN,
@@ -44,13 +22,6 @@ enum ChordType {
 	MAJ_MIN_7,
 	MIN_MAJ_7,
 	DIM_7,
-	MAJ_9,
-	MIN_9,
-	MAJ_MIN_MAJ_9,
-	MAJ_MIN_MIN_9,
-	MIN_MAJ_MAJ_9,
-	MIN_MIN_MAJ_9,
-	MIN_MIN_MIN_9,
 }
 enum Register {
 	BASS,
@@ -183,30 +154,31 @@ enum Tonic {
 	NONE,
 }
 
-## Lookup table for harmonic pitch patterns, condensed to a single octave. Numbers refer to indices of
-## pitches in a series relative to the preceding harmonic pitch.
-## NOTE: Can't count SPNPitch half steps like _SERIES_DICT because these chords should consider the
-## series/key context (i.e. a seventh chord based on G in the key of C should be G7, not Gmaj7)
+## Lookup table for harmonic pitch patterns. Numbers refer to SPNPitch values relative to the
+## preceding pitch in the series. Includes octave at end for iteration in get_harmonic_pitches().
 ## NOTE: "Harmonic pitch" == "harmonic tone"; name adjusted to match "pitch" naming convention here.
-const _HARMONIC_PITCH_PATTERNS: Dictionary[ChordSize, Array] = {
-	ChordSize.TRIAD: [2, 2, 3], # Two steps above root, two more steps, three more steps (root again)
-	ChordSize.SEVENTH: [2, 2, 2, 1],
-	ChordSize.NINTH: [1, 1, 2, 2, 1],
-	ChordSize.ELEVENTH: [1, 1, 1, 1, 2, 1],
-	ChordSize.THIRTEENTH: [1, 1, 1, 1, 1, 1, 1] # Maybe unnecessary? Since this is just "all"
+const _HARMONIC_PITCH_PATTERNS: Dictionary[ChordType, Array] = {
+	ChordType.MAJ: [4, 3, 5],
+	ChordType.MIN: [3, 4, 5],
+	ChordType.AUG: [4, 4, 4],
+	ChordType.DIM: [3, 3, 6],
+	ChordType.MAJ_7: [4, 3, 4, 1],
+	ChordType.MIN_7: [3, 4, 3, 2],
+	ChordType.MAJ_MIN_7: [4, 3, 3, 2],
+	ChordType.MIN_MAJ_7: [3, 4, 4, 1],
+	ChordType.DIM_7: [3, 3, 3, 3],
 }
 
-## Returns a set of all SPNPitches belonging to the specified chord based on the given root,
-## built from the given series pitches.
-static func get_harmonic_pitches(chord_size: ChordSize, root: SPNPitch, series: Array[SPNPitch]) -> Array[SPNPitch]:
+## Returns a set of all SPNPitches belonging to a chord of the given type based on the given root.
+static func get_harmonic_pitches(chord_type: ChordType, root: SPNPitch) -> Array[SPNPitch]:
 	var harmonic_pitches: Array[SPNPitch]
-	var pitch_idx: int = series.find(root)
+	var pitch := root as int
 	var i := 0
-	while pitch_idx < series.size():
-		harmonic_pitches.append(series[pitch_idx] as SPNPitch)
-		var chord_pattern: Array = _HARMONIC_PITCH_PATTERNS[chord_size]
-		pitch_idx += chord_pattern[i]
-		i = wrapi(i + 1, 0, chord_pattern.size())
+	while pitch < 88:
+		harmonic_pitches.append(pitch as SPNPitch)
+		var harmonic_pitch_pattern: Array = _HARMONIC_PITCH_PATTERNS[chord_type]
+		pitch += harmonic_pitch_pattern[i]
+		i = wrapi(i + 1, 0, harmonic_pitch_pattern.size())
 	return harmonic_pitches
 
 

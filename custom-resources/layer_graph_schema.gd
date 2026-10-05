@@ -16,7 +16,6 @@ extends GraphSchema
 	Constants.Register.ALTO: 1.05,
 	Constants.Register.SOPRANO: 1.0,
 }
-
 @export_subgroup("Weight")
 # Weights are based on the bass and series but mostly constrain horizontally. They primarily influence entropy within a layer.
 ## Weight bonus for Cells in the graph's selected series.
@@ -40,6 +39,7 @@ extends GraphSchema
 ## Scalar for stepwise_resolution_bonus if active Cell is not in series.
 @export_range(1.0, 3.0, 0.1) var non_series_resolution_bonus_scalar := 1.5
 
+
 @export_group("Rhythm Selection")
 ## Allows tuning of rhythmic activity on a register-by-register basis. Normalized to support
 ## addition of shorter/longer durations (0.0 is the shortest duration, 1.0 is the longest).
@@ -51,6 +51,7 @@ extends GraphSchema
 }
 ## How strong the duration bias is at its greatest point.
 @export_range(0, 100, 5, "prefer_slider") var duration_bias_strength := 30
+
 
 @export_group("")
 ## Pitch to base series calculations on.

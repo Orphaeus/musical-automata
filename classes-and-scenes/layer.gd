@@ -37,62 +37,57 @@ func process_input(points_remaining: float) -> float:
 	if _duration_ticks_remaining and active_cell:
 		active_cell.last_move += 1
 	else:
-		if data.register == Constants.Register.BASS:
+		# Calculate each cell's cost
+		var affordable_cells: Array[Cell] = []
+		var affordable_cell_costs: Array[int] = []
+		var spent := 0.0 # DEBUG
+		for cell: Cell in _my_cells:
+			var cost: float = _my_graph.calculate_cost(cell, data.register)
+			if cost <= points_remaining:
+				affordable_cells.append(cell)
+				affordable_cell_costs.append(cost)
+
+		if affordable_cells:
+			# Assign each cell's probability of being considered
+			# TODO: Currently, the active cell has the greatest weight (all else being equal).
+			# Reduce to make this equal to that of its neighbors?
+
+			var weights: Array[float] = []
+			for cell: Cell in affordable_cells:
+				var weight := 1.0
+				if active_cell: # In case this layer is inactive
+					# Adjust weight based on distance from active cell
+					var delta: int = abs(_my_cells.find(cell) - _my_cells.find(active_cell))
+					# Exponential decay formula: Initial value * (1 - rate) ** time
+					var bonus: float = _my_graph.data.max_stepwise_bonus * (1 - _my_graph.data.stepwise_bonus_decay_rate) ** delta
+					if bonus > _my_graph.data.min_stepwise_bonus_fract * _my_graph.data.max_stepwise_bonus:
+						weight += bonus
+					if delta == 1 and cell.pitch in _my_graph.data.series:
+						# Extra bonus to encourage resolution to nearby series notes
+						if active_cell.pitch not in _my_graph.data.series:
+							# Extra bonus if current pitch isn't in series
+							weight += _my_graph.data.stepwise_resolution_bonus * _my_graph.data.non_series_resolution_bonus_scalar
+						else:
+							weight += _my_graph.data.stepwise_resolution_bonus
+
+				# Adjust weight based on presence in _my_graph's selected series.
+				if cell.pitch in _my_graph.data.series:
+					weight += _my_graph.data.series_bonus
+
+				weights.append(weight)
+
+			# Pick a cell to activate
+			var i: float = _pick_random_weighted(weights)
+			active_cell = affordable_cells[i] # ButtonGroup handles deactivating previous cell
+			active_cell.button_pressed = true
+			points_remaining -= affordable_cell_costs[i]
+			spent = affordable_cell_costs[i] # DEBUG
+
 			for cell: Cell in _my_cells:
-				# Change final arg to "false" if don't want to see bass notes as in/out of series
 				Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series)
-		else:
-			# Calculate each cell's cost
-			var affordable_cells: Array[Cell] = []
-			var affordable_cell_costs: Array[int] = []
-			var spent := 0.0 # DEBUG
-			for cell: Cell in _my_cells:
-				var cost: float = _my_graph.calculate_cost(cell, data.register)
-				if cost <= points_remaining:
-					affordable_cells.append(cell)
-					affordable_cell_costs.append(cost)
-
-			if affordable_cells:
-				# Assign each cell's probability of being considered
-				# TODO: Currently, the active cell has the greatest weight (all else being equal).
-				# Reduce to make this equal to that of its neighbors?
-
-				var weights: Array[float] = []
-				for cell: Cell in affordable_cells:
-					var weight := 1.0
-					if active_cell: # In case this layer is inactive
-						# Adjust weight based on distance from active cell
-						var delta: int = abs(_my_cells.find(cell) - _my_cells.find(active_cell))
-						# Exponential decay formula: Initial value * (1 - rate) ** time
-						var bonus: float = _my_graph.data.max_stepwise_bonus * (1 - _my_graph.data.stepwise_bonus_decay_rate) ** delta
-						if bonus > _my_graph.data.min_stepwise_bonus_fract * _my_graph.data.max_stepwise_bonus:
-							weight += bonus
-						if delta == 1 and cell.pitch in _my_graph.data.series:
-							# Extra bonus to encourage resolution to nearby series notes
-							if active_cell.pitch not in _my_graph.data.series:
-								# Extra bonus if current pitch isn't in series
-								weight += _my_graph.data.stepwise_resolution_bonus * _my_graph.data.non_series_resolution_bonus_scalar
-							else:
-								weight += _my_graph.data.stepwise_resolution_bonus
-
-					# Adjust weight based on presence in _my_graph's selected series.
-					if cell.pitch in _my_graph.data.series:
-						weight += _my_graph.data.series_bonus
-
-					weights.append(weight)
-
-				# Pick a cell to activate
-				var i: float = _pick_random_weighted(weights)
-				active_cell = affordable_cells[i] # ButtonGroup handles deactivating previous cell
-				active_cell.button_pressed = true
-				points_remaining -= affordable_cell_costs[i]
-				spent = affordable_cell_costs[i] # DEBUG
-
-				for cell: Cell in _my_cells:
-					Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series)
-					if cell in affordable_cells:
-						Debug.weight_changed.emit(name, cell.name, weights[affordable_cells.find(cell)], weights.max())
-			Debug.points_spent.emit(self, spent)
+				if cell in affordable_cells:
+					Debug.weight_changed.emit(name, cell.name, weights[affordable_cells.find(cell)], weights.max())
+		Debug.points_spent.emit(self, spent)
 
 		#region Clean this shit up lol
 		# Choose new duration
