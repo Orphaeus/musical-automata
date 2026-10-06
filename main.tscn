@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bc82vb315ajwm" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cqtxhx255wc8s" path="res://classes-and-scenes/gui/gui.tscn" id="2_0xm2m"]
+[ext_resource type="Shader" uid="uid://b66r4udpghn82" path="res://bloom_texture.gdshader" id="2_272bh"]
 [ext_resource type="Resource" uid="uid://dj3gql7f76ros" path="res://automata/default.tres" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://58wu6btv318y" path="res://assets/images/node_bg.png" id="3_lquwl"]
 [ext_resource type="Script" path="res://classes-and-scenes/vfx/links.gd" id="4_lquwl"]
@@ -21,6 +22,10 @@ glow_levels/6 = 2.55
 glow_intensity = 3.0
 glow_mix = 1.0
 glow_bloom = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7mycd"]
+shader = ExtResource("2_272bh")
+shader_parameter/inactive_color = Vector4(0.035, 0.035, 0.035, 1)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_lquwl"]
 viewport_path = NodePath("SubViewportContainer/AutomatonViewport")
@@ -47,6 +52,8 @@ metadata/_edit_lock_ = true
 layer = -1
 
 [node name="BloomTexture" type="TextureRect" parent="BloomLayer" unique_id=22455913]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_7mycd")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
