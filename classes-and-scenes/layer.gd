@@ -19,7 +19,7 @@ var _my_cells_button_group := ButtonGroup.new()
 @onready var _duration_ticks_remaining := 8 # TODO: Make this randomly determined based on parent graph register settings
 @onready var _volume: float = _my_graph.data.master_volume:
 	set(new_value):
-		_volume = clampf(new_value, 0.0, Constants.MAX_VOLUME)
+		_volume = clampf(new_value, Constants.MIN_VOLUME, Constants.MAX_VOLUME)
 
 
 func _ready() -> void:
@@ -36,6 +36,7 @@ func _ready() -> void:
 ## Called by parent Graph. Receives a number of points and returns that number minus any spent.
 func process_input(points_remaining: float) -> float:
 	_duration_ticks_remaining -= 1
+	var next_active_cell: Cell = active_cell
 	if _duration_ticks_remaining and active_cell:
 		active_cell.last_move += 1
 	else:
@@ -51,9 +52,6 @@ func process_input(points_remaining: float) -> float:
 
 		if affordable_cells:
 			# Assign each cell's probability of being considered
-			# TODO: Currently, the active cell has the greatest weight (all else being equal).
-			# Reduce to make this equal to that of its neighbors?
-
 			var weights: Array[float] = []
 			for cell: Cell in affordable_cells:
 				var weight := 1.0
@@ -80,16 +78,15 @@ func process_input(points_remaining: float) -> float:
 
 			# Pick a cell to activate
 			var i: float = _pick_random_weighted(weights)
-			active_cell = affordable_cells[i] # ButtonGroup handles deactivating previous cell
-			active_cell.button_pressed = true
+			next_active_cell = affordable_cells[i]
 			points_remaining -= affordable_cell_costs[i]
 			spent = affordable_cell_costs[i] # DEBUG
+			Debug.points_spent.emit(self, spent)
 
 			for cell: Cell in _my_cells:
 				Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series)
 				if cell in affordable_cells:
 					Debug.weight_changed.emit(name, cell.name, weights[affordable_cells.find(cell)], weights.max())
-		Debug.points_spent.emit(self, spent)
 
 		#region Clean this shit up lol
 		# Choose new duration
@@ -117,7 +114,10 @@ func process_input(points_remaining: float) -> float:
 	# Adjust volume
 	var increment: float = randfn(0.0, _my_graph.data.layer_max_increment / 3.0) # Normal distribution
 	_volume = lerp(_volume + increment, _my_graph.data.master_volume, _my_graph.data.master_influence)
-	active_cell.set_volume(_volume)
+	next_active_cell.set_volume(_volume)
+
+	active_cell = next_active_cell
+	active_cell.button_pressed = true  # ButtonGroup handles deactivating previous cell
 
 	return points_remaining
 

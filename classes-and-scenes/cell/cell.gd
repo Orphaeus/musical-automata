@@ -28,9 +28,8 @@ var active_color := Color()
 var last_move := 0
 var pitch := Constants.SPNPitch.A0
 
-
 var _color_tween: Tween
-var _inactive_color := Color(0.035, 0.035, 0.035, 1.0)
+var _max_activation_color := Color()
 var _state := false
 
 @onready var marker_top: Marker2D = $Marker2DTop
@@ -45,8 +44,8 @@ func _ready() -> void:
 	#name = "{}-{}".format([(get_parent() as Layer).pitches.find(pitch), Constants.SPNPitch.keys()[pitch]], "{}")
 	name = str(pitch as int)
 	@warning_ignore("integer_division")
-	active_color = Constants.OCTAVE_COLORS[pitch / 12]
-	modulate = _inactive_color
+	_max_activation_color = Constants.OCTAVE_COLORS[pitch / 12]
+	modulate = Constants.INACTIVE_CELL_COLOR
 
 	var notes_list: Array[String] = Constants.NOTES_FLATS if Settings.prefer_flats else Constants.NOTES_SHARPS
 	var note_texture_path := Config.CELL_TEXTURES_DIR + NOTE_FILENAMES[notes_list[pitch % 12]]
@@ -87,7 +86,8 @@ func set_oscillator(oscillator: Callable) -> void:
 
 
 func set_volume(new_value: float) -> void:
-	_cell_audio_player.volume_linear = new_value
+	_cell_audio_player.volume_db = new_value
+
 
 
 func _on_toggled(toggled_on: bool) -> void:
@@ -96,9 +96,15 @@ func _on_toggled(toggled_on: bool) -> void:
 			_cell_audio_player.playing = false
 			_color_tween = create_tween()
 			var fade_duration: float = Settings.tempo / 60.0 #/ 4 # Length of one sixteenth note
-			_color_tween.tween_property(self, ^"modulate", _inactive_color, fade_duration)
+			_color_tween.tween_property(self, ^"modulate", Constants.INACTIVE_CELL_COLOR, fade_duration)
 		true:
 			if _color_tween:
 				_color_tween.kill()
+			# Get activation strength for color intensity
+			var db_above_min: float = _cell_audio_player.volume_db - Constants.MIN_VOLUME
+			db_above_min = db_above_min if db_above_min > 0 else 0.5 # Divide by 0 guard
+			var activation_strength: float = db_above_min / (Constants.MAX_VOLUME - Constants.MIN_VOLUME)
+			active_color = lerp(Constants.INACTIVE_CELL_COLOR, _max_activation_color, activation_strength)
 			modulate = active_color
+
 			_cell_audio_player.start_playing_grab_playback()

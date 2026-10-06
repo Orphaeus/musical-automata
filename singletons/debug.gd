@@ -84,6 +84,8 @@ func _ready() -> void:
 				new_label.modulate = _COLOR_MASTER_VOLUME_LABEL
 				new_label.position = graph.global_position + Vector2(graph.size.x, 0) + _OFFSET_MASTER_VOLUME_LABEL
 				new_label.add_theme_font_size_override(&"font_size", _FONT_SIZE_MASTER_VOLUME_LABEL)
+				new_label.add_theme_color_override(&"font_outline_color", Color())
+				new_label.add_theme_constant_override(&"outline_size", 8)
 				add_child(new_label)
 			for graph_layer: Layer in graph.get_layers():
 				label_name = graph_layer.name + _SUFFIX_LAYER_VOLUME_LABEL
@@ -97,6 +99,8 @@ func _ready() -> void:
 					new_label.text = label_text
 					new_label.modulate = _COLOR_LAYER_VOLUME_LABEL
 					new_label.position = graph_layer.global_position + Vector2(graph_layer.size.x, 0) + _OFFSET_LAYER_VOLUME_LABEL
+					new_label.add_theme_color_override(&"font_outline_color", Color())
+					new_label.add_theme_constant_override(&"outline_size", 8)
 					add_child(new_label)
 	)
 	in_series_changed.connect(

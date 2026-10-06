@@ -180,8 +180,12 @@ static func get_harmonic_pitches(chord_type: ChordType, root: SPNPitch) -> Array
 		i = wrapi(i + 1, 0, harmonic_pitch_pattern.size())
 	return harmonic_pitches
 
-## Maximum LINEAR volume any audio player may be set to.
-const MAX_VOLUME := 0.25
+## Color that Cells are modulated to when inactive. Global to allow for access by BloomTexture shader.
+const INACTIVE_CELL_COLOR := Color(0.039, 0.039, 0.039, 1.0)
+## Maximum volume any audio player may be set to. Distortion starts to creep in above ~ -12.0dB.
+const MAX_VOLUME := -12.0
+## Minimum volume any audio player may be set to.
+const MIN_VOLUME := -45.0
 const NOTES_FLATS: Array[String] = [
 	"A",
 	"Bb",

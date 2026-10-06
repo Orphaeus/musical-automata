@@ -68,17 +68,16 @@ var series: Array[Constants.SPNPitch] = []
 
 
 @export_group("Volume")
-## Master volume for the whole Graph. Influences individual Layer volumes based on settings. Capped
-## to prevent distortion that occurs above ~ -12.0dB
-@export_range(0.0, Constants.MAX_VOLUME, 0.01) var master_volume := 0.25:
+## Master volume for the whole Graph. Influences individual Layer volumes based on settings.
+@export_range(Constants.MIN_VOLUME, Constants.MAX_VOLUME, 0.5) var master_volume := -24.0:
 	set(new_value):
-		master_volume = clampf(new_value, 0.0, Constants.MAX_VOLUME)
+		master_volume = clampf(new_value, Constants.MIN_VOLUME, Constants.MAX_VOLUME)
 
 @export_subgroup("Volume Selection")
 ## Largest change that may be made to a Layer's level in one tick.
-@export_range(0.0, 0.5, 0.005, "prefer_slider") var layer_max_increment := 0.005
+@export_range(0.0, 5.0, 0.1, "prefer_slider") var layer_max_increment := 1.0
 ## Largest change that may be made to the master level in one tick.
-@export_range(0.0, 0.5, 0.005, "prefer_slider") var master_max_increment := 0.005
+@export_range(0.0, 5.0, 0.1, "prefer_slider") var master_max_increment := 1.0
 ## How strongly the master level influences the level selections of each Layer. Layer levels are
 ## lerped by this fraction toward the master volume AFTER their individual adjustments are made.
 @export_range(0.0, 1.0, 0.05) var master_influence := 0.25
