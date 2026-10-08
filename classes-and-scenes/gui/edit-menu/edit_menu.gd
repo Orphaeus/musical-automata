@@ -20,7 +20,8 @@ func _ready() -> void:
 	SignalBus.reset_complete.connect(
 		func() -> void:
 			visible = false
-			_current_options.free()
+			if _current_options:
+				_current_options.free()
 	)
 
 
