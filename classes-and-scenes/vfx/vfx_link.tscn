@@ -11,6 +11,7 @@ point_count = 4
 resource_local_to_scene = true
 
 [node name="VFXLink" type="Line2D" unique_id=1326073333]
+visibility_layer = 2
 width = 6.0
 width_curve = SubResource("Curve_04ebo")
 gradient = SubResource("Gradient_pure4")

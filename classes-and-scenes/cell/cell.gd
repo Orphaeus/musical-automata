@@ -22,6 +22,7 @@ const NOTE_FILENAMES: Dictionary[String, String] = {
 	"Ab": "a_flat",
 }
 const NOTE_FILENAME_DARK_SUFFIX := "_dark"
+const NOTE_FILENAME_EMPTY_SUFFIX := "_empty"
 
 var active_color := Color()
 ## Number of ticks since this Cell moved. Set by parent Layer, used by parent Graph to determine cost.
@@ -29,6 +30,7 @@ var last_move := 0
 var pitch := Constants.SPNPitch.A0
 
 var _color_tween: Tween
+var _inactive_color := Color(0.0, 0.0, 0.0, 1.0)
 var _max_activation_color := Color()
 var _state := false
 
@@ -45,13 +47,17 @@ func _ready() -> void:
 	name = str(pitch as int)
 	@warning_ignore("integer_division")
 	_max_activation_color = Constants.OCTAVE_COLORS[pitch / 12]
-	modulate = Constants.INACTIVE_CELL_COLOR
+	modulate = _inactive_color
 
 	var notes_list: Array[String] = Constants.NOTES_FLATS if Settings.prefer_flats else Constants.NOTES_SHARPS
 	var note_texture_path := Config.CELL_TEXTURES_DIR + NOTE_FILENAMES[notes_list[pitch % 12]]
+	var bg_texture_path := Config.CELL_TEXTURES_DIR + "node_bg"
 	if Settings.use_dark_labels:
 		note_texture_path += NOTE_FILENAME_DARK_SUFFIX
-		texture_normal = load(Config.CELL_TEXTURES_DIR + "node_bg_dark.png")
+		bg_texture_path += NOTE_FILENAME_DARK_SUFFIX
+	if Settings.use_empty_cells:
+		bg_texture_path += NOTE_FILENAME_EMPTY_SUFFIX
+	texture_normal = load(bg_texture_path + ".png")
 	_pitch_class_texture.texture = load(note_texture_path + ".png")
 	if Settings.hide_note_names:
 		_pitch_class_texture.hide()
@@ -89,6 +95,12 @@ func set_volume(new_value: float) -> void:
 	_cell_audio_player.volume_db = new_value
 
 
+## Sets both this button and its texture child's visiblity layer to enable granular glow effects.
+## new_value should only ever be 1 (Base) or 2 (Glow).
+func _set_visibility_layer(new_value: int) -> void:
+	visibility_layer = new_value
+	_pitch_class_texture.visibility_layer = new_value
+
 
 func _on_toggled(toggled_on: bool) -> void:
 	match toggled_on:
@@ -96,7 +108,8 @@ func _on_toggled(toggled_on: bool) -> void:
 			_cell_audio_player.playing = false
 			_color_tween = create_tween()
 			var fade_duration: float = Settings.tempo / 60.0 #/ 4 # Length of one sixteenth note
-			_color_tween.tween_property(self, ^"modulate", Constants.INACTIVE_CELL_COLOR, fade_duration)
+			_color_tween.tween_property(self, ^"modulate", _inactive_color, fade_duration)
+			_set_visibility_layer(1)
 		true:
 			if _color_tween:
 				_color_tween.kill()
@@ -104,7 +117,8 @@ func _on_toggled(toggled_on: bool) -> void:
 			var db_above_min: float = _cell_audio_player.volume_db - Constants.MIN_VOLUME
 			db_above_min = db_above_min if db_above_min > 0 else 0.5 # Divide by 0 guard
 			var activation_strength: float = db_above_min / (Constants.MAX_VOLUME - Constants.MIN_VOLUME)
-			active_color = lerp(Constants.INACTIVE_CELL_COLOR, _max_activation_color, activation_strength)
+			active_color = lerp(_inactive_color, _max_activation_color, activation_strength)
 			modulate = active_color
+			_set_visibility_layer(2)
 
 			_cell_audio_player.start_playing_grab_playback()

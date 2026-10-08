@@ -15,3 +15,4 @@ signal prefer_flats_changed()
 ## Update rate in beats per minute
 @export var tempo := 60
 @export var use_dark_labels := true
+@export var use_empty_cells := true

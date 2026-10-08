@@ -29,6 +29,7 @@ func _ready() -> void:
 	SignalBus.clear_pressed.connect(func() -> void: active_cell = null)
 	_my_cells_button_group.allow_unpress = true
 	add_theme_constant_override(&"separation", data.cell_spacing as int)
+	visibility_layer = 3
 
 	_create_cells()
 

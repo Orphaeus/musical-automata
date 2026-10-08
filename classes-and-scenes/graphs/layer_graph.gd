@@ -23,6 +23,7 @@ func _ready() -> void:
 			_create_layers()
 			#SignalBus.reset_complete.emit()
 	)
+	visibility_layer = 3
 	_create_layers()
 
 

@@ -15,10 +15,10 @@ func _ready() -> void:
 	var start: Vector2 = source.marker_top.global_position
 	var end: Vector2 = target.marker_bottom.global_position
 	_curve = Curve2D.new()
-	_curve.add_point(start + Vector2(0, 8))
+	_curve.add_point(start + Vector2(0, 4))
 	_curve.add_point(start, Vector2.ZERO, Vector2(0, -50))
 	_curve.add_point(end, Vector2(0, 50))
-	_curve.add_point(end - Vector2(0, 8))
+	_curve.add_point(end - Vector2(0, 4))
 	gradient.colors = PackedColorArray([source.active_color, target.active_color])
 
 
