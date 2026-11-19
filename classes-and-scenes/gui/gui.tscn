@@ -46,6 +46,7 @@ metadata/_edit_lock_ = true
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=429307381]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="EditMenu" type="PanelContainer" parent="HBoxContainer" unique_id=20312231]
 unique_name_in_owner = true
@@ -102,7 +103,6 @@ text = "Close"
 
 [node name="DebugConsole" type="PanelContainer" parent="HBoxContainer" unique_id=736596258]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 10
 script = ExtResource("4_mp745")
