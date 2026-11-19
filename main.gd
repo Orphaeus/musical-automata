@@ -19,7 +19,7 @@ func _ready() -> void:
 			printerr("Make dir failed (", error, ")")
 			return
 		else:
-			print("Made dir")
+			print("Made user:// dir sucessfully")
 	else:
 		print("user://automata/ found")
 	for source: String in ResourceLoader.list_directory(Config.AUTOMATA_PATH_DEV):
