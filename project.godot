@@ -69,11 +69,7 @@ pointing/android/enable_long_press_as_right_click=true
 
 [rendering]
 
+renderer/rendering_method="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
-anti_aliasing/quality/msaa_2d=3
-anti_aliasing/hdr_2d=false
-anti_aliasing/stretch/mode="canvas_items"
-anti_aliasing/stdout/verbose_stdout=false
-anti_aliasing/stdout/print_fps=false
 anti_aliasing/low_processor_mode=true
-anti_aliasing/size/mode=0
+anti_aliasing/stretch/mode="canvas_items"

@@ -113,11 +113,11 @@ func _on_toggled(toggled_on: bool) -> void:
 		true:
 			if _color_tween:
 				_color_tween.kill()
-			# Get activation strength for color intensity
-			var db_above_min: float = _cell_audio_player.volume_db - Constants.MIN_VOLUME
-			db_above_min = db_above_min if db_above_min > 0 else 0.5 # Divide by 0 guard
-			var activation_strength: float = db_above_min / (Constants.MAX_VOLUME - Constants.MIN_VOLUME)
-			active_color = lerp(_inactive_color, _max_activation_color, activation_strength)
+			# DISABLED IN WEB BUILD: Get activation strength for color intensity
+			#var db_above_min: float = _cell_audio_player.volume_db - Constants.MIN_VOLUME
+			#db_above_min = db_above_min if db_above_min > 0 else 0.5 # Divide by 0 guard
+			#var activation_strength: float = db_above_min / (Constants.MAX_VOLUME - Constants.MIN_VOLUME)
+			active_color = _max_activation_color #lerp(_inactive_color, _max_activation_color, activation_strength)
 			modulate = active_color
 			_set_visibility_layer(2)
 
