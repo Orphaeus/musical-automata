@@ -8,13 +8,13 @@
 [node name="LayerModeOptions" type="VBoxContainer" unique_id=2108336937]
 offset_right = 40.0
 offset_bottom = 40.0
-size_flags_vertical = 3
 theme_override_constants/separation = 26
 script = ExtResource("1_qs36j")
 
 [node name="RegisterDropdown" parent="." unique_id=1368664980 instance=ExtResource("1_y5is4")]
 layout_mode = 2
 tooltip_text = "The register this layer is assigned to. Does nothing on its own, only used by settings that affect specific layers."
+mouse_default_cursor_shape = 16
 
 [node name="Label" parent="RegisterDropdown" index="0" unique_id=492854587]
 text = "Register"
@@ -33,10 +33,12 @@ popup/item_3/id = 3
 [node name="AmbitusOption" parent="." unique_id=1425161199 instance=ExtResource("2_qs36j")]
 layout_mode = 2
 tooltip_text = "The range of pitches contained in the layer."
+mouse_default_cursor_shape = 16
 
 [node name="StartingPitchDropdown" parent="." unique_id=2059340306 instance=ExtResource("1_y5is4")]
 layout_mode = 2
 tooltip_text = "Which of this layer's pitches will be active right after it is loaded."
+mouse_default_cursor_shape = 16
 
 [node name="Label" parent="StartingPitchDropdown" index="0" unique_id=492854587]
 text = "Starting pitch"
@@ -44,6 +46,7 @@ text = "Starting pitch"
 [node name="OscillatorDropdown" parent="." unique_id=471534509 instance=ExtResource("1_y5is4")]
 layout_mode = 2
 tooltip_text = "Which waveform this layer's cells should use to generate audio."
+mouse_default_cursor_shape = 16
 
 [node name="Label" parent="OscillatorDropdown" index="0" unique_id=492854587]
 text = "Oscillator"
@@ -62,6 +65,7 @@ popup/item_3/id = 3
 [node name="SpacingOption" parent="." unique_id=1661129666 instance=ExtResource("4_y0isy")]
 layout_mode = 2
 tooltip_text = "How far apart this layer's cells are on the screen."
+mouse_default_cursor_shape = 16
 
 [node name="TitleLabel" parent="SpacingOption/HBoxContainer" parent_id_path=PackedInt32Array(1661129666, 1227244425) index="0" unique_id=560984943]
 text = "Spacing"
@@ -75,12 +79,17 @@ layout_mode = 2
 size_flags_vertical = 10
 text = "Delete this layer"
 
+[node name="ViewParentButton" type="Button" parent="." unique_id=1688105753]
+layout_mode = 2
+text = "View parent ("
+
 [connection signal="item_selected" from="RegisterDropdown" to="." method="_on_register_dropdown_item_selected"]
 [connection signal="changed" from="AmbitusOption" to="." method="_on_ambitus_option_changed"]
 [connection signal="item_selected" from="StartingPitchDropdown" to="." method="_on_starting_pitch_dropdown_item_selected"]
 [connection signal="item_selected" from="OscillatorDropdown" to="." method="_on_oscillator_dropdown_item_selected"]
 [connection signal="value_changed" from="SpacingOption" to="." method="_on_spacing_option_value_changed"]
 [connection signal="pressed" from="DeleteLayerButton" to="." method="_on_delete_layer_button_pressed"]
+[connection signal="pressed" from="ViewParentButton" to="." method="_on_back_button_pressed"]
 
 [editable path="RegisterDropdown"]
 [editable path="StartingPitchDropdown"]

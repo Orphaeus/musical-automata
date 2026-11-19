@@ -52,8 +52,12 @@ max_value = 150.0
 
 [node name="LayerListContainer" parent="." unique_id=1954736223 instance=ExtResource("5_wwbi4")]
 layout_mode = 2
-tooltip_text = "The list of all layers in this graph. Click to edit a specific layer."
+tooltip_text = "The list of all layers in this graph. Click a specific layer to edit it."
 mouse_default_cursor_shape = 16
+
+[node name="SpacerSection" type="Control" parent="." unique_id=2090833221]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
 
 [node name="TitlesContainer" type="VBoxContainer" parent="." unique_id=1963342419]
 layout_mode = 2
@@ -94,6 +98,7 @@ text = "Base non-series cost"
 [node name="RegisterCostScalarsOption" parent="." unique_id=272801013 instance=ExtResource("7_3wams")]
 layout_mode = 2
 tooltip_text = "How much the base non-series cost is multiplied by for each register."
+mouse_default_cursor_shape = 16
 
 [node name="Label" parent="RegisterCostScalarsOption" index="0" unique_id=299923641]
 text = "Register cost scalars"
@@ -121,6 +126,10 @@ min_value = 0.5
 max_value = 2.0
 step = 0.05
 value = 0.5
+
+[node name="SpacerSubsection" type="Control" parent="." unique_id=620627535]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
 
 [node name="WeightSubsectionTitleContainer" parent="." unique_id=2055885537 instance=ExtResource("6_3nfnj")]
 layout_mode = 2
@@ -171,6 +180,10 @@ min_value = 1.0
 max_value = 3.0
 step = 0.1
 value = 1.0
+
+[node name="SpacerSection2" type="Control" parent="." unique_id=1914595307]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
 
 [node name="RhythmSectionTitleContainer" parent="." unique_id=978020563 instance=ExtResource("2_12im2")]
 layout_mode = 2

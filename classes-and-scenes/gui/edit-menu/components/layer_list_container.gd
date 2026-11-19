@@ -12,7 +12,8 @@ var _layers: Dictionary[String, Layer] = {}
 
 func setup(layers: Array[Layer]) -> void:
 	for layer: Layer in layers:
-		_layer_list.add_item(layer.name)
+		var new_item_idx: int = _layer_list.add_item(layer.name)
+		_layer_list.move_item(new_item_idx, 0)
 		_layers[layer.name] = layer
 
 

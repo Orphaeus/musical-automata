@@ -27,8 +27,7 @@ func _ready() -> void:
 
 func _setup() -> void:
 	if _current_options:
-		_current_options.free()
-		pass
+		_current_options.queue_free()
 
 	_menu_title_label.text = "Edit " + _target.name
 

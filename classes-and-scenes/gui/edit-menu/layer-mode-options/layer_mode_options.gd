@@ -7,6 +7,7 @@ signal setting_changed(setting: String, new_value: Variant)
 var target: Layer
 
 @onready var _ambitus_option: AmbitusOption = $AmbitusOption
+@onready var _view_parent_button: Button = $ViewParentButton
 @onready var _oscillator_dropdown: DropdownOption = $OscillatorDropdown
 @onready var _register_dropdown: DropdownOption = $RegisterDropdown
 @onready var _spacing_option: SliderOption = $SpacingOption
@@ -52,9 +53,15 @@ func setup(layer: Layer) -> void:
 			setting_changed.emit("starting_pitch", Constants.SPNPitch[item_text])
 	)
 
+	_view_parent_button.text += target.get_parent().name + ")"
+
 
 func refresh() -> void:
 	setup(target)
+
+
+func _on_back_button_pressed() -> void:
+	SignalBus.edit_menu_requested.emit(target.get_parent())
 
 
 func _on_delete_layer_button_pressed() -> void:
