@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cqtxhx255wc8s" path="res://classes-and-scenes/gui/gui.tscn" id="2_0xm2m"]
 [ext_resource type="Resource" uid="uid://dj3gql7f76ros" path="res://automata/default.tres" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://dru7h5dbdv57l" path="res://assets/images/node_bg_dark.png" id="4_272bh"]
-[ext_resource type="Script" path="res://classes-and-scenes/vfx/links.gd" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://d2wcnhj8r3gh4" path="res://classes-and-scenes/vfx/links.gd" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://dh57urgwwlclw" path="res://automaton.gd" id="5_7mycd"]
 
 [sub_resource type="Environment" id="Environment_lquwl"]
@@ -98,7 +98,6 @@ unique_name_in_owner = true
 disable_3d = true
 transparent_bg = true
 handle_input_locally = false
-msaa_2d = 3
 canvas_cull_mask = 4293918722
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4

@@ -82,21 +82,26 @@ func _save_automaton_schema(filename: String, path: String) -> void:
 
 ## Organizational method that groups all signal connections and their lambdas together.
 func _connect_signals() -> void:
+	SignalBus.clear_pressed.connect(func() -> void: running = false)
+
 	SignalBus.load_requested.connect(
-		func(filename: String) -> void: _load_automaton_schema(filename, Config.AUTOMATA_PATH)
+		func(filename: String) -> void:
+			running = false
+			_load_automaton_schema(filename, Config.AUTOMATA_PATH)
 	)
 	SignalBus.save_requested.connect(
 		func(filename: String) -> void: _save_automaton_schema(filename, Config.AUTOMATA_PATH)
 	)
+	SignalBus.start_stop_pressed.connect(func() -> void: running = !running)
+
 	SignalBus.reset_pressed.connect(
 		func() -> void:
 			_load_automaton_schema(
 				_schema.resource_path.split("/")[-1].split(".")[0],
 				_schema.resource_path.rsplit("/", false, 1)[0] + "/")
-			running = !running
+			running = false
 			SignalBus.reset_complete.emit()
 	)
-	SignalBus.start_stop_pressed.connect(func() -> void: running = !running)
 
 
 func _on_clock_timeout() -> void:

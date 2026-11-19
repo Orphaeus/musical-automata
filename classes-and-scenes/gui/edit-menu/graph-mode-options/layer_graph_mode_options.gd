@@ -89,10 +89,10 @@ func setup(layer_graph: LayerGraph) -> void:
 	)
 
 	for series_type_name: String in Constants.SeriesType:
-		_series_dropdown_option.option_button.add_item(series_type_name)
+		_series_dropdown_option.option_button.add_item(series_type_name.capitalize())
 	var series_str: String = Constants.SeriesType.find_key(layer_graph.data.series_type)
 	for i: int in range(_series_dropdown_option.option_button.item_count):
-		if _series_dropdown_option.option_button.get_item_text(i) == series_str:
+		if _series_dropdown_option.option_button.get_item_text(i) == series_str.capitalize():
 			_series_dropdown_option.option_button.select(i)
 	_series_dropdown_option.item_selected.connect(
 		func series_changed(item_text: String) -> void:

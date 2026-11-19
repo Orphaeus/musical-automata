@@ -6,6 +6,7 @@ const VFX_LINK = preload("uid://1mjlwk4njmn")
 
 func _ready() -> void:
 	SignalBus.chain_updated.connect(_update)
+	SignalBus.clear_pressed.connect(_on_clear_pressed)
 
 
 func _update(graph: LayerGraph, chain: Array[Cell]) -> void:
@@ -28,3 +29,8 @@ func _update(graph: LayerGraph, chain: Array[Cell]) -> void:
 		new_link.source = source
 		new_link.target = target
 		add_child(new_link)
+
+
+func _on_clear_pressed() -> void:
+	for child: Node in get_children():
+		child.queue_free()
