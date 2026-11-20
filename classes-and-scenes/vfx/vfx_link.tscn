@@ -2,18 +2,14 @@
 
 [ext_resource type="Script" uid="uid://b6yrn2p7soi7n" path="res://classes-and-scenes/vfx/vfx_link.gd" id="1_ywlsd"]
 
-[sub_resource type="Curve" id="Curve_04ebo"]
-resource_local_to_scene = true
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3, 0.7), 0.0, 0.0, 0, 0, Vector2(0.7, 0.7), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 4
-
 [sub_resource type="Gradient" id="Gradient_pure4"]
 resource_local_to_scene = true
 
 [node name="VFXLink" type="Line2D" unique_id=1326073333]
 visibility_layer = 2
 width = 6.0
-width_curve = SubResource("Curve_04ebo")
 gradient = SubResource("Gradient_pure4")
+joint_mode = 2
+round_precision = 16
 antialiased = true
 script = ExtResource("1_ywlsd")

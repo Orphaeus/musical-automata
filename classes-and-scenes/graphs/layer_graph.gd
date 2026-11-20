@@ -15,13 +15,12 @@ var _ticks_since_series_change := 0
 func _ready() -> void:
 	# Set up self
 	vertical = true
-	name = str(get_parent().get_children().find(self)) + "-LayerGraph"
+	name = str(get_parent().get_children().find(self)) + "-LAYERGRAPH"
 	add_theme_constant_override(&"separation", data.layer_spacing)
 	SignalBus.reset_pressed.connect(
 		func() -> void:
 			data = schema
 			_create_layers()
-			#SignalBus.reset_complete.emit()
 	)
 	visibility_layer = 3
 	_create_layers()
@@ -58,18 +57,18 @@ func update() -> void:
 	data.master_volume += randfn(0.0, data.master_max_increment / 3.0) # Normal distribution
 
 	# Update Layers
-	var active_cells: Array[Cell] = []
 	for layer: Layer in get_layers():
 		points = layer.process_input(points)
-		active_cells.append(layer.active_cell)
-	# Push state info for VFX update
-	SignalBus.chain_updated.emit(self, active_cells)
+
+	_update_links()
+
 	Debug.graph_update_finished.emit(self, data.budget, points)
 
 
 func add_layer(layer: Layer) -> void:
 	add_child(layer)
 	move_child(layer, 0)
+	layer.active_cell_changed.connect(_update_links)
 
 
 func remove_layer(layer: Layer) -> void:
@@ -134,7 +133,6 @@ func get_layers() -> Array[Layer]:
 	return layers
 
 
-
 func set_data(property: String, new_value: Variant) -> void:
 	if property in [
 		"budget",
@@ -159,7 +157,6 @@ func set_data(property: String, new_value: Variant) -> void:
 				data.register_duration_biases[new_value[0]] = new_value[1]
 			_:
 				printerr("Layer " + name + " set_data(): Property not found (" + property + ")")
-				print_debug()
 				return
 	SignalBus.automaton_data_changed.emit()
 
@@ -172,6 +169,12 @@ func _create_layers() -> void:
 	for layer_schema: LayerSchema in data.layer_schemas:
 		var new_layer := Layer.new()
 		new_layer.schema = layer_schema
-		add_child(new_layer)
-		move_child(new_layer, 0)
+		add_layer(new_layer)
 	add_theme_constant_override(&"separation", data.layer_spacing)
+
+
+func _update_links() -> void:
+	var active_cells: Array[Cell] = []
+	for layer: Layer in get_layers():
+		active_cells.append(layer.active_cell)
+	SignalBus.chain_updated.emit(self, active_cells)
