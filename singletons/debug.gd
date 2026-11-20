@@ -2,9 +2,7 @@ extends CanvasLayer
 ## Autoload containing decoupled debug utilities.
 
 signal graph_update_finished(graph: Graph, budget: int, spent: float)
-signal in_series_changed(layer_name: String, cell_name: String, in_series: bool)
-signal points_spent(graph_layer: Layer, spent: float)
-signal weight_changed(layer_name: String, cell_name: String, new_weight: float, weights_max: float)
+signal layer_update_finished(p_layer: Layer, graph_series: Array[Constants.SPNPitch], points_spent: float, volume: float, weights: Array[float])
 
 enum Flags {
 	ALL = 1,
@@ -55,9 +53,10 @@ func _ready() -> void:
 
 	graph_update_finished.connect(
 		func(graph: LayerGraph, budget: int, points_remaining: float) -> void:
-			# Update points display
 			if not _active:
 				return
+
+			# Update points display
 			var label_name := graph.name + _SUFFIX_TOTAL_POINTS_LABEL
 			var label_text :="Spent {} of {}".format([budget - points_remaining, budget], "{}")
 			var old_label: Label = get_node_or_null(NodePath(label_name))
@@ -71,6 +70,7 @@ func _ready() -> void:
 				new_label.position = graph.global_position + _OFFSET_TOTAL_POINTS_LABEL
 				new_label.add_theme_font_size_override(&"font_size", _FONT_SIZE_TOTAL_POINTS_LABEL)
 				add_child(new_label)
+
 			# Update volume displays
 			label_name = graph.name + _SUFFIX_MASTER_VOLUME_LABEL
 			label_text = str(snapped(graph.data.master_volume, 0.001))
@@ -87,56 +87,60 @@ func _ready() -> void:
 				new_label.add_theme_color_override(&"font_outline_color", Color())
 				new_label.add_theme_constant_override(&"outline_size", 8)
 				add_child(new_label)
-			for graph_layer: Layer in graph.get_layers():
-				label_name = graph_layer.name + _SUFFIX_LAYER_VOLUME_LABEL
-				label_text = str(snapped(graph_layer._volume, 0.001))
-				old_label = get_node_or_null(NodePath(label_name))
-				if old_label:
-					old_label.text = label_text
-				else:
-					var new_label := Label.new()
-					new_label.name = label_name
-					new_label.text = label_text
-					new_label.modulate = _COLOR_LAYER_VOLUME_LABEL
-					new_label.position = graph_layer.global_position + Vector2(graph_layer.size.x, 0) + _OFFSET_LAYER_VOLUME_LABEL
-					new_label.add_theme_color_override(&"font_outline_color", Color())
-					new_label.add_theme_constant_override(&"outline_size", 8)
-					add_child(new_label)
+
 	)
-	in_series_changed.connect(
-		func(layer_name: String, cell_name: String, in_series: bool) -> void:
+
+	layer_update_finished.connect(
+		func(p_layer: Layer, graph_series: Array[Constants.SPNPitch], points_spent: float, volume: float, weights: Array[float]) -> void:
 			if not _active:
 				return
-			var label: Label = get_node_or_null(NodePath(layer_name + " " + cell_name + _SUFFIX_SERIES_LABEL))
-			if label:
-				label.visible = in_series
-	)
-	points_spent.connect(
-		func(graph_layer: Layer, spent: float) -> void:
-			if not _active:
-				return
-			var label_name := graph_layer.name + _SUFFIX_POINTS_LABEL
+			var layer_cells: Array[Cell] = p_layer.get_cells()
+
+			# Update series labels
+			for cell: Cell in layer_cells:
+				var label: Label = get_node_or_null(NodePath(p_layer.name + " " + cell.name + _SUFFIX_SERIES_LABEL))
+				if label:
+					label.visible = cell.pitch in graph_series
+
+			# Update point spend label
+			var label_name := p_layer.name + _SUFFIX_POINTS_LABEL
 			var old_label: Label = get_node_or_null(NodePath(label_name))
 			if old_label:
-				old_label.queue_free()
-			if spent > 0:
+				old_label.free()
+			if points_spent > 0:
 				var new_label := Label.new()
 				new_label.name = label_name
-				new_label.position = graph_layer.active_cell.global_position + _OFFSET_POINTS_LABEL
-				new_label.text = str(snapped(spent, 0.01))
+				new_label.position = p_layer.active_cell.global_position + _OFFSET_POINTS_LABEL
+				new_label.text = str(snapped(points_spent, 0.01))
 				new_label.modulate = _COLOR_POINTS_LABEL
 				new_label.add_theme_color_override(&"font_outline_color", Color())
 				new_label.add_theme_constant_override(&"outline_size", 8)
 				add_child(new_label)
-	)
-	weight_changed.connect(
-		func weight_changed(layer_name: String, cell_name: String, new_weight: float, weights_max: float) -> void:
-			if not _active:
-				return
-			var label: Label = get_node_or_null(NodePath(layer_name + " " + cell_name + _SUFFIX_WEIGHT_LABEL))
-			if label:
-				label.text = str(snapped(new_weight, 0.001))
-				label.modulate = _COLOR_WEIGHT_LABEL_MIN.lerp(_COLOR_WEIGHT_LABEL_MAX, new_weight / weights_max)
+
+			# Update volume label
+			label_name = p_layer.name + _SUFFIX_LAYER_VOLUME_LABEL
+			var label_text := str(snapped(volume, 0.001))
+			old_label = get_node_or_null(NodePath(label_name))
+			if old_label:
+				old_label.text = label_text
+			else:
+				var new_label := Label.new()
+				new_label.name = label_name
+				new_label.text = label_text
+				new_label.modulate = _COLOR_LAYER_VOLUME_LABEL
+				new_label.position = p_layer.global_position + Vector2(p_layer.size.x, 0) + _OFFSET_LAYER_VOLUME_LABEL
+				new_label.add_theme_color_override(&"font_outline_color", Color())
+				new_label.add_theme_constant_override(&"outline_size", 8)
+				add_child(new_label)
+
+			# Update weight labels
+			for cell: Cell in layer_cells:
+				var label: Label = get_node_or_null(NodePath(p_layer.name + " " + cell.name + _SUFFIX_WEIGHT_LABEL))
+				if label:
+					var weight: float = weights[layer_cells.find(cell)]
+					label.text = "%*.*f" % [3, 1, snapped(weight, 0.001)]
+					var max_weight: float = weights.max() # More type-safe than doing it in the next line?
+					label.modulate = _COLOR_WEIGHT_LABEL_MIN.lerp(_COLOR_WEIGHT_LABEL_MAX, weight / max_weight)
 	)
 
 
@@ -152,7 +156,7 @@ func set_active(new_value: bool, p_flags: int) -> void:
 
 func _setup() -> void:
 	for child: Node in get_children():
-		child.queue_free()
+		child.free()
 
 	_graphs.assign(automaton.graphs)
 

@@ -2,6 +2,9 @@ class_name Layer
 extends HBoxContainer
 ## A 1-dimensional group of Cells that takes inputs and produces outputs.
 
+# Only used outside of update loop for now
+signal active_cell_changed()
+
 const _CELL = preload("uid://cq7uej5iw1y51")
 
 ## Which of the Layer's Cells is currently active.
@@ -11,6 +14,8 @@ var schema: LayerSchema # Provided by parent at creation (but before entering tr
 var _audio_bus_name := ""
 var _my_cells: Array[Cell] = []
 var _my_cells_button_group := ButtonGroup.new()
+var _my_cells_costs: Array[float] = []
+var _my_cells_weights: Array[float] = []
 
 ## Live copy of schema data, can be modified at runtime.
 @onready var data: LayerSchema = schema
@@ -41,24 +46,17 @@ func process_input(points_remaining: float) -> float:
 	if _duration_ticks_remaining and active_cell:
 		active_cell.last_move += 1
 	else:
-		# Calculate each cell's cost
-		var affordable_cells: Array[Cell] = []
-		var affordable_cell_costs: Array[int] = []
-		var spent := 0.0 # DEBUG
-		for cell: Cell in _my_cells:
+		# Calculate each cell's cost and weight
+		for i: int in range(_my_cells.size()):
+			var cell: Cell = _my_cells[i]
 			var cost: float = _my_graph.calculate_cost(cell, data.register)
+			_my_cells_costs[i] = cost
+			var weight := 0.0
 			if cost <= points_remaining:
-				affordable_cells.append(cell)
-				affordable_cell_costs.append(cost)
-
-		if affordable_cells:
-			# Assign each cell's probability of being considered
-			var weights: Array[float] = []
-			for cell: Cell in affordable_cells:
-				var weight := 1.0
+				weight = 1.0
 				if active_cell: # In case this layer is inactive
 					# Adjust weight based on distance from active cell
-					var delta: int = abs(_my_cells.find(cell) - _my_cells.find(active_cell))
+					var delta: int = abs(i - _my_cells.find(active_cell))
 					# Exponential decay formula: Initial value * (1 - rate) ** time
 					var bonus: float = _my_graph.data.max_stepwise_bonus * (1 - _my_graph.data.stepwise_bonus_decay_rate) ** delta
 					if bonus > _my_graph.data.min_stepwise_bonus_fract * _my_graph.data.max_stepwise_bonus:
@@ -75,42 +73,36 @@ func process_input(points_remaining: float) -> float:
 				if cell.pitch in _my_graph.data.series:
 					weight += _my_graph.data.series_bonus
 
-				weights.append(weight)
+			_my_cells_weights[i] = weight
 
-			# Pick a cell to activate
-			var i: float = _pick_random_weighted(weights)
-			next_active_cell = affordable_cells[i]
-			points_remaining -= affordable_cell_costs[i]
-			spent = affordable_cell_costs[i] # DEBUG
-			Debug.points_spent.emit(self, spent)
+		# Pick a cell to activate
+		var p: int = _pick_random_weighted(_my_cells_weights)
+		next_active_cell = _my_cells[p]
+		points_remaining -= _my_cells_costs[p]
 
-			for cell: Cell in _my_cells:
-				Debug.in_series_changed.emit(name, cell.name, cell.pitch in _my_graph.data.series)
-				if cell in affordable_cells:
-					Debug.weight_changed.emit(name, cell.name, weights[affordable_cells.find(cell)], weights.max())
-
-		#region Clean this shit up lol
 		# Choose new duration
 		var duration_weights: Array[float] = []
 		var num_durations: int = Constants.Duration.values().size()
 		duration_weights.resize(num_durations)
 		var weights_bonuses: Array[float]
 		weights_bonuses.resize(num_durations)
-		# Bias position gets greatest bonus, diminishing bonuses extend two steps in either direction
+		# Selection is biased toward a specific duration in the list. Here we convert the normalized
+		# bias position value to an index in the array.
 		var bias_index: int = ceil(num_durations * _my_graph.data.register_duration_biases[data.register]) - 1
+		# Bias position gets greatest bonus, diminishing bonuses extend two steps in either direction.
 		for i: int in range(bias_index - 2, bias_index + 3):
 			if i == bias_index:
 				weights_bonuses[i] = _my_graph.data.duration_bias_strength
-			elif i in range(weights_bonuses.size()):
-				# 1.5 is arbitrary, just needs to be greater than 1 so the denominator is greater
-				# than 1 even within 1 step of the bias index
-				weights_bonuses[i] = _my_graph.data.duration_bias_strength * (1 / (2 * abs(bias_index - i)))
+			elif i in range(0, weights_bonuses.size()):
+				# Modfies how strongly the bonus is affected by distance from the bias index
+				var decay_scalar := 2.0
+				# Assign this duration some fraction of the maximum bias strength
+				weights_bonuses[i] = _my_graph.data.duration_bias_strength / (decay_scalar * abs(bias_index - i))
 		for i: int in range(num_durations):
 			duration_weights[i] = 1 + weights_bonuses[i]
 
 		var new_duration_idx: int = _pick_random_weighted(duration_weights)
 		_duration_ticks_remaining = Constants.Duration.values()[new_duration_idx]
-		#endregion
 
 	# Adjust volume
 	var increment: float = randfn(0.0, _my_graph.data.layer_max_increment / 3.0) # Normal distribution
@@ -119,6 +111,8 @@ func process_input(points_remaining: float) -> float:
 
 	active_cell = next_active_cell
 	active_cell.button_pressed = true  # ButtonGroup handles deactivating previous cell
+
+	Debug.layer_update_finished.emit(self, _my_graph.data.series, _my_cells_costs[_my_cells.find(active_cell)], _volume, _my_cells_weights)
 
 	return points_remaining
 
@@ -147,6 +141,16 @@ func _create_cells() -> void:
 		new_cell.set_audio_bus(_audio_bus_name)
 		new_cell.set_oscillator(Oscillators.get_oscillator(data.oscillator))
 		new_cell.button_group = _my_cells_button_group
+		new_cell.toggled.connect(
+			func(toggled_on: bool) -> void:
+				active_cell = new_cell
+				active_cell_changed.emit()
+		)
+
+	_my_cells_weights.resize(_my_cells.size())
+	_my_cells_weights.fill(0)
+	_my_cells_costs.resize(_my_cells.size())
+	_my_cells_costs.fill(0)
 
 
 func export_data() -> LayerSchema:
@@ -197,6 +201,7 @@ func _pick_random_weighted(weights: Array[float]) -> int:
 		i += 1
 		sum += weights[i]
 	return i
+
 
 func _set_name() -> void:
 	name = "{}-{}".format([get_parent().get_children().find(self), Constants.Register.keys()[data.register]], "{}")
