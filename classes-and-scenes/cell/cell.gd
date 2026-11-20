@@ -30,7 +30,7 @@ var last_move := 0
 var pitch := Constants.SPNPitch.A0
 
 var _color_tween: Tween
-var _inactive_color := Color(0.0, 0.0, 0.0, 1.0)
+var _inactive_color := Color(0.094, 0.094, 0.094, 1.0)
 var _max_activation_color := Color()
 var _state := false
 
