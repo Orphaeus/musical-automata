@@ -81,7 +81,7 @@ text = "Delete this layer"
 
 [node name="ViewParentButton" type="Button" parent="." unique_id=1688105753]
 layout_mode = 2
-text = "View parent ("
+text = "View parent (graph_name)"
 
 [connection signal="item_selected" from="RegisterDropdown" to="." method="_on_register_dropdown_item_selected"]
 [connection signal="changed" from="AmbitusOption" to="." method="_on_ambitus_option_changed"]

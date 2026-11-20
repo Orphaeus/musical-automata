@@ -53,7 +53,7 @@ func setup(layer: Layer) -> void:
 			setting_changed.emit("starting_pitch", Constants.SPNPitch[item_text])
 	)
 
-	_view_parent_button.text += target.get_parent().name + ")"
+	_view_parent_button.text = "View parent (" + target.get_parent().name + ")"
 
 
 func refresh() -> void:
