@@ -185,17 +185,17 @@ value = 1.0
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 
-[node name="RhythmSectionTitleContainer" parent="." unique_id=978020563 instance=ExtResource("2_12im2")]
+[node name="DurationSectionTitleContainer" parent="." unique_id=978020563 instance=ExtResource("2_12im2")]
 layout_mode = 2
-tooltip_text = "Options which influence which rhythm each layer will play next."
+tooltip_text = "Options which influence which duration each layer will choose next."
 mouse_default_cursor_shape = 16
 
-[node name="SectionTitleLabel" parent="RhythmSectionTitleContainer" index="1" unique_id=654625170]
-text = "[i]Rhythm Selection"
+[node name="SectionTitleLabel" parent="DurationSectionTitleContainer" index="1" unique_id=654625170]
+text = "[i]Duration Selection"
 
 [node name="RegisterDurationBiasesOption" parent="." unique_id=1591307400 instance=ExtResource("7_3wams")]
 layout_mode = 2
-tooltip_text = "Which duration each register is most biased toward. 0.0 = shortest (sixteenth note), 1.0 = longest (whole note)."
+tooltip_text = "Whether each register is biased more toward shorter or longer durations. 0.0 = shortest (sixteenth note), 1.0 = longest (whole note)."
 mouse_default_cursor_shape = 16
 
 [node name="Label" parent="RegisterDurationBiasesOption" index="0" unique_id=299923641]
@@ -251,6 +251,6 @@ text = "Duration bias strength"
 [editable path="StepwiseBiasOption"]
 [editable path="NearbyBonusOption"]
 [editable path="NonseriesNearbyBonus"]
-[editable path="RhythmSectionTitleContainer"]
+[editable path="DurationSectionTitleContainer"]
 [editable path="RegisterDurationBiasesOption"]
 [editable path="DurationBiasStrengthOption"]
