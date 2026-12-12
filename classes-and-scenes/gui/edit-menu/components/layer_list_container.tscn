@@ -16,7 +16,8 @@ same_column_width = true
 
 [node name="AddLayerButton" type="Button" parent="." unique_id=1906160515]
 layout_mode = 2
-text = "+ Add layer"
+disabled = true
+text = "+ Add layer (Temporarily disabled)"
 
 [connection signal="item_clicked" from="LayerList" to="." method="_on_layer_list_item_clicked"]
 [connection signal="pressed" from="AddLayerButton" to="." method="_on_add_layer_button_pressed"]

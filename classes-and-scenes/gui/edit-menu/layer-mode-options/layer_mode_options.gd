@@ -66,3 +66,5 @@ func _on_back_button_pressed() -> void:
 
 func _on_delete_layer_button_pressed() -> void:
 	(target.get_parent() as LayerGraph).remove_layer(target)
+	# Go back to the LayerGraph edit menu since the Layer we're examining no longer exists
+	SignalBus.edit_menu_requested.emit(target.get_parent())
