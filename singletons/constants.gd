@@ -40,12 +40,11 @@ enum SeriesType {
 	HARMONIC_MINOR,
 	PENTATONIC,
 	BLUES,
-	BLUES_M3_M7,
 	WHOLE_TONE,
 	OCTATONIC_WH,
 	OCTATONIC_HW,
-	OVERTONES,
-	NONE,
+	#OVERTONES,
+	CHROMATIC,
 }
 ## The 88 piano pitches mapped to integers.
 enum SPNPitch {
@@ -380,16 +379,16 @@ const _SERIES_PATTERNS: Dictionary[SeriesType, Array] = {
 	SeriesType.HARMONIC_MINOR: [2, 1, 2, 2, 1, 3, 1],
 	SeriesType.PENTATONIC: [2, 2, 3, 2, 3],
 	SeriesType.BLUES: [3, 2, 1, 1, 3, 2],
-	SeriesType.BLUES_M3_M7: [3, 1, 1, 1, 1, 3, 1, 1],
 	SeriesType.WHOLE_TONE: [2, 2, 2, 2, 2, 2],
 	SeriesType.OCTATONIC_WH: [2, 1, 2, 1, 2, 1, 2, 1],
 	SeriesType.OCTATONIC_HW: [1, 2, 1, 2, 1, 2, 1, 2],
-	SeriesType.NONE: [], # TODO: Replace with "chromatic"?
+	#SeriesType.OVERTONES: [],
+	SeriesType.CHROMATIC: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 }
 ## Returns a set of all SPNPitches belonging to a series of the given type based on the given tonic.
 static func get_series(series_type: SeriesType, tonic: Tonic) -> Array[SPNPitch]:
 	var series: Array[SPNPitch] = []
-	if tonic != Tonic.NONE and series_type != SeriesType.NONE: # Startup guard
+	if tonic != Tonic.NONE: # Startup guard
 		var pitch := tonic as int
 		var i := 0
 		while pitch < 88:

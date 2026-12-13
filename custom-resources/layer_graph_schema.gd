@@ -9,7 +9,7 @@ extends GraphSchema
 		tonic = new_value
 		series = Constants.get_series(series_type, tonic)
 ## Series to use for selecting pitches in each Layer. Sets series_pitches at load time.
-@export var series_type := Constants.SeriesType.NONE:
+@export var series_type := Constants.SeriesType.CHROMATIC:
 	set(new_value):
 		series_type = new_value
 		series = Constants.get_series(series_type, tonic)
