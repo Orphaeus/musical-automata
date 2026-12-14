@@ -3,6 +3,7 @@ extends VBoxContainer
 ##
 
 signal changed(new_ambitus: Ambitus)
+signal change_failed_invalid()
 
 var _pitch_class_list: Array[String]
 var _start_pitch_class := ""
@@ -43,16 +44,20 @@ func setup(layer: Layer) -> void:
 
 
 func _on_apply_button_pressed() -> void:
-	if (
+	if ( # TODO: Move this to ambitus.gd to keep all validity checks in one place?
 		_start_octave == "8" and _start_pitch_class != "C"
 		or _end_octave == "8" and _end_pitch_class != "C"
 		or _start_octave == "0" and _start_pitch_class not in ["A", "Bb", "B"]
 		or _end_octave == "0" and _end_pitch_class not in ["A", "Bb", "B"]
 	):
-		return # TODO: Show error
+		printerr("Cannot create Ambitus: Selected pitches are out of bounds")
 	var start := Constants.SPNPitch.keys().find(_start_pitch_class + _start_octave) as Constants.SPNPitch
 	var end := Constants.SPNPitch.keys().find(_end_pitch_class + _end_octave) as Constants.SPNPitch
-	changed.emit(Ambitus.new(start, end))
+	var new_ambitus := Ambitus.new(start, end)
+	if new_ambitus.is_valid:
+		changed.emit(Ambitus.new(start, end))
+	else:
+		change_failed_invalid.emit()
 
 
 func _on_start_pitch_class_button_item_selected(index: int) -> void:

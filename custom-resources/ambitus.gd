@@ -5,6 +5,7 @@ extends Resource
 
 @export var start := Constants.SPNPitch.A0
 @export var end := Constants.SPNPitch.Bb0
+var is_valid := false
 
 
 func _init(p_start := Constants.SPNPitch.A0, p_end := Constants.SPNPitch.Bb0) -> void:
@@ -13,3 +14,4 @@ func _init(p_start := Constants.SPNPitch.A0, p_end := Constants.SPNPitch.Bb0) ->
 	else:
 		self.start = p_start
 		self.end = p_end
+		self.is_valid = true

@@ -22,6 +22,10 @@ func setup(layer: Layer) -> void:
 		func(new_ambitus: Ambitus) -> void:
 			setting_changed.emit("ambitus", new_ambitus)
 	)
+	_ambitus_option.change_failed_invalid.connect(
+		func() -> void:
+			pass # TODO
+	)
 
 	_oscillator_dropdown.option_button.select(layer.data.oscillator as int)
 	_oscillator_dropdown.item_selected.connect(
