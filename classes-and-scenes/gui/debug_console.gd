@@ -10,4 +10,4 @@ func _ready() -> void:
 
 
 func append_message(message: String) -> void:
-	_rich_text_label.text += message
+	_rich_text_label.text += "[code]" + message

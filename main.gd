@@ -62,4 +62,8 @@ class CustomLogger extends Logger:
 		# See the Logger class reference for details on other parameters.
 		# Note that this method will be called from threads other than the main thread, possibly at the same
 		# time, so you will need to have some kind of thread-safety as part of it, like a Mutex.
-		gui.add_log_message("This was an error")
+		# We're not explicitly using multiple threads... maybe can get away without thead-safety measures?
+		var traces_str := ""
+		for backtrace: ScriptBacktrace in script_backtraces:
+			traces_str += "\n" + backtrace.format()
+		gui.add_log_message("[color=ff9999][b]ERROR:[/b] " + traces_str + "\n[i]" + code + "[/i][/color]")

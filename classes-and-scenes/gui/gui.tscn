@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://b3mqneknyi2ke" path="res://classes-and-scenes/gui/debug_console.gd" id="4_mp745"]
 [ext_resource type="Script" uid="uid://bf037o5gibmi2" path="res://classes-and-scenes/gui/context_menu.gd" id="4_mrpjl"]
 
+[sub_resource type="SystemFont" id="SystemFont_v20rw"]
+font_names = PackedStringArray("Ubuntu Mono", "Monospace")
+
 [sub_resource type="InputEventKey" id="InputEventKey_6lon5"]
 device = -1
 keycode = 4194305
@@ -113,7 +116,13 @@ script = ExtResource("4_mp745")
 [node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/DebugConsole" unique_id=2130088809]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
+theme_override_fonts/mono_font = SubResource("SystemFont_v20rw")
 theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+theme_override_font_sizes/bold_italics_font_size = 14
+theme_override_font_sizes/italics_font_size = 14
+theme_override_font_sizes/mono_font_size = 14
+bbcode_enabled = true
 text = "Woo debug stuff"
 fit_content = true
 
