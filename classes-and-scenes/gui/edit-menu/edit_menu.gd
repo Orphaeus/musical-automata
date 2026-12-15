@@ -25,9 +25,14 @@ func _ready() -> void:
 	)
 
 
-func _setup() -> void:
-	if _current_options:
+func close() -> void:
+	if _current_options: # Guard may not be necessary if called differently from gui.gd
 		_current_options.queue_free()
+	visible = false
+
+
+func _setup() -> void:
+	close()
 
 	_menu_title_label.text = "Edit " + _target.name
 
@@ -78,4 +83,4 @@ func _on_edit_menu_requested(target: Control) -> void:
 
 
 func _on_close_button_pressed() -> void:
-	visible = false
+	close()

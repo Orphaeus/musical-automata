@@ -3,6 +3,7 @@ extends Control
 ## Does the clicky and tappy stuff
 
 @onready var _debug_console: DebugConsole = %DebugConsole
+@onready var _edit_menu: EditMenu = %EditMenu
 @onready var _save_load_dialog: SaveLoadDialog = $SaveLoadDialog
 @onready var _state_label: Label = %StateLabel
 
@@ -13,6 +14,10 @@ func _ready() -> void:
 		func(running: bool) -> void:
 			var new_text: String = "Running" if running else "stopped"
 			update_label_text(new_text)
+	)
+	SignalBus.load_completed.connect(
+		func() -> void:
+			_edit_menu.close()
 	)
 
 

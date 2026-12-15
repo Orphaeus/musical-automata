@@ -63,6 +63,7 @@ func _load_automaton_schema(filename: String, path: String) -> void:
 		add_child(new_graph)
 
 	arrange_graphs.call_deferred()
+	SignalBus.load_completed.emit()
 
 
 ## Collects current config from Graphs and AudioServer and saves it to memory.
