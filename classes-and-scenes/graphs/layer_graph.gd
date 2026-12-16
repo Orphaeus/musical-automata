@@ -120,7 +120,7 @@ func calculate_cost(cell: Cell, register: Constants.Register) -> float:
 func export_data() -> LayerGraphSchema:
 	data.layer_schemas.clear()
 	for layer: Layer in get_children():
-		data.layer_schemas.append(layer.export_data())
+		data.layer_schemas.push_front(layer.export_data())
 	return data
 
 

@@ -9,6 +9,7 @@
 
 [sub_resource type="SystemFont" id="SystemFont_v20rw"]
 font_names = PackedStringArray("Ubuntu Mono", "Monospace")
+subpixel_positioning = 0
 
 [sub_resource type="InputEventKey" id="InputEventKey_6lon5"]
 device = -1

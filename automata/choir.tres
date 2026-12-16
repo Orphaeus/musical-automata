@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="AutomatonSchema" format=3 uid="uid://n0kwhdvsy0mx"]
+
+[ext_resource type="Script" uid="uid://dx2pd0cr41t35" path="res://custom-resources/graph_schema.gd" id="1_hy4uf"]
+[ext_resource type="Script" uid="uid://dhvdhxe005ilj" path="res://custom-resources/layer_schema.gd" id="2_t2ow2"]
+[ext_resource type="Script" uid="uid://b5v1iu4fwcd1g" path="res://custom-resources/layer_graph_schema.gd" id="3_3npt4"]
+[ext_resource type="Script" uid="uid://c7mil7jpvpneh" path="res://custom-resources/automaton_schema.gd" id="4_uon2j"]
+
+[sub_resource type="AudioBusLayout" id="AudioBusLayout_tjvl3"]
+
+[sub_resource type="Resource" id="Resource_maxtw"]
+script = ExtResource("2_t2ow2")
+pitches = Array[int]([44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56])
+register = 3
+starting_pitch = 53
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_net2h"]
+script = ExtResource("2_t2ow2")
+pitches = Array[int]([44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56])
+register = 3
+starting_pitch = 48
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_tx7om"]
+script = ExtResource("2_t2ow2")
+pitches = Array[int]([36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48])
+register = 2
+starting_pitch = 44
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_ksc0i"]
+script = ExtResource("2_t2ow2")
+pitches = Array[int]([29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41])
+register = 2
+starting_pitch = 36
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_kilqq"]
+script = ExtResource("2_t2ow2")
+pitches = Array[int]([24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36])
+register = 1
+starting_pitch = 29
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_cy6db"]
+script = ExtResource("2_t2ow2")
+pitches = Array[int]([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29])
+register = 1
+starting_pitch = 24
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_aao7k"]
+script = ExtResource("2_t2ow2")
+pitches = Array[int]([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24])
+starting_pitch = 17
+metadata/_custom_type_script = "uid://dhvdhxe005ilj"
+
+[sub_resource type="Resource" id="Resource_ggbe6"]
+script = ExtResource("3_3npt4")
+tonic = 5
+series_type = 7
+budget = 55
+non_series_base_cost = 30
+register_cost_scalars = Dictionary[int, float]({
+0: 2.0,
+1: 1.4,
+2: 1.15,
+3: 1.0
+})
+series_bonus = 50
+stepwise_motion_bias = 0.8
+max_stepwise_bonus = 0
+min_stepwise_bonus_fract = 0.19999999999999996
+stepwise_bonus_decay_rate = 0.8
+stepwise_resolution_bonus = 60
+non_series_resolution_bonus_scalar = 3.0
+register_duration_biases = Dictionary[int, float]({
+0: 1.0,
+1: 0.9,
+2: 0.9,
+3: 0.8
+})
+duration_bias_strength = 90
+master_volume = -32.0440166461831
+layer_spacing = 45
+layer_schemas = Array[ExtResource("2_t2ow2")]([SubResource("Resource_maxtw"), SubResource("Resource_net2h"), SubResource("Resource_tx7om"), SubResource("Resource_ksc0i"), SubResource("Resource_kilqq"), SubResource("Resource_cy6db"), SubResource("Resource_aao7k")])
+metadata/_custom_type_script = "uid://b5v1iu4fwcd1g"
+
+[resource]
+script = ExtResource("4_uon2j")
+bus_layout = SubResource("AudioBusLayout_tjvl3")
+graph_schemas = Array[ExtResource("1_hy4uf")]([SubResource("Resource_ggbe6")])
+metadata/_custom_type_script = "uid://c7mil7jpvpneh"
